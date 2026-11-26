@@ -94,7 +94,7 @@ public class MainActivity extends Activity {
         Switch smart = new Switch(this);
         smart.setText("Smart mode (clean only when free RAM is low)");
         smart.setPadding(0, dp(20), 0, dp(10));
-        smart.setChecked(p.getBoolean("smart", true));
+        smart.setChecked(p.getBoolean("smart", false));
         smart.setOnCheckedChangeListener((v, on) -> p.edit().putBoolean("smart", on).apply());
         root.addView(smart);
 
@@ -182,7 +182,11 @@ public class MainActivity extends Activity {
         int pct = (int) (used * 100 / Math.max(1, r[1]));
         ramText.setText("RAM used: " + used + " / " + r[1] + " MB (" + pct + "%)");
         bar.setProgress(pct);
-        freedText.setText("Total freed so far: " + Cleaner.prefs(this).getLong("freedTotal", 0) + " MB");
+        SharedPreferences q = Cleaner.prefs(this);
+        long lc = q.getLong("lastClean", 0);
+        String last = lc == 0 ? "No clean yet" : "Last clean " + ((System.currentTimeMillis() - lc) / 1000)
+                + "s ago: asked " + q.getInt("lastTried", 0) + " apps to stop, freed " + q.getLong("lastFreed", 0) + " MB";
+        freedText.setText(last + "\n" + "Total freed so far: " + Cleaner.prefs(this).getLong("freedTotal", 0) + " MB");
     }
 
     @Override protected void onResume() { super.onResume(); h.post(refresh); }

@@ -64,7 +64,8 @@ public class Cleaner {
     public static long clean(Context c, int mode, String keepPkg) {
         SharedPreferences p = prefs(c);
         if (mode != FORCE) {
-            boolean smart = p.getBoolean("smart", true);
+            p.edit().putLong("lastCheck", System.currentTimeMillis()).apply();
+            boolean smart = p.getBoolean("smart", false);
             int threshold = p.getInt("threshold", 35);
             if (mode == GAME) { smart = true; threshold = Math.max(threshold, 50); }
             long[] r = ram(c);
@@ -74,6 +75,7 @@ public class Cleaner {
         Set<String> protectedApps = new HashSet<>(p.getStringSet("protected", new HashSet<String>()));
         ActivityManager am = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
         long before = ram(c)[0];
+        int tried = 0;
         for (ApplicationInfo ai : c.getPackageManager().getInstalledApplications(0)) {
             boolean system = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0
                     && (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0;
@@ -81,12 +83,13 @@ public class Cleaner {
                     || protectedApps.contains(ai.packageName)
                     || ai.packageName.equals(keepPkg)
                     || (keepGames && isGame(ai))) continue;
-            try { am.killBackgroundProcesses(ai.packageName); } catch (Exception ignored) {}
+            try { am.killBackgroundProcesses(ai.packageName); tried++; } catch (Exception ignored) {}
         }
         try { Thread.sleep(1500); } catch (InterruptedException ignored) {}
         long freed = Math.max(0, ram(c)[0] - before);
         p.edit().putLong("freedTotal", p.getLong("freedTotal", 0) + freed)
-                .putLong("lastClean", System.currentTimeMillis()).apply();
+                .putLong("lastClean", System.currentTimeMillis())
+                .putLong("lastFreed", freed).putInt("lastTried", tried).apply();
         return freed;
     }
 }

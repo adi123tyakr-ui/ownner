@@ -8,14 +8,27 @@ import android.os.*;
 public class CleanService extends Service {
     private static final String CH = "ramguard";
     private Handler handler;
+    private long lastClean = 0;
+    private String lastFg = null;
     private final Runnable tick = new Runnable() {
         @Override public void run() {
-            new Thread(() -> {
-                long f = Cleaner.clean(CleanService.this);
-                notifyState("Last clean freed " + f + " MB");
-            }).start();
-            long mins = Cleaner.prefs(CleanService.this).getInt("interval", 2);
-            handler.postDelayed(this, mins * 60_000L);
+            final android.content.SharedPreferences p = Cleaner.prefs(CleanService.this);
+            final long now = System.currentTimeMillis();
+            final long every = p.getInt("interval", 2) * 60_000L;
+            final boolean gameMode = p.getBoolean("gameMode", true);
+            final String fg = gameMode ? Cleaner.foreground(CleanService.this) : null;
+            final boolean gaming = fg != null && Cleaner.isGamePkg(CleanService.this, fg);
+            final boolean launched = gaming && !fg.equals(lastFg);
+            lastFg = fg;
+            if (launched || now - lastClean >= every) {
+                lastClean = now;
+                final int mode = launched ? Cleaner.FORCE : (gaming ? Cleaner.GAME : Cleaner.NORMAL);
+                new Thread(() -> {
+                    long f = Cleaner.clean(CleanService.this, mode, fg);
+                    notifyState((gaming ? "Game mode: " : "") + "Last clean freed " + f + " MB");
+                }).start();
+            }
+            handler.postDelayed(this, 10_000L);
         }
     };
 

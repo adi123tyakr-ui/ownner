@@ -52,10 +52,7 @@ public class MainActivity extends Activity {
         boost.setOnClickListener(v -> {
             boost.setEnabled(false);
             new Thread(() -> {
-                boolean smart = p.getBoolean("smart", true);
-                p.edit().putBoolean("smart", false).apply();
-                long f = Cleaner.clean(this);
-                p.edit().putBoolean("smart", smart).apply();
+                long f = Cleaner.clean(this, Cleaner.FORCE, null);
                 runOnUiThread(() -> {
                     Toast.makeText(this, "Freed " + f + " MB", Toast.LENGTH_SHORT).show();
                     boost.setEnabled(true); update();
@@ -115,6 +112,24 @@ public class MainActivity extends Activity {
             @Override public void onStopTrackingTouch(SeekBar s) {}
         });
         root.addView(sb);
+
+        TextView gh = new TextView(this); gh.setText("GAME MODE"); gh.setTextSize(16);
+        gh.setPadding(0, dp(24), 0, dp(4));
+        root.addView(gh);
+        Switch gm = new Switch(this);
+        gm.setText("Clean RAM when a game opens + keep RAM free while playing");
+        gm.setChecked(p.getBoolean("gameMode", true));
+        gm.setOnCheckedChangeListener((v, on) -> p.edit().putBoolean("gameMode", on).apply());
+        root.addView(gm);
+        Switch kg = new Switch(this);
+        kg.setText("Never close my games in background");
+        kg.setPadding(0, dp(10), 0, dp(10));
+        kg.setChecked(p.getBoolean("keepGames", true));
+        kg.setOnCheckedChangeListener((v, on) -> p.edit().putBoolean("keepGames", on).apply());
+        root.addView(kg);
+        Button ua = new Button(this); ua.setText("Allow Usage access (needed to detect games)");
+        ua.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
+        root.addView(ua);
 
         Button prot = new Button(this); prot.setText("Protected apps (never clean)");
         prot.setOnClickListener(v -> pickProtected());

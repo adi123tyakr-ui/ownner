@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Opener</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#111;color:#eee;margin:0;padding:20px;text-align:center}
+#drop{border:2px dashed #666;border-radius:12px;padding:40px 16px;margin:16px auto;max-width:640px;cursor:pointer}
+#drop.over{border-color:#4af;background:#1a2733}
+video,audio{width:100%;max-width:900px;margin-top:16px;background:#000}
+#info{margin:12px;font-size:14px;color:#9cf;white-space:pre-wrap}
+.err{color:#f88}
+button{padding:10px 18px;font-size:15px;margin:4px}
+</style></head><body>
+<h2>Video Opener</h2>
+<p>File chuno ya yahan drag karo. Extension na ho to bhi chalega.</p>
+<div id="drop">Yahan click karo ya file drop karo</div>
+<input id="f" type="file" hidden>
+<div id="info"></div>
+<div id="out"></div>
+<div id="dl"></div>
+<script>
+const $=id=>document.getElementById(id);
+const drop=$('drop'), f=$('f');
+drop.onclick=()=>f.click();
+f.onchange=()=>f.files[0]&&open(f.files[0]);
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');e.dataTransfer.files[0]&&open(e.dataTransfer.files[0])};
+
+function ascii(b,s,e){return String.fromCharCode(...b.slice(s,e))}
+function detect(b){
+  if(ascii(b,4,8)==='ftyp') return ['MP4 / MOV','video/mp4','mp4'];
+  if(b[0]==0x1A&&b[1]==0x45&&b[2]==0xDF&&b[3]==0xA3) return ['WebM / MKV','video/webm','webm'];
+  if(ascii(b,0,4)==='RIFF'&&ascii(b,8,11)==='AVI') return ['AVI (browser me nahi chalta)','video/x-msvideo','avi'];
+  if(ascii(b,0,4)==='OggS') return ['OGG','video/ogg','ogv'];
+  if(ascii(b,0,3)==='ID3'||(b[0]==0xFF&&(b[1]&0xE0)==0xE0)) return ['MP3 audio','audio/mpeg','mp3'];
+  if(ascii(b,0,4)==='RIFF'&&ascii(b,8,12)==='WAVE') return ['WAV audio','audio/wav','wav'];
+  if(b[0]==0x47&&b[188]==0x47) return ['MPEG-TS','video/mp2t','ts'];
+  if(ascii(b,0,3)==='FLV') return ['FLV (browser me nahi chalta)','video/x-flv','flv'];
+  return null;
+}
+async function open(file){
+  $('out').innerHTML='';$('dl').innerHTML='';
+  const head=new Uint8Array(await file.slice(0,512).arrayBuffer());
+  const d=detect(head);
+  let info='Naam: '+file.name+'\nSize: '+(file.size/1048576).toFixed(1)+' MB\n';
+  if(!d){
+    info+='Format pehchana nahi gaya.\nSambhav hai file adhoori download hui hai, ya encrypted/protected hai.\nPehle bytes: '+[...head.slice(0,16)].map(x=>x.toString(16).padStart(2,'0')).join(' ');
+    $('info').innerHTML='<span class="err"></span>';$('info').firstChild.textContent=info;
+    // phir bhi try karo
+    tryPlay(file,'video/mp4');return;
+  }
+  info+='Format: '+d[0];
+  $('info').textContent=info;
+  tryPlay(file,d[1]);
+  const a=document.createElement('button');a.textContent='Sahi extension (.'+d[2]+') ke saath save karo';
+  a.onclick=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(file);
+    l.download=(file.name.replace(/\.[^.]*$/,'').slice(0,80)||'video')+'.'+d[2];l.click()};
+  $('dl').appendChild(a);
+}
+function tryPlay(file,mime){
+  const blob=new Blob([file],{type:mime});
+  const el=document.createElement(mime.startsWith('audio')?'audio':'video');
+  el.controls=true;el.autoplay=true;el.src=URL.createObjectURL(blob);
+  el.onerror=()=>{const m=document.createElement('div');m.className='err';
+    m.textContent='Browser is file ko play nahi kar paya. Isse VLC player me kholo (videolan.org), VLC lagbhag har format chala deta hai.';
+    $('out').appendChild(m)};
+  $('out').appendChild(el);
+}
+</script></body></html>

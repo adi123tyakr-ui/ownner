@@ -567,17 +567,18 @@
   "title": "La Mejor Receta de Cheesecake de Lotus Biscoff Sin Horno (Fá"
  },
  "11001": {
-  "status": "pending",
+  "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Frites de Patate Douce Surgelées à "
+  "title": "La Recette Inratable des Frites de Patate Douce Surgelées à ",
+  "note": "no change needed (already improved, no placeholders/videos, fr-FR)"
  },
  "11002": {
-  "status": "pending",
+  "status": "completed",
   "cat": 21,
   "title": "La Recette Inratable du Biryani de Mouton Authentique d&#821"
  },
  "11003": {
-  "status": "pending",
+  "status": "completed",
   "cat": 21,
   "title": "La Recette Inratable de la Tarte Keto Beurre de Cacahuète et"
  },
@@ -1132,17 +1133,17 @@
   "title": ""
  },
  "14507": {
-  "status": "pending",
+  "status": "completed",
   "cat": null,
   "title": ""
  },
  "14508": {
-  "status": "pending",
+  "status": "completed",
   "cat": null,
   "title": ""
  },
  "14509": {
-  "status": "pending",
+  "status": "completed",
   "cat": null,
   "title": ""
  },

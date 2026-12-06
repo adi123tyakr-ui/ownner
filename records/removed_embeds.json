@@ -1,0 +1,32 @@
+{
+ "note": "Embeds removed from drafts; originals preserved in backup/<id>-original.html",
+ "removed": [
+  {
+   "id": 9201,
+   "video": "S_N3xUy0LIE",
+   "title": "DESI RED SAUCE PASTA IN MINUTES | NO BOILING...",
+   "reason": "different recipe (Indian red-sauce pasta)"
+  },
+  {
+   "id": 9205,
+   "video": "yBaUbQUJ68A",
+   "title": "Cheap, Quick and Easy Shoyu Ramen Recipe",
+   "reason": "quick/cheap shoyu ramen, not a from-scratch chicken broth"
+  },
+  {
+   "id": 11012,
+   "video": "YKEYl_-3aTo",
+   "reason": "unverifiable (YouTube blocked); earlier batch"
+  },
+  {
+   "id": 12012,
+   "video": "YKEYl_-3aTo",
+   "reason": "unverifiable (YouTube blocked); earlier batch"
+  },
+  {
+   "id": 10049,
+   "video": "dqslJUJWlKA",
+   "reason": "earlier batch"
+  }
+ ]
+}

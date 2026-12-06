@@ -141,6 +141,12 @@
    "video_id": "NHIXYAR42Io",
    "title": "Dinner: Zuppa Toscana Soup (Olive Garden Copycat Recipe) - Natasha's Kitchen",
    "reason": "Zuppa Toscana soup vs Tuscan chicken pasta; mismatch"
+  },
+  {
+   "post_id": 30689,
+   "video_id": "AUZIYQFCqO6dAJUFUH65BfuRaSK_0FwVXbFPmsgbaPSUtJDKjoV2jdYzpvtB3GhLkBFWw1uR_HKemUUXyD8FZt0gpWCqE25DdPgOHzJ4l12jKCs-oK_qsgxDmEMo9RbbYz3kMFBh",
+   "title": "Crispy Air Fryer Chicken Tenders Recipe (iframe title)",
+   "reason": "Malformed YouTube ID (far longer than 11 characters); embed cannot play, treated as placeholder"
   }
  ]
 }

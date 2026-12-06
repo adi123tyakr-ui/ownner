@@ -1,8 +1,9 @@
 {
  "19": {
-  "status": "pending",
+  "status": "completed",
   "cat": 6,
-  "title": "Chicken Pesto Panini Recipe: Easy Homemade Café-Style Sandwi"
+  "title": "Chicken Pesto Panini Recipe: Easy Homemade Café-Style Sandwi",
+  "note": "H1->H2 headings only (12 multiple-H1 fixes); handwritten style untouched; no schema added (no stated times/servings; block editor)"
  },
  "24": {
   "status": "pending",

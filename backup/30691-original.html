@@ -1,0 +1,232 @@
+
+<!-- CSS STYLES MATCHING REFERENCE 9303 -->
+<style>
+.asr-wrap{max-width:860px;margin:0 auto;padding:0 15px;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7}
+.asr-bar{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:12px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:25px 0}
+.asr-bar-left{display:flex;align-items:center;gap:10px}
+.asr-btn-jump{background:#e53e3e;color:#fff!important;text-decoration:none!important;font-weight:700;font-size:14px;padding:9px 18px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;transition:background 0.2s}
+.asr-btn-jump:hover{background:#c53030}
+.asr-actions{display:flex;align-items:center;gap:8px}
+.asr-action-btn{background:#fff;border:1px solid #cbd5e0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;color:#4a5568!important;text-decoration:none!important;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.2s}
+.asr-action-btn:hover{background:#edf2f7;border-color:#a0aec0}
+.asr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:25px 0}
+.asr-tile{background:#f7fafc;border:1px solid #edf2f7;border-radius:10px;padding:12px;text-align:center}
+.asr-tile-num{font-size:18px;font-weight:800;color:#2d3748;display:block}
+.asr-tile-lbl{font-size:11px;font-weight:700;text-transform:uppercase;color:#718096;letter-spacing:0.5px}
+.asr-card{background:#ffffff;border:2px solid #e2e8f0;border-radius:14px;padding:25px;margin:35px 0;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05)}
+.asr-card-head{border-bottom:2px dashed #e2e8f0;padding-bottom:15px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.asr-card-title{font-size:24px;font-weight:800;color:#1a202c;margin:0}
+.asr-ing-list{list-style:none!important;padding:0!important;margin:0 0 25px 0}
+.asr-ing-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #edf2f7}
+.asr-check{margin-top:5px;cursor:pointer;accent-color:#e53e3e;width:17px;height:17px}
+.asr-steps{counter-reset:step-counter;list-style:none!important;padding:0!important;margin:0}
+.asr-step-item{position:relative;padding-left:45px;margin-bottom:22px}
+.asr-step-badge{position:absolute;left:0;top:2px;width:30px;height:30px;background:#e53e3e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.asr-step-text{color:#2d3748;font-size:16px}
+.asr-tips{background:#ebf8ff;border-left:4px solid #3182ce;border-radius:0 8px 8px 0;padding:16px;margin:25px 0}
+.asr-faq{margin-top:35px}
+.asr-faq-q{font-weight:700;font-size:17px;color:#2d3748;margin:15px 0 5px 0}
+.asr-faq-a{color:#4a5568;margin-bottom:15px}
+.asr-nutri{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;background:#f7fafc;border-radius:10px;padding:15px;margin-top:20px}
+.asr-nutri-item{text-align:center}
+.asr-nutri-val{font-size:16px;font-weight:800;color:#2d3748;display:block}
+.asr-nutri-lbl{font-size:11px;color:#718096;text-transform:uppercase}
+@media print{body *{visibility:hidden}.asr-card,.asr-card *{visibility:visible}.asr-card{position:absolute;left:0;top:0;width:100%;border:none;box-shadow:none}}
+</style>
+
+<div class="asr-wrap">
+
+<div class="asr-bar">
+  <div class="asr-bar-left">
+    <a href="#recipe" class="asr-btn-jump">⬇ Jump to Recipe</a>
+  </div>
+  <div class="asr-actions">
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Recipe</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('wa')">💬 WhatsApp</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('pin')">📌 Pinterest</button>
+  </div>
+</div>
+
+<p>A warm chocolate mug cake solves late-night sweet cravings faster than driving to any bakery. You only need a standard coffee mug, basic pantry staples, and exactly 70 seconds in the microwave to make a bakery-level chocolate sponge cake with a molten chocolate center.</p>
+
+<div class="asr-tiles">
+  <div class="asr-tile">
+    <span class="asr-tile-num">2 Mins</span>
+    <span class="asr-tile-lbl">Prep Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">70 Secs</span>
+    <span class="asr-tile-lbl">Cook Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">3 Mins</span>
+    <span class="asr-tile-lbl">Total Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">1 Mug</span>
+    <span class="asr-tile-lbl">Servings</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">Easy</span>
+    <span class="asr-tile-lbl">Difficulty</span>
+  </div>
+</div>
+
+<h2>Why This 2-Minute Chocolate Mug Cake Works</h2>
+<p>Most microwave mug cakes turn out spongy or rubbery because of whole eggs. Because one standard egg contains too much liquid and protein for a single portion, it toughens up under microwave heat. This recipe skips the egg entirely and balances milk, butter, and Dutch cocoa for a rich, moist texture every time.</p>
+
+<div id="recipe" class="asr-card">
+  <div class="asr-card-head">
+    <h3 class="asr-card-title">🍫 Microwave Chocolate Mug Cake</h3>
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Card</button>
+  </div>
+
+  <h4>🛒 Ingredients Checklist</h4>
+  <ul class="asr-ing-list">
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>4 tablespoons</strong> all-purpose flour</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>2 tablespoons</strong> granulated white sugar</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 tablespoon</strong> unsweetened cocoa powder (Dutch-processed preferred)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/4 teaspoon</strong> baking powder</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 pinch</strong> fine table salt</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>3 tablespoons</strong> whole milk (or oat milk)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 tablespoon</strong> melted butter (or neutral cooking oil)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/4 teaspoon</strong> pure vanilla extract</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 tablespoon</strong> semi-sweet chocolate chips (placed in center)</span></li>
+  </ul>
+
+  <h4>👩‍🍳 Step-by-Step Instructions</h4>
+  <ol class="asr-steps">
+    <li class="asr-step-item">
+      <span class="asr-step-badge">1</span>
+      <div class="asr-step-text"><strong>Whisk Dry Ingredients:</strong> In a microwave-safe ceramic mug (at least 12 oz capacity), add flour, sugar, cocoa powder, baking powder, and a pinch of salt. Fork-whisk thoroughly until no cocoa lumps remain.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">2</span>
+      <div class="asr-step-text"><strong>Stir in Liquids:</strong> Pour in milk, melted butter, and vanilla extract. Whisk with your fork until you get a smooth, glossy chocolate batter. Drop the tablespoon of chocolate chips directly in the center of the batter without stirring.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">3</span>
+      <div class="asr-step-text"><strong>Microwave & Rest:</strong> Microwave on high power (800–1000W) for 65 to 70 seconds. The top should look just set and moist. Let cool for 2 minutes before enjoying warm with a scoop of vanilla ice cream.</div>
+    </li>
+  </ol>
+
+  <div class="asr-nutri">
+    <div class="asr-nutri-item"><span class="asr-nutri-val">285</span><span class="asr-nutri-lbl">Calories</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">38g</span><span class="asr-nutri-lbl">Carbs</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">5g</span><span class="asr-nutri-lbl">Protein</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">13g</span><span class="asr-nutri-lbl">Fat</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">21g</span><span class="asr-nutri-lbl">Sugar</span></div>
+  </div>
+</div>
+
+<div class="asr-tips">
+  <strong>💡 Baker's Pro Tips:</strong>
+  <ul>
+    <li><strong>Use a 12 oz Mug:</strong> Mug cakes rise quickly while heating in the microwave before settling. Using a spacious 12-ounce mug prevents chocolate batter from spilling over.</li>
+    <li><strong>Do Not Overcook:</strong> 70 seconds is plenty. If you keep cooking past 80 seconds, the cake will dry out. Remember it keeps cooking slightly while resting.</li>
+    <li><strong>Center Chocolate Trick:</strong> Dropping chocolate chips into the center creates a molten lava pocket when you dig your spoon inside.</li>
+  </ul>
+</div>
+
+<div class="asr-faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="asr-faq-q">Can I make this chocolate mug cake dairy-free or vegan?</div>
+  <div class="asr-faq-a">Yes. Replace whole milk with almond milk, oat milk, or soy milk, and replace butter with melted coconut oil or vegetable oil. Use dairy-free dark chocolate chips for the center.</div>
+
+  <div class="asr-faq-q">Why did my mug cake turn out chewy?</div>
+  <div class="asr-faq-a">Chewy mug cakes happen when batter is overmixed or heated too long in high-wattage microwaves. Stir only until the flour disappears, and start testing at 60 seconds if your microwave is 1100W+.</div>
+
+  <div class="asr-faq-q">Can I bake this in a conventional oven instead?</div>
+  <div class="asr-faq-a">Yes. In an oven-safe ramekin, bake at 350°F (175°C) for 12 to 14 minutes until a toothpick inserted near the edge comes out clean.</div>
+</div>
+
+</div>
+
+<!-- PRINT & SHARE SCRIPTS -->
+<script>
+function asrPrint(){window.print();}
+function asrShare(platform){
+  var u=encodeURIComponent(window.location.href);
+  var t=encodeURIComponent(document.title);
+  if(platform==='wa'){window.open('https://api.whatsapp.com/send?text='+t+'%20'+u,'_blank');}
+  else if(platform==='pin'){window.open('https://pinterest.com/pin/create/button/?url='+u+'&description='+t,'_blank');}
+}
+</script>
+
+<!-- SCHEMA JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Recipe",
+      "name": "Moist Chocolate Mug Cake in Microwave",
+      "image": "https://allsarahrecipes.com/wp-content/uploads/2026/10/chocolate-mug-cake-easy-recipe.webp",
+      "description": "A rich and moist chocolate mug cake made in 2 minutes using simple pantry staples and a microwave. Perfectly fluffy texture with a molten chocolate center.",
+      "prepTime": "PT2M",
+      "cookTime": "PT1M10S",
+      "totalTime": "PT3M",
+      "recipeYield": "1 serving",
+      "recipeCategory": "Dessert",
+      "recipeCuisine": "American",
+      "keywords": "chocolate mug cake, microwave cake, 2 minute dessert, easy mug cake without egg",
+      "nutrition": {
+        "@type": "NutritionInformation",
+        "calories": "285 calories",
+        "carbohydrateContent": "38 g",
+        "proteinContent": "5 g",
+        "fatContent": "13 g"
+      },
+      "recipeIngredient": [
+        "4 tablespoons all-purpose flour",
+        "2 tablespoons granulated sugar",
+        "1 tablespoon unsweetened cocoa powder",
+        "1/4 teaspoon baking powder",
+        "1 pinch salt",
+        "3 tablespoons milk",
+        "1 tablespoon melted butter",
+        "1/4 teaspoon vanilla extract",
+        "1 tablespoon semi-sweet chocolate chips"
+      ],
+      "recipeInstructions": [
+        {
+          "@type": "HowToStep",
+          "name": "Whisk dry ingredients",
+          "text": "Whisk flour, sugar, cocoa powder, baking powder, and salt together inside a 12 oz mug."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Add wet ingredients",
+          "text": "Add milk, melted butter, and vanilla extract. Whisk until smooth, then drop chocolate chips into the center."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Microwave",
+          "text": "Microwave on high power for 65 to 70 seconds. Rest for 2 minutes before serving."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I make this chocolate mug cake dairy-free or vegan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Replace whole milk with almond or oat milk, and butter with melted coconut oil or vegetable oil. Use dairy-free chocolate chips."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my mug cake turn out chewy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chewy mug cakes happen when batter is overmixed or heated too long in high-wattage microwaves. Stir only until combined."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

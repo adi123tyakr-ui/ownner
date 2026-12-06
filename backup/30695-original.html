@@ -1,0 +1,241 @@
+
+<!-- CSS STYLES MATCHING REFERENCE 9303 -->
+<style>
+.asr-wrap{max-width:860px;margin:0 auto;padding:0 15px;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7}
+.asr-bar{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:12px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:25px 0}
+.asr-bar-left{display:flex;align-items:center;gap:10px}
+.asr-btn-jump{background:#e53e3e;color:#fff!important;text-decoration:none!important;font-weight:700;font-size:14px;padding:9px 18px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;transition:background 0.2s}
+.asr-btn-jump:hover{background:#c53030}
+.asr-actions{display:flex;align-items:center;gap:8px}
+.asr-action-btn{background:#fff;border:1px solid #cbd5e0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;color:#4a5568!important;text-decoration:none!important;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.2s}
+.asr-action-btn:hover{background:#edf2f7;border-color:#a0aec0}
+.asr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:25px 0}
+.asr-tile{background:#f7fafc;border:1px solid #edf2f7;border-radius:10px;padding:12px;text-align:center}
+.asr-tile-num{font-size:18px;font-weight:800;color:#2d3748;display:block}
+.asr-tile-lbl{font-size:11px;font-weight:700;text-transform:uppercase;color:#718096;letter-spacing:0.5px}
+.asr-card{background:#ffffff;border:2px solid #e2e8f0;border-radius:14px;padding:25px;margin:35px 0;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05)}
+.asr-card-head{border-bottom:2px dashed #e2e8f0;padding-bottom:15px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.asr-card-title{font-size:24px;font-weight:800;color:#1a202c;margin:0}
+.asr-ing-list{list-style:none!important;padding:0!important;margin:0 0 25px 0}
+.asr-ing-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #edf2f7}
+.asr-check{margin-top:5px;cursor:pointer;accent-color:#e53e3e;width:17px;height:17px}
+.asr-steps{counter-reset:step-counter;list-style:none!important;padding:0!important;margin:0}
+.asr-step-item{position:relative;padding-left:45px;margin-bottom:22px}
+.asr-step-badge{position:absolute;left:0;top:2px;width:30px;height:30px;background:#e53e3e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.asr-step-text{color:#2d3748;font-size:16px}
+.asr-tips{background:#ebf8ff;border-left:4px solid #3182ce;border-radius:0 8px 8px 0;padding:16px;margin:25px 0}
+.asr-faq{margin-top:35px}
+.asr-faq-q{font-weight:700;font-size:17px;color:#2d3748;margin:15px 0 5px 0}
+.asr-faq-a{color:#4a5568;margin-bottom:15px}
+.asr-nutri{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;background:#f7fafc;border-radius:10px;padding:15px;margin-top:20px}
+.asr-nutri-item{text-align:center}
+.asr-nutri-val{font-size:16px;font-weight:800;color:#2d3748;display:block}
+.asr-nutri-lbl{font-size:11px;color:#718096;text-transform:uppercase}
+@media print{body *{visibility:hidden}.asr-card,.asr-card *{visibility:visible}.asr-card{position:absolute;left:0;top:0;width:100%;border:none;box-shadow:none}}
+</style>
+
+<div class="asr-wrap">
+
+<div class="asr-bar">
+  <div class="asr-bar-left">
+    <a href="#recipe" class="asr-btn-jump">⬇ Jump to Recipe</a>
+  </div>
+  <div class="asr-actions">
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Recipe</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('wa')">💬 WhatsApp</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('pin')">📌 Pinterest</button>
+  </div>
+</div>
+
+<p>Crispy smashed potatoes give you the best of two worlds: super crunchy golden edges like french fries, and soft, fluffy interiors like mashed potatoes. Smothered in roasted garlic butter and sea salt flakes, this side dish disappears in minutes at any dinner table.</p>
+
+<div class="asr-tiles">
+  <div class="asr-tile">
+    <span class="asr-tile-num">10 Mins</span>
+    <span class="asr-tile-lbl">Prep Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">35 Mins</span>
+    <span class="asr-tile-lbl">Cook Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">45 Mins</span>
+    <span class="asr-tile-lbl">Total Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">4 Servings</span>
+    <span class="asr-tile-lbl">Servings</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">Easy</span>
+    <span class="asr-tile-lbl">Difficulty</span>
+  </div>
+</div>
+
+<h2>The Secret to Ultra-Crispy Smashed Potatoes</h2>
+<p>The secret lies in the two-step process: first boil until fork-tender, let them steam-dry on your cutting board, then smash them flat with a drinking glass. Letting excess water evaporate before roasting ensures maximum crispiness when olive oil and butter hit the jagged edges in a hot 425°F oven.</p>
+
+<div id="recipe" class="asr-card">
+  <div class="asr-card-head">
+    <h3 class="asr-card-title">🥔 Garlic Butter Crispy Smashed Potatoes</h3>
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Card</button>
+  </div>
+
+  <h4>🛒 Ingredients Checklist</h4>
+  <ul class="asr-ing-list">
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>2 lbs (900g)</strong> baby yellow or red potatoes (uniform bite-sized)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>3 tablespoons</strong> extra virgin olive oil</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>3 tablespoons</strong> unsalted butter, melted</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>4 cloves</strong> fresh garlic, finely minced</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 teaspoon</strong> sea salt (plus salt for boiling water)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/2 teaspoon</strong> freshly cracked black pepper</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/2 teaspoon</strong> smoked paprika or onion powder</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>2 tablespoons</strong> chopped fresh parsley or rosemary</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>Optional:</strong> 1/4 cup finely grated Parmesan cheese</span></li>
+  </ul>
+
+  <h4>👩‍🍳 Step-by-Step Instructions</h4>
+  <ol class="asr-steps">
+    <li class="asr-step-item">
+      <span class="asr-step-badge">1</span>
+      <div class="asr-step-text"><strong>Boil the Potatoes:</strong> Place whole baby potatoes in a large pot, cover with cold water, and stir in 1 tablespoon of salt. Bring to a boil over medium-high heat and simmer for 15 to 18 minutes until completely fork-tender. Drain well and let steam-dry for 5 minutes.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">2</span>
+      <div class="asr-step-text"><strong>Smash Flat:</strong> Preheat oven to 425°F (220°C). Grease a large rimmed baking sheet with 1 tablespoon of olive oil. Arrange potatoes with space between them. Using the bottom of a heavy drinking glass or potato masher, gently press down on each potato until flattened to about 1/2-inch thickness.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">3</span>
+      <div class="asr-step-text"><strong>Brush with Garlic Butter:</strong> In a small bowl, whisk melted butter, remaining 2 tablespoons olive oil, minced garlic, sea salt, black pepper, and smoked paprika. Liberally brush mixture across all smashed potatoes, getting into every craggy crevice.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">4</span>
+      <div class="asr-step-text"><strong>Roast until Crispy:</strong> Bake at 425°F (220°C) for 25 to 30 minutes until edges are deeply golden and crackling crisp. For an extra crunch, sprinkle with parmesan during the last 5 minutes. Garnish with fresh herbs and serve piping hot.</div>
+    </li>
+  </ol>
+
+  <div class="asr-nutri">
+    <div class="asr-nutri-item"><span class="asr-nutri-val">215</span><span class="asr-nutri-lbl">Calories</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">27g</span><span class="asr-nutri-lbl">Carbs</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">3g</span><span class="asr-nutri-lbl">Protein</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">11g</span><span class="asr-nutri-lbl">Fat</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">3g</span><span class="asr-nutri-lbl">Fiber</span></div>
+  </div>
+</div>
+
+<div class="asr-tips">
+  <strong>💡 Chef's Secret Tips:</strong>
+  <ul>
+    <li><strong>Steam-Dry Before Smashing:</strong> Never smash wet potatoes right out of the pot. Trapped surface moisture creates steam instead of crispiness in the oven. 5 minutes of air drying makes a huge difference.</li>
+    <li><strong>Oil the Glass:</strong> Lightly coat the bottom of your drinking glass with olive oil so it releases cleanly from the smashed potatoes without tearing skin away.</li>
+    <li><strong>High Heat is Mandatory:</strong> Don't bake lower than 425°F (220°C). High oven heat caramelizes the jagged edges quickly while keeping the center creamy.</li>
+  </ul>
+</div>
+
+<div class="asr-faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="asr-faq-q">Can I make crispy smashed potatoes in an air fryer?</div>
+  <div class="asr-faq-a">Yes. Boil and smash potatoes as directed, then place in a single layer in your air fryer basket at 400°F (200°C) for 12 to 15 minutes until super crispy.</div>
+
+  <div class="asr-faq-q">What are the best potatoes to use for smashed potatoes?</div>
+  <div class="asr-faq-a">Baby Yukon Gold or small yellow potatoes are best because their thin skins crisp up wonderfully while their yellow flesh stays naturally buttery. Small red potatoes are also great.</div>
+
+  <div class="asr-faq-q">How do I reheat leftovers without losing crispiness?</div>
+  <div class="asr-faq-a">Reheat in an oven or air fryer at 400°F (200°C) for 5 to 7 minutes. Avoid the microwave, which turns roasted potatoes soft.</div>
+</div>
+
+</div>
+
+<!-- PRINT & SHARE SCRIPTS -->
+<script>
+function asrPrint(){window.print();}
+function asrShare(platform){
+  var u=encodeURIComponent(window.location.href);
+  var t=encodeURIComponent(document.title);
+  if(platform==='wa'){window.open('https://api.whatsapp.com/send?text='+t+'%20'+u,'_blank');}
+  else if(platform==='pin'){window.open('https://pinterest.com/pin/create/button/?url='+u+'&description='+t,'_blank');}
+}
+</script>
+
+<!-- SCHEMA JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Recipe",
+      "name": "Crispy Smashed Potatoes with Garlic Butter",
+      "image": "https://allsarahrecipes.com/wp-content/uploads/2026/10/garlic-butter-crispy-smashed-potatoes.webp",
+      "description": "Ultra crispy oven roasted smashed baby potatoes brushed with garlic butter and fresh rosemary. Crispy golden edges with a fluffy mashed potato center.",
+      "prepTime": "PT10M",
+      "cookTime": "PT35M",
+      "totalTime": "PT45M",
+      "recipeYield": "4 servings",
+      "recipeCategory": "Side Dish",
+      "recipeCuisine": "American",
+      "keywords": "crispy smashed potatoes, garlic butter potatoes, roasted smashed potatoes, easy potato side dish",
+      "nutrition": {
+        "@type": "NutritionInformation",
+        "calories": "215 calories",
+        "carbohydrateContent": "27 g",
+        "proteinContent": "3 g",
+        "fatContent": "11 g",
+        "fiberContent": "3 g"
+      },
+      "recipeIngredient": [
+        "2 lbs baby yellow potatoes",
+        "3 tablespoons extra virgin olive oil",
+        "3 tablespoons melted butter",
+        "4 cloves garlic minced",
+        "1 teaspoon sea salt",
+        "1/2 teaspoon black pepper",
+        "1/2 teaspoon smoked paprika",
+        "2 tablespoons fresh parsley or rosemary"
+      ],
+      "recipeInstructions": [
+        {
+          "@type": "HowToStep",
+          "name": "Boil potatoes",
+          "text": "Boil baby potatoes in salted water for 15-18 minutes until fork-tender, drain, and steam-dry for 5 minutes."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Smash potatoes",
+          "text": "Arrange on an oiled baking sheet and flatten to 1/2-inch with the bottom of a glass."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Season",
+          "text": "Brush thoroughly with olive oil, melted butter, garlic, salt, pepper, and paprika."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Roast",
+          "text": "Roast at 425°F (220°C) for 25 to 30 minutes until deep golden and crunchy."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I make crispy smashed potatoes in an air fryer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Place boiled and smashed potatoes in an air fryer basket at 400°F (200°C) for 12 to 15 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the best potatoes to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Baby Yukon Gold potatoes offer the creamiest center and crisp thin skin, but small red potatoes also work great."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

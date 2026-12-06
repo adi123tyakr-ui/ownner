@@ -1,0 +1,242 @@
+
+<!-- CSS STYLES MATCHING REFERENCE 9303 -->
+<style>
+.asr-wrap{max-width:860px;margin:0 auto;padding:0 15px;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7}
+.asr-bar{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:12px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:25px 0}
+.asr-bar-left{display:flex;align-items:center;gap:10px}
+.asr-btn-jump{background:#e53e3e;color:#fff!important;text-decoration:none!important;font-weight:700;font-size:14px;padding:9px 18px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;transition:background 0.2s}
+.asr-btn-jump:hover{background:#c53030}
+.asr-actions{display:flex;align-items:center;gap:8px}
+.asr-action-btn{background:#fff;border:1px solid #cbd5e0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;color:#4a5568!important;text-decoration:none!important;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.2s}
+.asr-action-btn:hover{background:#edf2f7;border-color:#a0aec0}
+.asr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:25px 0}
+.asr-tile{background:#f7fafc;border:1px solid #edf2f7;border-radius:10px;padding:12px;text-align:center}
+.asr-tile-num{font-size:18px;font-weight:800;color:#2d3748;display:block}
+.asr-tile-lbl{font-size:11px;font-weight:700;text-transform:uppercase;color:#718096;letter-spacing:0.5px}
+.asr-card{background:#ffffff;border:2px solid #e2e8f0;border-radius:14px;padding:25px;margin:35px 0;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05)}
+.asr-card-head{border-bottom:2px dashed #e2e8f0;padding-bottom:15px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.asr-card-title{font-size:24px;font-weight:800;color:#1a202c;margin:0}
+.asr-ing-list{list-style:none!important;padding:0!important;margin:0 0 25px 0}
+.asr-ing-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #edf2f7}
+.asr-check{margin-top:5px;cursor:pointer;accent-color:#e53e3e;width:17px;height:17px}
+.asr-steps{counter-reset:step-counter;list-style:none!important;padding:0!important;margin:0}
+.asr-step-item{position:relative;padding-left:45px;margin-bottom:22px}
+.asr-step-badge{position:absolute;left:0;top:2px;width:30px;height:30px;background:#e53e3e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.asr-step-text{color:#2d3748;font-size:16px}
+.asr-tips{background:#ebf8ff;border-left:4px solid #3182ce;border-radius:0 8px 8px 0;padding:16px;margin:25px 0}
+.asr-faq{margin-top:35px}
+.asr-faq-q{font-weight:700;font-size:17px;color:#2d3748;margin:15px 0 5px 0}
+.asr-faq-a{color:#4a5568;margin-bottom:15px}
+.asr-nutri{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;background:#f7fafc;border-radius:10px;padding:15px;margin-top:20px}
+.asr-nutri-item{text-align:center}
+.asr-nutri-val{font-size:16px;font-weight:800;color:#2d3748;display:block}
+.asr-nutri-lbl{font-size:11px;color:#718096;text-transform:uppercase}
+@media print{body *{visibility:hidden}.asr-card,.asr-card *{visibility:visible}.asr-card{position:absolute;left:0;top:0;width:100%;border:none;box-shadow:none}}
+</style>
+
+<div class="asr-wrap">
+
+<div class="asr-bar">
+  <div class="asr-bar-left">
+    <a href="#recipe" class="asr-btn-jump">⬇ Jump to Recipe</a>
+  </div>
+  <div class="asr-actions">
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Recipe</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('wa')">💬 WhatsApp</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('pin')">📌 Pinterest</button>
+  </div>
+</div>
+
+<p>Fluffy cottage cheese pancakes pack over 30 grams of natural protein per batch without tasting sour or grainy. Blending whole-milk cottage cheese with rolled oats and fresh eggs yields light, golden pancakes that rival your favorite diner stack.</p>
+
+<div class="asr-tiles">
+  <div class="asr-tile">
+    <span class="asr-tile-num">5 Mins</span>
+    <span class="asr-tile-lbl">Prep Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">8 Mins</span>
+    <span class="asr-tile-lbl">Cook Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">13 Mins</span>
+    <span class="asr-tile-lbl">Total Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">2 Servings</span>
+    <span class="asr-tile-lbl">Servings</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">Easy</span>
+    <span class="asr-tile-lbl">Difficulty</span>
+  </div>
+</div>
+
+<h2>Why You Will Love Blender Cottage Cheese Pancakes</h2>
+<p>Traditional protein pancakes made with protein powders often end up chalky and dry. Cottage cheese solves that by acting as a natural source of casein and whey protein that melts smoothly into the batter. When blended, the cheese curd texture completely vanishes, leaving you with an airy pancake that stays tender and juicy inside.</p>
+
+<div id="recipe" class="asr-card">
+  <div class="asr-card-head">
+    <h3 class="asr-card-title">🥞 Fluffy Cottage Cheese Pancakes</h3>
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Card</button>
+  </div>
+
+  <h4>🛒 Ingredients Checklist</h4>
+  <ul class="asr-ing-list">
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 cup</strong> cottage cheese (4% whole milk preferred)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>2 large</strong> whole eggs</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 cup</strong> rolled old-fashioned oats (or oat flour)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 teaspoon</strong> baking powder</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 teaspoon</strong> pure vanilla extract</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 tablespoon</strong> pure maple syrup (or honey)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/4 teaspoon</strong> ground cinnamon</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 pinch</strong> sea salt</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 tablespoon</strong> butter or coconut oil (for the skillet)</span></li>
+  </ul>
+
+  <h4>👩‍🍳 Step-by-Step Instructions</h4>
+  <ol class="asr-steps">
+    <li class="asr-step-item">
+      <span class="asr-step-badge">1</span>
+      <div class="asr-step-text"><strong>Blend the Batter:</strong> Add cottage cheese, eggs, oats, baking powder, vanilla, maple syrup, cinnamon, and salt into a high-speed blender. Blend on high for 30 to 45 seconds until smooth and creamy. Let batter rest for 3 minutes to thicken naturally.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">2</span>
+      <div class="asr-step-text"><strong>Heat Griddle:</strong> Heat a non-stick skillet or griddle over medium-low heat. Add a dab of butter to coat the surface evenly.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">3</span>
+      <div class="asr-step-text"><strong>Cook Low & Slow:</strong> Pour 1/4 cup of batter for each pancake. Cook for 2 to 3 minutes until bubbles form on top and the edges begin to set golden brown.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">4</span>
+      <div class="asr-step-text"><strong>Flip & Serve:</strong> Gently flip with a wide spatula and cook the other side for 1 to 2 minutes until puffed and golden. Stack warm and top with fresh berries and warm maple syrup.</div>
+    </li>
+  </ol>
+
+  <div class="asr-nutri">
+    <div class="asr-nutri-item"><span class="asr-nutri-val">290</span><span class="asr-nutri-lbl">Calories</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">28g</span><span class="asr-nutri-lbl">Carbs</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">19g</span><span class="asr-nutri-lbl">Protein</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">9g</span><span class="asr-nutri-lbl">Fat</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">4g</span><span class="asr-nutri-lbl">Fiber</span></div>
+  </div>
+</div>
+
+<div class="asr-tips">
+  <strong>💡 Cooking Tips for Best Fluffiness:</strong>
+  <ul>
+    <li><strong>Keep Heat on Medium-Low:</strong> Cottage cheese batter browns faster than standard flour batter because of natural milk sugars. Keeping the skillet on medium-low prevents burning before the inside sets.</li>
+    <li><strong>Old-Fashioned Oats:</strong> Rolled oats give structure without adding refined white flour. If you only have oat flour, substitute 1 cup directly.</li>
+    <li><strong>Meal Prep Friendly:</strong> Cook a double batch on Sunday, store them in an airtight container in the fridge, and pop them in the toaster for 60 seconds on busy weekday mornings.</li>
+  </ul>
+</div>
+
+<div class="asr-faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="asr-faq-q">Do these pancakes taste like cottage cheese?</div>
+  <div class="asr-faq-a">No. Once blended and cooked with vanilla and cinnamon, all curd texture disappears completely. They taste rich, buttery, and slightly sweet, like classic buttermilk pancakes.</div>
+
+  <div class="asr-faq-q">Can I use low-fat or fat-free cottage cheese?</div>
+  <div class="asr-faq-a">Yes. 2% or fat-free cottage cheese works, but 4% whole-milk cottage cheese delivers the richest texture and moisture.</div>
+
+  <div class="asr-faq-q">Can I freeze cottage cheese pancakes?</div>
+  <div class="asr-faq-a">Yes. Lay cooled pancakes on a parchment sheet and freeze for 1 hour, then transfer into a freezer bag for up to 2 months. Reheat directly in your toaster.</div>
+</div>
+
+</div>
+
+<!-- PRINT & SHARE SCRIPTS -->
+<script>
+function asrPrint(){window.print();}
+function asrShare(platform){
+  var u=encodeURIComponent(window.location.href);
+  var t=encodeURIComponent(document.title);
+  if(platform==='wa'){window.open('https://api.whatsapp.com/send?text='+t+'%20'+u,'_blank');}
+  else if(platform==='pin'){window.open('https://pinterest.com/pin/create/button/?url='+u+'&description='+t,'_blank');}
+}
+</script>
+
+<!-- SCHEMA JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Recipe",
+      "name": "High-Protein Cottage Cheese Pancakes",
+      "image": "https://allsarahrecipes.com/wp-content/uploads/2026/10/high-protein-cottage-cheese-pancakes.webp",
+      "description": "Fluffy, high-protein cottage cheese pancakes made in a blender with rolled oats and fresh eggs. Quick 15-minute breakfast packed with 19g protein per serving.",
+      "prepTime": "PT5M",
+      "cookTime": "PT8M",
+      "totalTime": "PT13M",
+      "recipeYield": "2 servings (6 pancakes)",
+      "recipeCategory": "Breakfast",
+      "recipeCuisine": "American",
+      "keywords": "cottage cheese pancakes, protein pancakes, blender oat pancakes, healthy breakfast",
+      "nutrition": {
+        "@type": "NutritionInformation",
+        "calories": "290 calories",
+        "carbohydrateContent": "28 g",
+        "proteinContent": "19 g",
+        "fatContent": "9 g",
+        "fiberContent": "4 g"
+      },
+      "recipeIngredient": [
+        "1 cup cottage cheese",
+        "2 large eggs",
+        "1 cup rolled old-fashioned oats",
+        "1 teaspoon baking powder",
+        "1 teaspoon vanilla extract",
+        "1 tablespoon maple syrup",
+        "1/4 teaspoon cinnamon",
+        "1 pinch salt",
+        "1 tablespoon butter for cooking"
+      ],
+      "recipeInstructions": [
+        {
+          "@type": "HowToStep",
+          "name": "Blend batter",
+          "text": "Blend cottage cheese, eggs, oats, baking powder, vanilla, maple syrup, cinnamon, and salt in a blender until completely smooth."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Heat griddle",
+          "text": "Preheat a non-stick skillet or griddle over medium-low heat with a little butter."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Cook pancakes",
+          "text": "Pour 1/4 cup batter per pancake and cook 2 to 3 minutes until bubbles form."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Flip and serve",
+          "text": "Flip gently and cook for another 1 to 2 minutes until golden brown and puffed."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do these pancakes taste like cottage cheese?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Blending breaks down curds completely, creating a rich buttermilk pancake texture without cheesy flavor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I freeze cottage cheese pancakes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Freeze on parchment paper for 1 hour, store in bags up to 2 months, and reheat in a toaster."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

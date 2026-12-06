@@ -1,0 +1,234 @@
+
+<!-- CSS STYLES MATCHING REFERENCE 9303 -->
+<style>
+.asr-wrap{max-width:860px;margin:0 auto;padding:0 15px;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7}
+.asr-bar{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:12px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:25px 0}
+.asr-bar-left{display:flex;align-items:center;gap:10px}
+.asr-btn-jump{background:#e53e3e;color:#fff!important;text-decoration:none!important;font-weight:700;font-size:14px;padding:9px 18px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;transition:background 0.2s}
+.asr-btn-jump:hover{background:#c53030}
+.asr-actions{display:flex;align-items:center;gap:8px}
+.asr-action-btn{background:#fff;border:1px solid #cbd5e0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;color:#4a5568!important;text-decoration:none!important;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.2s}
+.asr-action-btn:hover{background:#edf2f7;border-color:#a0aec0}
+.asr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:25px 0}
+.asr-tile{background:#f7fafc;border:1px solid #edf2f7;border-radius:10px;padding:12px;text-align:center}
+.asr-tile-num{font-size:18px;font-weight:800;color:#2d3748;display:block}
+.asr-tile-lbl{font-size:11px;font-weight:700;text-transform:uppercase;color:#718096;letter-spacing:0.5px}
+.asr-card{background:#ffffff;border:2px solid #e2e8f0;border-radius:14px;padding:25px;margin:35px 0;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05)}
+.asr-card-head{border-bottom:2px dashed #e2e8f0;padding-bottom:15px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.asr-card-title{font-size:24px;font-weight:800;color:#1a202c;margin:0}
+.asr-ing-list{list-style:none!important;padding:0!important;margin:0 0 25px 0}
+.asr-ing-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #edf2f7}
+.asr-check{margin-top:5px;cursor:pointer;accent-color:#e53e3e;width:17px;height:17px}
+.asr-steps{counter-reset:step-counter;list-style:none!important;padding:0!important;margin:0}
+.asr-step-item{position:relative;padding-left:45px;margin-bottom:22px}
+.asr-step-badge{position:absolute;left:0;top:2px;width:30px;height:30px;background:#e53e3e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.asr-step-text{color:#2d3748;font-size:16px}
+.asr-tips{background:#ebf8ff;border-left:4px solid #3182ce;border-radius:0 8px 8px 0;padding:16px;margin:25px 0}
+.asr-faq{margin-top:35px}
+.asr-faq-q{font-weight:700;font-size:17px;color:#2d3748;margin:15px 0 5px 0}
+.asr-faq-a{color:#4a5568;margin-bottom:15px}
+.asr-nutri{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;background:#f7fafc;border-radius:10px;padding:15px;margin-top:20px}
+.asr-nutri-item{text-align:center}
+.asr-nutri-val{font-size:16px;font-weight:800;color:#2d3748;display:block}
+.asr-nutri-lbl{font-size:11px;color:#718096;text-transform:uppercase}
+@media print{body *{visibility:hidden}.asr-card,.asr-card *{visibility:visible}.asr-card{position:absolute;left:0;top:0;width:100%;border:none;box-shadow:none}}
+</style>
+
+<div class="asr-wrap">
+
+<div class="asr-bar">
+  <div class="asr-bar-left">
+    <a href="#recipe" class="asr-btn-jump">⬇ Jump to Recipe</a>
+  </div>
+  <div class="asr-actions">
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Recipe</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('wa')">💬 WhatsApp</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('pin')">📌 Pinterest</button>
+  </div>
+</div>
+
+<p>Air fryer garlic bread gives you deeply golden, ultra-crispy crusts and buttery, garlic-soaked crumb in just 5 minutes without turning on the big oven. Slices come out toasted to perfection with bubbling mozzarella cheese and fresh garden parsley.</p>
+
+<div class="asr-tiles">
+  <div class="asr-tile">
+    <span class="asr-tile-num">5 Mins</span>
+    <span class="asr-tile-lbl">Prep Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">5 Mins</span>
+    <span class="asr-tile-lbl">Cook Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">10 Mins</span>
+    <span class="asr-tile-lbl">Total Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">4 Slices</span>
+    <span class="asr-tile-lbl">Servings</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">Easy</span>
+    <span class="asr-tile-lbl">Difficulty</span>
+  </div>
+</div>
+
+<h2>Why Make Garlic Bread in the Air Fryer?</h2>
+<p>Preheating a standard kitchen oven for just a few slices of bread wastes electricity and time. The air fryer’s rapid top-down convection heat toasts the crust quickly while keeping the center soft and soaking up melted garlic butter without getting dried out or rock-hard.</p>
+
+<div id="recipe" class="asr-card">
+  <div class="asr-card-head">
+    <h3 class="asr-card-title">🥖 Crispy Air Fryer Garlic Toast</h3>
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Card</button>
+  </div>
+
+  <h4>🛒 Ingredients Checklist</h4>
+  <ul class="asr-ing-list">
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 small</strong> French baguette, ciabatta, or Italian loaf (sliced into 1-inch thick pieces)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>4 tablespoons</strong> unsalted butter, softened to room temperature</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 tablespoon</strong> extra virgin olive oil</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>4 cloves</strong> fresh garlic, finely grated or pressed</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>2 tablespoons</strong> finely chopped fresh flat-leaf parsley</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/4 teaspoon</strong> kosher sea salt</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 pinch</strong> red pepper flakes (optional for mild heat)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/2 cup</strong> shredded low-moisture mozzarella or parmesan cheese</span></li>
+  </ul>
+
+  <h4>👩‍🍳 Step-by-Step Instructions</h4>
+  <ol class="asr-steps">
+    <li class="asr-step-item">
+      <span class="asr-step-badge">1</span>
+      <div class="asr-step-text"><strong>Mix Garlic Herb Butter:</strong> In a medium bowl, combine softened butter, olive oil, grated garlic, chopped fresh parsley, sea salt, and optional red pepper flakes. Mash with a fork until thoroughly blended.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">2</span>
+      <div class="asr-step-text"><strong>Spread Generously:</strong> Spread garlic butter mixture evenly from edge to edge on each slice of bread. Top each slice with shredded mozzarella or grated parmesan cheese.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">3</span>
+      <div class="asr-step-text"><strong>Air Fry:</strong> Preheat your air fryer to 350°F (175°C). Place bread slices in a single layer in the air fryer basket (do not overlap). Air fry for 4 to 5 minutes until the edges are golden brown and the cheese is melted and bubbling.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">4</span>
+      <div class="asr-step-text"><strong>Garnish & Serve:</strong> Carefully remove using tongs, garnish with extra fresh parsley, and serve immediately alongside pasta, soup, or salads.</div>
+    </li>
+  </ol>
+
+  <div class="asr-nutri">
+    <div class="asr-nutri-item"><span class="asr-nutri-val">185</span><span class="asr-nutri-lbl">Calories</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">16g</span><span class="asr-nutri-lbl">Carbs</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">5g</span><span class="asr-nutri-lbl">Protein</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">11g</span><span class="asr-nutri-lbl">Fat</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">1g</span><span class="asr-nutri-lbl">Fiber</span></div>
+  </div>
+</div>
+
+<div class="asr-tips">
+  <strong>💡 Air Fryer Tips for Crispy Success:</strong>
+  <ul>
+    <li><strong>Keep Temperature at 350°F:</strong> High heat (like 400°F) burns minced garlic before the bread toasts through. Cooking at 350°F toasts bread evenly while allowing garlic to mellow into sweet roasted notes.</li>
+    <li><strong>Single Layer Only:</strong> Do not stack bread slices in the basket. The circulating air needs direct access to toast each surface crisp.</li>
+    <li><strong>Freeze Ahead:</strong> Butter your bread slices, wrap them in foil, and freeze. Cook directly from frozen at 350°F for 6 to 7 minutes for instant garlic bread anytime.</li>
+  </ul>
+</div>
+
+<div class="asr-faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="asr-faq-q">Can I make this garlic bread without cheese?</div>
+  <div class="asr-faq-a">Yes. Simply omit the mozzarella. The plain garlic butter toast will come out super crispy and delicious in just 4 minutes.</div>
+
+  <div class="asr-faq-q">What bread works best in an air fryer?</div>
+  <div class="asr-faq-a">French baguettes, ciabatta, sourdough, or thick-cut Texas toast are ideal because they have a sturdy structure that holds the rich garlic butter without collapsing.</div>
+
+  <div class="asr-faq-q">Why does my cheese blow off in the air fryer?</div>
+  <div class="asr-faq-a">The powerful fan can blow loose cheese away. Gently press the shredded cheese into the soft butter layer before putting the bread in the basket.</div>
+</div>
+
+</div>
+
+<!-- PRINT & SHARE SCRIPTS -->
+<script>
+function asrPrint(){window.print();}
+function asrShare(platform){
+  var u=encodeURIComponent(window.location.href);
+  var t=encodeURIComponent(document.title);
+  if(platform==='wa'){window.open('https://api.whatsapp.com/send?text='+t+'%20'+u,'_blank');}
+  else if(platform==='pin'){window.open('https://pinterest.com/pin/create/button/?url='+u+'&description='+t,'_blank');}
+}
+</script>
+
+<!-- SCHEMA JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Recipe",
+      "name": "Crispy Air Fryer Garlic Bread",
+      "image": "https://allsarahrecipes.com/wp-content/uploads/2026/10/crispy-air-fryer-garlic-bread.webp",
+      "description": "Ultra crispy air fryer garlic bread made in 10 minutes with fresh garlic butter, fresh parsley, and melted bubbly cheese. Perfect quick side dish.",
+      "prepTime": "PT5M",
+      "cookTime": "PT5M",
+      "totalTime": "PT10M",
+      "recipeYield": "4 servings",
+      "recipeCategory": "Side Dish",
+      "recipeCuisine": "Italian-American",
+      "keywords": "air fryer garlic bread, crispy garlic toast, 10 minute garlic bread, cheesy garlic bread",
+      "nutrition": {
+        "@type": "NutritionInformation",
+        "calories": "185 calories",
+        "carbohydrateContent": "16 g",
+        "proteinContent": "5 g",
+        "fatContent": "11 g",
+        "fiberContent": "1 g"
+      },
+      "recipeIngredient": [
+        "1 French baguette sliced into 1-inch pieces",
+        "4 tablespoons softened butter",
+        "1 tablespoon olive oil",
+        "4 cloves garlic minced",
+        "2 tablespoons fresh parsley chopped",
+        "1/4 teaspoon kosher salt",
+        "1/2 cup shredded mozzarella cheese"
+      ],
+      "recipeInstructions": [
+        {
+          "@type": "HowToStep",
+          "name": "Prepare garlic butter",
+          "text": "Mash butter, olive oil, garlic, parsley, and salt together in a bowl."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Spread and top",
+          "text": "Spread mixture over bread slices and press shredded mozzarella into the butter."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Air fry",
+          "text": "Cook in a single layer at 350°F (175°C) for 4 to 5 minutes until crispy and melted."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I make this garlic bread without cheese?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, omit mozzarella for a classic crispy garlic butter toast in 4 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What bread works best?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Baguette, ciabatta, sourdough, or thick Texas toast hold up best under circulating heat."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

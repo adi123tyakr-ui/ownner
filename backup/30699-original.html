@@ -1,0 +1,235 @@
+
+<!-- CSS STYLES MATCHING REFERENCE 9303 -->
+<style>
+.asr-wrap{max-width:860px;margin:0 auto;padding:0 15px;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7}
+.asr-bar{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:12px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:25px 0}
+.asr-bar-left{display:flex;align-items:center;gap:10px}
+.asr-btn-jump{background:#e53e3e;color:#fff!important;text-decoration:none!important;font-weight:700;font-size:14px;padding:9px 18px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;transition:background 0.2s}
+.asr-btn-jump:hover{background:#c53030}
+.asr-actions{display:flex;align-items:center;gap:8px}
+.asr-action-btn{background:#fff;border:1px solid #cbd5e0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;color:#4a5568!important;text-decoration:none!important;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.2s}
+.asr-action-btn:hover{background:#edf2f7;border-color:#a0aec0}
+.asr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:25px 0}
+.asr-tile{background:#f7fafc;border:1px solid #edf2f7;border-radius:10px;padding:12px;text-align:center}
+.asr-tile-num{font-size:18px;font-weight:800;color:#2d3748;display:block}
+.asr-tile-lbl{font-size:11px;font-weight:700;text-transform:uppercase;color:#718096;letter-spacing:0.5px}
+.asr-card{background:#ffffff;border:2px solid #e2e8f0;border-radius:14px;padding:25px;margin:35px 0;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05)}
+.asr-card-head{border-bottom:2px dashed #e2e8f0;padding-bottom:15px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.asr-card-title{font-size:24px;font-weight:800;color:#1a202c;margin:0}
+.asr-ing-list{list-style:none!important;padding:0!important;margin:0 0 25px 0}
+.asr-ing-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #edf2f7}
+.asr-check{margin-top:5px;cursor:pointer;accent-color:#e53e3e;width:17px;height:17px}
+.asr-steps{counter-reset:step-counter;list-style:none!important;padding:0!important;margin:0}
+.asr-step-item{position:relative;padding-left:45px;margin-bottom:22px}
+.asr-step-badge{position:absolute;left:0;top:2px;width:30px;height:30px;background:#e53e3e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.asr-step-text{color:#2d3748;font-size:16px}
+.asr-tips{background:#ebf8ff;border-left:4px solid #3182ce;border-radius:0 8px 8px 0;padding:16px;margin:25px 0}
+.asr-faq{margin-top:35px}
+.asr-faq-q{font-weight:700;font-size:17px;color:#2d3748;margin:15px 0 5px 0}
+.asr-faq-a{color:#4a5568;margin-bottom:15px}
+.asr-nutri{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;background:#f7fafc;border-radius:10px;padding:15px;margin-top:20px}
+.asr-nutri-item{text-align:center}
+.asr-nutri-val{font-size:16px;font-weight:800;color:#2d3748;display:block}
+.asr-nutri-lbl{font-size:11px;color:#718096;text-transform:uppercase}
+@media print{body *{visibility:hidden}.asr-card,.asr-card *{visibility:visible}.asr-card{position:absolute;left:0;top:0;width:100%;border:none;box-shadow:none}}
+</style>
+
+<div class="asr-wrap">
+
+<div class="asr-bar">
+  <div class="asr-bar-left">
+    <a href="#recipe" class="asr-btn-jump">⬇ Jump to Recipe</a>
+  </div>
+  <div class="asr-actions">
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Recipe</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('wa')">💬 WhatsApp</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('pin')">📌 Pinterest</button>
+  </div>
+</div>
+
+<p>Creamy overnight oats are the ultimate grab-and-go morning meal. Taking just five minutes of prep the night before, rolled oats absorb almond milk, chia seeds, and Greek yogurt to create a thick pudding-like breakfast ready as soon as your alarm goes off.</p>
+
+<div class="asr-tiles">
+  <div class="asr-tile">
+    <span class="asr-tile-num">5 Mins</span>
+    <span class="asr-tile-lbl">Prep Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">4 Hours</span>
+    <span class="asr-tile-lbl">Chill Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">4 Hrs 5 Mins</span>
+    <span class="asr-tile-lbl">Total Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">1 Jar</span>
+    <span class="asr-tile-lbl">Servings</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">Easy</span>
+    <span class="asr-tile-lbl">Difficulty</span>
+  </div>
+</div>
+
+<h2>The Golden Ratio for Perfect Creamy Overnight Oats</h2>
+<p>The secret to avoiding runny or rock-hard oats is following the golden ratio: <strong>1 part rolled oats to 1 part milk plus 1/2 part yogurt</strong>. Adding one tablespoon of chia seeds acts as a natural binder, locking in moisture and giving the oats that luscious, velvety pudding texture without any cooking required.</p>
+
+<div id="recipe" class="asr-card">
+  <div class="asr-card-head">
+    <h3 class="asr-card-title">🥣 Creamy Make-Ahead Overnight Oats</h3>
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Card</button>
+  </div>
+
+  <h4>🛒 Ingredients Checklist</h4>
+  <ul class="asr-ing-list">
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/2 cup (50g)</strong> old-fashioned rolled oats (gluten-free if needed)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/2 cup (120ml)</strong> milk of choice (almond, oat, or dairy milk)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/4 cup (60g)</strong> plain or vanilla Greek yogurt</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 tablespoon</strong> whole black chia seeds</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 tablespoon</strong> pure maple syrup or raw honey</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/2 teaspoon</strong> pure vanilla extract</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 pinch</strong> fine sea salt</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>Favorite Toppings:</strong> fresh strawberries, blueberries, sliced banana, and 1 tablespoon creamy peanut butter</span></li>
+  </ul>
+
+  <h4>👩‍🍳 Step-by-Step Instructions</h4>
+  <ol class="asr-steps">
+    <li class="asr-step-item">
+      <span class="asr-step-badge">1</span>
+      <div class="asr-step-text"><strong>Combine Base:</strong> In an 8-ounce or 16-ounce mason jar (or sealable glass bowl), add rolled oats, chia seeds, and salt. Stir to distribute chia seeds evenly.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">2</span>
+      <div class="asr-step-text"><strong>Add Wet Ingredients:</strong> Pour in milk, Greek yogurt, maple syrup, and vanilla extract. Stir well with a spoon until everything is incorporated and no dry oat pockets linger at the bottom.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">3</span>
+      <div class="asr-step-text"><strong>Chill Overnight:</strong> Seal tightly with a lid and place in the refrigerator for at least 4 hours, or ideally overnight (up to 5 days).</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">4</span>
+      <div class="asr-step-text"><strong>Garnish & Enjoy:</strong> Remove lid, give oats a quick stir, and top with fresh berries, banana slices, and a warm drizzle of peanut butter. Eat chilled or warm slightly in the microwave for 45 seconds.</div>
+    </li>
+  </ol>
+
+  <div class="asr-nutri">
+    <div class="asr-nutri-item"><span class="asr-nutri-val">295</span><span class="asr-nutri-lbl">Calories</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">42g</span><span class="asr-nutri-lbl">Carbs</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">14g</span><span class="asr-nutri-lbl">Protein</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">8g</span><span class="asr-nutri-lbl">Fat</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">9g</span><span class="asr-nutri-lbl">Fiber</span></div>
+  </div>
+</div>
+
+<div class="asr-tips">
+  <strong>💡 Overnight Oats Success Tips:</strong>
+  <ul>
+    <li><strong>Use Rolled Oats Only:</strong> Do not use instant oats (which turn into mush) or steel-cut oats (which stay hard and crunchy without boiling). Old-fashioned rolled oats soften to the exact right bite.</li>
+    <li><strong>Add Fruit Right Before Eating:</strong> For the freshest texture and bright color, keep fruits out until the morning. Banana slices or berries left inside for 3 days can turn soggy.</li>
+    <li><strong>Prep 4 Jars on Sunday:</strong> Overnight oats easily stay fresh in sealed mason jars for up to 5 days, making weekday morning routines completely stress-free.</li>
+  </ul>
+</div>
+
+<div class="asr-faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="asr-faq-q">Can I eat overnight oats warm?</div>
+  <div class="asr-faq-a">Yes. While traditionally enjoyed chilled, you can heat your jar (without metal lid) in the microwave for 45 to 60 seconds if you prefer warm oatmeal on chilly mornings.</div>
+
+  <div class="asr-faq-q">Can I make overnight oats without yogurt?</div>
+  <div class="asr-faq-a">Yes. If you skip yogurt, simply add an extra 1/4 cup of milk and an extra 1/2 tablespoon of chia seeds to maintain a thick, creamy consistency.</div>
+
+  <div class="asr-faq-q">How long do overnight oats last in the fridge?</div>
+  <div class="asr-faq-a">Overnight oats stay good for up to 5 days stored in an airtight mason jar in the refrigerator.</div>
+</div>
+
+</div>
+
+<!-- PRINT & SHARE SCRIPTS -->
+<script>
+function asrPrint(){window.print();}
+function asrShare(platform){
+  var u=encodeURIComponent(window.location.href);
+  var t=encodeURIComponent(document.title);
+  if(platform==='wa'){window.open('https://api.whatsapp.com/send?text='+t+'%20'+u,'_blank');}
+  else if(platform==='pin'){window.open('https://pinterest.com/pin/create/button/?url='+u+'&description='+t,'_blank');}
+}
+</script>
+
+<!-- SCHEMA JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Recipe",
+      "name": "Creamy Make-Ahead Overnight Oats",
+      "image": "https://allsarahrecipes.com/wp-content/uploads/2026/10/easy-healthy-overnight-oats-recipe.webp",
+      "description": "Thick and creamy make-ahead overnight oats made with rolled oats, chia seeds, Greek yogurt, and fresh fruit. Easy 5-minute healthy breakfast recipe.",
+      "prepTime": "PT5M",
+      "cookTime": "PT0M",
+      "totalTime": "PT4H5M",
+      "recipeYield": "1 serving",
+      "recipeCategory": "Breakfast",
+      "recipeCuisine": "American",
+      "keywords": "overnight oats, make ahead breakfast, healthy oatmeal, chia seed oats, breakfast meal prep",
+      "nutrition": {
+        "@type": "NutritionInformation",
+        "calories": "295 calories",
+        "carbohydrateContent": "42 g",
+        "proteinContent": "14 g",
+        "fatContent": "8 g",
+        "fiberContent": "9 g"
+      },
+      "recipeIngredient": [
+        "1/2 cup rolled oats",
+        "1/2 cup milk of choice",
+        "1/4 cup Greek yogurt",
+        "1 tablespoon chia seeds",
+        "1 tablespoon maple syrup",
+        "1/2 teaspoon vanilla extract",
+        "1 pinch sea salt",
+        "Fresh berries and peanut butter for topping"
+      ],
+      "recipeInstructions": [
+        {
+          "@type": "HowToStep",
+          "name": "Combine ingredients",
+          "text": "Stir oats, chia seeds, salt, milk, yogurt, maple syrup, and vanilla together in a mason jar."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Refrigerate",
+          "text": "Seal tightly and refrigerate for at least 4 hours or overnight."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Garnish and serve",
+          "text": "Top with fresh berries, sliced bananas, and a swirl of peanut butter."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I eat overnight oats warm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Microwave without the lid for 45 to 60 seconds if you prefer warm breakfast oatmeal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do overnight oats last in the fridge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stored in an airtight mason jar, overnight oats stay fresh for up to 5 days."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

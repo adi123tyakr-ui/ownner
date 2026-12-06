@@ -1,0 +1,242 @@
+
+<!-- CSS STYLES MATCHING REFERENCE 9303 -->
+<style>
+.asr-wrap{max-width:860px;margin:0 auto;padding:0 15px;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7}
+.asr-bar{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:12px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:25px 0}
+.asr-bar-left{display:flex;align-items:center;gap:10px}
+.asr-btn-jump{background:#e53e3e;color:#fff!important;text-decoration:none!important;font-weight:700;font-size:14px;padding:9px 18px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;transition:background 0.2s}
+.asr-btn-jump:hover{background:#c53030}
+.asr-actions{display:flex;align-items:center;gap:8px}
+.asr-action-btn{background:#fff;border:1px solid #cbd5e0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;color:#4a5568!important;text-decoration:none!important;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.2s}
+.asr-action-btn:hover{background:#edf2f7;border-color:#a0aec0}
+.asr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:25px 0}
+.asr-tile{background:#f7fafc;border:1px solid #edf2f7;border-radius:10px;padding:12px;text-align:center}
+.asr-tile-num{font-size:18px;font-weight:800;color:#2d3748;display:block}
+.asr-tile-lbl{font-size:11px;font-weight:700;text-transform:uppercase;color:#718096;letter-spacing:0.5px}
+.asr-card{background:#ffffff;border:2px solid #e2e8f0;border-radius:14px;padding:25px;margin:35px 0;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05)}
+.asr-card-head{border-bottom:2px dashed #e2e8f0;padding-bottom:15px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.asr-card-title{font-size:24px;font-weight:800;color:#1a202c;margin:0}
+.asr-ing-list{list-style:none!important;padding:0!important;margin:0 0 25px 0}
+.asr-ing-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #edf2f7}
+.asr-check{margin-top:5px;cursor:pointer;accent-color:#e53e3e;width:17px;height:17px}
+.asr-steps{counter-reset:step-counter;list-style:none!important;padding:0!important;margin:0}
+.asr-step-item{position:relative;padding-left:45px;margin-bottom:22px}
+.asr-step-badge{position:absolute;left:0;top:2px;width:30px;height:30px;background:#e53e3e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.asr-step-text{color:#2d3748;font-size:16px}
+.asr-tips{background:#ebf8ff;border-left:4px solid #3182ce;border-radius:0 8px 8px 0;padding:16px;margin:25px 0}
+.asr-faq{margin-top:35px}
+.asr-faq-q{font-weight:700;font-size:17px;color:#2d3748;margin:15px 0 5px 0}
+.asr-faq-a{color:#4a5568;margin-bottom:15px}
+.asr-nutri{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;background:#f7fafc;border-radius:10px;padding:15px;margin-top:20px}
+.asr-nutri-item{text-align:center}
+.asr-nutri-val{font-size:16px;font-weight:800;color:#2d3748;display:block}
+.asr-nutri-lbl{font-size:11px;color:#718096;text-transform:uppercase}
+@media print{body *{visibility:hidden}.asr-card,.asr-card *{visibility:visible}.asr-card{position:absolute;left:0;top:0;width:100%;border:none;box-shadow:none}}
+</style>
+
+<div class="asr-wrap">
+
+<div class="asr-bar">
+  <div class="asr-bar-left">
+    <a href="#recipe" class="asr-btn-jump">⬇ Jump to Recipe</a>
+  </div>
+  <div class="asr-actions">
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Recipe</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('wa')">💬 WhatsApp</button>
+    <button type="button" class="asr-action-btn" onclick="asrShare('pin')">📌 Pinterest</button>
+  </div>
+</div>
+
+<p>Homemade creamy mushroom soup brings deep earthy umami and velvety smoothness that canned cream of mushroom soup can never match. With caramelized cremini mushrooms, aromatic garlic, and fresh thyme, this restaurant-quality soup comes together in just 30 minutes in a single pot.</p>
+
+<div class="asr-tiles">
+  <div class="asr-tile">
+    <span class="asr-tile-num">10 Mins</span>
+    <span class="asr-tile-lbl">Prep Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">20 Mins</span>
+    <span class="asr-tile-lbl">Cook Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">30 Mins</span>
+    <span class="asr-tile-lbl">Total Time</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">4 Bowls</span>
+    <span class="asr-tile-lbl">Servings</span>
+  </div>
+  <div class="asr-tile">
+    <span class="asr-tile-num">Easy</span>
+    <span class="asr-tile-lbl">Difficulty</span>
+  </div>
+</div>
+
+<h2>Why Homemade Mushroom Soup Tastes So Much Better</h2>
+<p>The secret is caramelization. Rather than steaming the mushrooms in liquid right away, browning them in melted butter over high heat draws out their moisture and builds fond on the bottom of the Dutch oven. Deglazing those browned bits with vegetable or beef broth gives the broth its signature dark golden color and deep flavor.</p>
+
+<div id="recipe" class="asr-card">
+  <div class="asr-card-head">
+    <h3 class="asr-card-title">🥣 Creamy Homemade Mushroom Soup</h3>
+    <button type="button" class="asr-action-btn" onclick="asrPrint()">🖨️ Print Card</button>
+  </div>
+
+  <h4>🛒 Ingredients Checklist</h4>
+  <ul class="asr-ing-list">
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1.5 lbs (700g)</strong> fresh mushrooms (mix of cremini and white button), sliced</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>4 tablespoons</strong> unsalted butter</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 medium</strong> yellow onion, finely diced</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>4 cloves</strong> fresh garlic, minced</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>3 tablespoons</strong> all-purpose flour</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>4 cups (1L)</strong> low-sodium vegetable broth or beef broth</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1/2 cup</strong> heavy cream (or half-and-half)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 teaspoon</strong> fresh thyme leaves (or 1/2 tsp dried thyme)</span></li>
+    <li class="asr-ing-item"><input type="checkbox" class="asr-check"> <span><strong>1 teaspoon</strong> sea salt and 1/2 teaspoon black pepper (to taste)</span></li>
+  </ul>
+
+  <h4>👩‍🍳 Step-by-Step Instructions</h4>
+  <ol class="asr-steps">
+    <li class="asr-step-item">
+      <span class="asr-step-badge">1</span>
+      <div class="asr-step-text"><strong>Sauté the Mushrooms:</strong> Melt 3 tablespoons of butter in a large Dutch oven over medium-high heat. Add sliced mushrooms and cook undisturbed for 4 minutes until deeply browned. Stir and cook 4 more minutes until tender. Reserve 1/2 cup of browned mushroom slices for garnishing later.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">2</span>
+      <div class="asr-step-text"><strong>Cook Aromatics & Flour:</strong> Add the remaining 1 tablespoon of butter, diced onion, and garlic to the pot. Sauté for 3 minutes until onions soften. Sprinkle flour evenly over vegetables and stir constantly for 1 minute to cook out raw flour flavor.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">3</span>
+      <div class="asr-step-text"><strong>Simmer:</strong> Slowly pour in broth while whisking constantly to prevent lumps. Add fresh thyme, salt, and pepper. Bring soup to a boil, then reduce heat to low and simmer uncovered for 10 minutes until slightly thickened.</div>
+    </li>
+    <li class="asr-step-item">
+      <span class="asr-step-badge">4</span>
+      <div class="asr-step-text"><strong>Blend & Finish with Cream:</strong> (Optional) Use an immersion blender to blend half the soup for a silky body with hearty mushroom chunks remaining. Stir in heavy cream and simmer for 2 more minutes. Ladle into bowls, top with reserved sautéed mushrooms and fresh thyme, and serve with crusty bread.</div>
+    </li>
+  </ol>
+
+  <div class="asr-nutri">
+    <div class="asr-nutri-item"><span class="asr-nutri-val">220</span><span class="asr-nutri-lbl">Calories</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">12g</span><span class="asr-nutri-lbl">Carbs</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">5g</span><span class="asr-nutri-lbl">Protein</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">18g</span><span class="asr-nutri-lbl">Fat</span></div>
+    <div class="asr-nutri-item"><span class="asr-nutri-val">2g</span><span class="asr-nutri-lbl">Fiber</span></div>
+  </div>
+</div>
+
+<div class="asr-tips">
+  <strong>💡 Soup Master Tips:</strong>
+  <ul>
+    <li><strong>Wipe, Don't Wash:</strong> Clean mushrooms using a damp paper towel instead of soaking them in water. Mushrooms absorb water like sponges; dry mushrooms brown beautifully instead of steaming.</li>
+    <li><strong>Blend Half, Keep Half:</strong> Pureeing just 50% of the soup gives you the ideal texture—thick and creamy like velvet, but still loaded with chunky mushroom bites.</li>
+    <li><strong>Low Heat for Cream:</strong> Turn down the flame before adding heavy cream to prevent dairy from separating or curdling.</li>
+  </ul>
+</div>
+
+<div class="asr-faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="asr-faq-q">Can I make this soup dairy-free or vegan?</div>
+  <div class="asr-faq-a">Yes. Replace dairy butter with olive oil or vegan butter, and substitute full-fat coconut milk or cashew cream for the heavy cream.</div>
+
+  <div class="asr-faq-q">How long does creamy mushroom soup keep in the fridge?</div>
+  <div class="asr-faq-a">Stored in an airtight glass container, this soup stays fresh in the refrigerator for up to 4 days. Reheat gently over medium-low heat on the stove.</div>
+
+  <div class="asr-faq-q">Can I freeze creamy mushroom soup?</div>
+  <div class="asr-faq-a">If you plan to freeze it, freeze before adding the heavy cream. Thaw overnight in the fridge, reheat, and stir in fresh cream right before serving.</div>
+</div>
+
+</div>
+
+<!-- PRINT & SHARE SCRIPTS -->
+<script>
+function asrPrint(){window.print();}
+function asrShare(platform){
+  var u=encodeURIComponent(window.location.href);
+  var t=encodeURIComponent(document.title);
+  if(platform==='wa'){window.open('https://api.whatsapp.com/send?text='+t+'%20'+u,'_blank');}
+  else if(platform==='pin'){window.open('https://pinterest.com/pin/create/button/?url='+u+'&description='+t,'_blank');}
+}
+</script>
+
+<!-- SCHEMA JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Recipe",
+      "name": "Creamy Mushroom Soup from Scratch",
+      "image": "https://allsarahrecipes.com/wp-content/uploads/2026/10/creamy-homemade-mushroom-soup.webp",
+      "description": "Rich and velvety homemade creamy mushroom soup loaded with caramelized cremini mushrooms, garlic, fresh thyme, and cream. Ready in 30 minutes in one pot.",
+      "prepTime": "PT10M",
+      "cookTime": "PT20M",
+      "totalTime": "PT30M",
+      "recipeYield": "4 servings",
+      "recipeCategory": "Soup",
+      "recipeCuisine": "French",
+      "keywords": "creamy mushroom soup, cream of mushroom soup from scratch, homemade mushroom soup, 30 minute soup",
+      "nutrition": {
+        "@type": "NutritionInformation",
+        "calories": "220 calories",
+        "carbohydrateContent": "12 g",
+        "proteinContent": "5 g",
+        "fatContent": "18 g",
+        "fiberContent": "2 g"
+      },
+      "recipeIngredient": [
+        "1.5 lbs cremini and white button mushrooms sliced",
+        "4 tablespoons unsalted butter",
+        "1 yellow onion diced",
+        "4 cloves garlic minced",
+        "3 tablespoons all-purpose flour",
+        "4 cups low-sodium vegetable or beef broth",
+        "1/2 cup heavy cream",
+        "1 teaspoon fresh thyme leaves",
+        "1 teaspoon sea salt and black pepper"
+      ],
+      "recipeInstructions": [
+        {
+          "@type": "HowToStep",
+          "name": "Brown mushrooms",
+          "text": "Sauté mushrooms in butter over medium-high heat until deeply caramelized. Reserve some for garnish."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Cook aromatics",
+          "text": "Add onions and garlic, sauté until soft, then stir in flour for 1 minute."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Simmer soup",
+          "text": "Whisk in broth and thyme, bring to boil, and simmer 10 minutes."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Finish with cream",
+          "text": "Partially blend for creamy texture, stir in heavy cream, and serve warm."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I make this soup dairy-free or vegan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use vegan butter or olive oil for sautéing and full-fat canned coconut milk or cashew cream in place of heavy cream."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I freeze creamy mushroom soup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, freeze before adding heavy cream. Thaw, reheat on stove, and stir in fresh cream right before serving."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

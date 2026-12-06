@@ -3,1248 +3,2984 @@
   "status": "completed",
   "cat": 6,
   "title": "Chicken Pesto Panini Recipe: Easy Homemade Café-Style Sandwi",
-  "note": "H1->H2 headings only (12 multiple-H1 fixes); handwritten style untouched; no schema added (no stated times/servings; block editor)"
+  "note": "H1->H2 headings only (12 multiple-H1 fixes); handwritten style untouched; no schema added (no stated times/servings; block editor)",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "24": {
   "status": "completed",
   "cat": 6,
   "title": "Turkey Lunch Meat Recipe: Make Fresh and Healthy Deli Meat a",
-  "note": "H1->H2 only; handwritten style untouched; video SSs8YzVHTaY title matches, kept"
+  "note": "H1->H2 only; handwritten style untouched; video SSs8YzVHTaY title matches, kept",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "70": {
   "status": "completed",
   "cat": 6,
   "title": "30+ Easy Air Fryer Snacks Without Cheese (Healthy, Tasty &am",
-  "note": "H1->H2 only; handwritten style untouched; existing Rank Math FAQ block kept"
+  "note": "H1->H2 only; handwritten style untouched; existing Rank Math FAQ block kept",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9101": {
   "status": "completed",
   "cat": 6,
-  "title": "Homemade Pumpkin Spice Latte"
+  "title": "Homemade Pumpkin Spice Latte",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9102": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy Moist Banana Bread"
+  "title": "Easy Moist Banana Bread",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9103": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy Pizza Dough Without Yeast"
+  "title": "Easy Pizza Dough Without Yeast",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9104": {
   "status": "completed",
   "cat": 6,
-  "title": "Keto Almond Flour Pizza Crust"
+  "title": "Keto Almond Flour Pizza Crust",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9105": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy Vietnamese Beef Pho at Home"
+  "title": "Easy Vietnamese Beef Pho at Home",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9201": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy One-Pot Pasta"
+  "title": "Easy One-Pot Pasta",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9202": {
   "status": "completed",
   "cat": 6,
-  "title": "Fluffy Greek Yogurt Pancakes"
+  "title": "Fluffy Greek Yogurt Pancakes",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9203": {
   "status": "completed",
   "cat": 6,
-  "title": "Crispy Baked Chicken Wings"
+  "title": "Crispy Baked Chicken Wings",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9204": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy Fresh Guacamole"
+  "title": "Easy Fresh Guacamole",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9205": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy Homemade Ramen Broth From Scratch"
+  "title": "Easy Homemade Ramen Broth From Scratch",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9301": {
   "status": "completed",
   "cat": 6,
-  "title": "Creamy Garlic Parmesan Mashed Potatoes"
+  "title": "Creamy Garlic Parmesan Mashed Potatoes",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9302": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy Avocado Toast"
+  "title": "Easy Avocado Toast",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9303": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy Slow Cooker Beef Stew"
+  "title": "Easy Slow Cooker Beef Stew",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9304": {
   "status": "completed",
   "cat": 6,
-  "title": "Crispy Baked Potato Wedges"
+  "title": "Crispy Baked Potato Wedges",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9305": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy Caramel Sauce Without Heavy Cream"
+  "title": "Easy Caramel Sauce Without Heavy Cream",
+  "edited": true,
+  "edit_note": "audited; no content change required",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9401": {
   "status": "completed",
   "cat": 6,
-  "title": "Crispy Homemade Falafel"
+  "title": "Crispy Homemade Falafel",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9402": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy Baked Salmon in Foil"
+  "title": "Easy Baked Salmon in Foil",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9403": {
   "status": "completed",
   "cat": 6,
-  "title": "Creamy Mac and Cheese Without Flour"
+  "title": "Creamy Mac and Cheese Without Flour",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9404": {
   "status": "completed",
   "cat": 6,
-  "title": "Fluffy Buttermilk Pancakes From Scratch"
+  "title": "Fluffy Buttermilk Pancakes From Scratch",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9405": {
   "status": "completed",
   "cat": 6,
-  "title": "Vegan Gluten-Free Almond Flour Banana Bread"
+  "title": "Vegan Gluten-Free Almond Flour Banana Bread",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9406": {
   "status": "completed",
   "cat": 6,
-  "title": "Slow Cooker Keto Beef Stew"
+  "title": "Slow Cooker Keto Beef Stew",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9407": {
   "status": "completed",
   "cat": 6,
-  "title": "5-Ingredient Peanut Butter Oatmeal Cookies"
+  "title": "5-Ingredient Peanut Butter Oatmeal Cookies",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9408": {
   "status": "completed",
   "cat": 6,
-  "title": "Instant Pot Vegan Lentil Soup"
+  "title": "Instant Pot Vegan Lentil Soup",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9409": {
   "status": "completed",
   "cat": 6,
-  "title": "No-Bake Biscoff Cheesecake"
+  "title": "No-Bake Biscoff Cheesecake",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9504": {
   "status": "completed",
   "cat": 6,
-  "title": "High Protein Low Carb Chicken Salad Without Mayo"
+  "title": "High Protein Low Carb Chicken Salad Without Mayo",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9513": {
   "status": "completed",
   "cat": 6,
-  "title": "Low Calorie Starbucks Iced Coffee: How to Order It and Make "
+  "title": "Low Calorie Starbucks Iced Coffee: How to Order It and Make ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9514": {
   "status": "completed",
   "cat": 6,
-  "title": "Vegan Cauliflower Buffalo Wings in the Air Fryer"
+  "title": "Vegan Cauliflower Buffalo Wings in the Air Fryer",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9515": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy 15 Minute Garlic Butter Shrimp Pasta"
+  "title": "Easy 15 Minute Garlic Butter Shrimp Pasta",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9516": {
   "status": "completed",
   "cat": 6,
-  "title": "Homemade Peanut Butter Pumpkin Dog Treats"
+  "title": "Homemade Peanut Butter Pumpkin Dog Treats",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9517": {
   "status": "completed",
   "cat": 6,
-  "title": "Keto Friendly Cauliflower Mac and Cheese"
+  "title": "Keto Friendly Cauliflower Mac and Cheese",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9518": {
   "status": "completed",
   "cat": 6,
-  "title": "Starbucks Pink Drink Recipe Without Strawberries"
+  "title": "Starbucks Pink Drink Recipe Without Strawberries",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9519": {
   "status": "completed",
   "cat": 6,
-  "title": "Authentic Thai Green Curry Paste From Scratch"
+  "title": "Authentic Thai Green Curry Paste From Scratch",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9520": {
   "status": "completed",
   "cat": 6,
-  "title": "Old Fashioned Buttermilk Biscuits From Scratch"
+  "title": "Old Fashioned Buttermilk Biscuits From Scratch",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9521": {
   "status": "completed",
   "cat": 6,
-  "title": "Air Fryer Salmon Bites With Hot Honey"
+  "title": "Air Fryer Salmon Bites With Hot Honey",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9522": {
   "status": "completed",
   "cat": 6,
-  "title": "Classic French Onion Soup With Gruyère Cheese"
+  "title": "Classic French Onion Soup With Gruyère Cheese",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9523": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy Crockpot Pulled Pork for Sandwiches"
+  "title": "Easy Crockpot Pulled Pork for Sandwiches",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9524": {
   "status": "completed",
   "cat": 6,
-  "title": "Chewy Chocolate Chip Cookies With No Chilling"
+  "title": "Chewy Chocolate Chip Cookies With No Chilling",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9525": {
   "status": "completed",
   "cat": 6,
-  "title": "Authentic Italian Tiramisu Without Alcohol"
+  "title": "Authentic Italian Tiramisu Without Alcohol",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9526": {
   "status": "completed",
   "cat": 6,
-  "title": "Homemade Sourdough Bread Recipe for Beginners"
+  "title": "Homemade Sourdough Bread Recipe for Beginners",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9527": {
   "status": "completed",
   "cat": 6,
-  "title": "Easy Weeknight Chicken Fajitas on a Sheet Pan"
+  "title": "Easy Weeknight Chicken Fajitas on a Sheet Pan",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9528": {
   "status": "completed",
   "cat": 6,
-  "title": "Creamy Tuscan Chicken Pasta (Olive Garden Copycat)"
+  "title": "Creamy Tuscan Chicken Pasta (Olive Garden Copycat)",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9529": {
   "status": "completed",
   "cat": 6,
-  "title": "Healthy Sweet Potato Casserole With Pecans"
+  "title": "Healthy Sweet Potato Casserole With Pecans",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9530": {
   "status": "completed",
   "cat": 6,
-  "title": "Air Fryer Crispy Tofu (No Cornstarch)"
+  "title": "Air Fryer Crispy Tofu (No Cornstarch)",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9531": {
   "status": "completed",
   "cat": 6,
-  "title": "Authentic Chicken Tikka Masala, Restaurant Style"
+  "title": "Authentic Chicken Tikka Masala, Restaurant Style",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9601": {
   "status": "completed",
   "cat": 6,
   "title": "Air Fryer Frozen Sweet Potato Fries: Time and Temp for Every",
-  "note": "audited, no change needed (3480 words, complete)"
+  "note": "audited, no change needed (3480 words, complete)",
+  "edited": true,
+  "edit_note": "audited; no content change required",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9602": {
   "status": "completed",
   "cat": 6,
-  "title": "Hyderabadi Mutton Biryani in a Pressure Cooker"
+  "title": "Hyderabadi Mutton Biryani in a Pressure Cooker",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9603": {
   "status": "completed",
   "cat": 6,
-  "title": "No Bake Keto Peanut Butter Chocolate Pie"
+  "title": "No Bake Keto Peanut Butter Chocolate Pie",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9604": {
   "status": "completed",
   "cat": 6,
-  "title": "Eggless Vanilla Sponge Cake in Microwave"
+  "title": "Eggless Vanilla Sponge Cake in Microwave",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9605": {
   "status": "completed",
   "cat": 6,
-  "title": "Starbucks Copycat Iced Brown Sugar Oatmilk Shaken Espresso"
+  "title": "Starbucks Copycat Iced Brown Sugar Oatmilk Shaken Espresso",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9606": {
   "status": "completed",
   "cat": 6,
-  "title": "3 Ingredient Banana Oatmeal Cookies (No Sugar)"
+  "title": "3 Ingredient Banana Oatmeal Cookies (No Sugar)",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9607": {
   "status": "completed",
   "cat": 6,
-  "title": "Gluten Free Dairy Free Lasagna"
+  "title": "Gluten Free Dairy Free Lasagna",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9608": {
   "status": "completed",
   "cat": 6,
-  "title": "Crockpot Slow Cooker Chicken Tortilla Soup"
+  "title": "Crockpot Slow Cooker Chicken Tortilla Soup",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9609": {
   "status": "completed",
   "cat": 6,
-  "title": "Authentic Mexican Street Tacos al Pastor"
+  "title": "Authentic Mexican Street Tacos al Pastor",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9610": {
   "status": "completed",
   "cat": 6,
-  "title": "Healthy Baked Oatmeal Cups With Berries"
+  "title": "Healthy Baked Oatmeal Cups With Berries",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "9611": {
   "status": "completed",
   "cat": 6,
-  "title": "Chipotle Copycat Cilantro Lime Rice"
+  "title": "Chipotle Copycat Cilantro Lime Rice",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10001": {
   "status": "completed",
   "cat": 13,
   "title": "La Mejor Receta de Papas de Camote Congeladas en Freidora de",
-  "note": "audited, no change needed (es-MX, 3534 words)"
+  "note": "audited, no change needed (es-MX, 3534 words)",
+  "edited": true,
+  "edit_note": "audited; no content change required",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10002": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Auténtico Biryani de Cordero de Hyderabad"
+  "title": "La Mejor Receta de Auténtico Biryani de Cordero de Hyderabad",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10003": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Pay Keto de Mantequilla de Maní y Chocola"
+  "title": "La Mejor Receta de Pay Keto de Mantequilla de Maní y Chocola",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10004": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Ensalada de Pollo Alta en Proteínas Sin M"
+  "title": "La Mejor Receta de Ensalada de Pollo Alta en Proteínas Sin M",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10005": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Bizcocho de Vainilla Sin Huevo en Microon"
+  "title": "La Mejor Receta de Bizcocho de Vainilla Sin Huevo en Microon",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10006": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Espresso Helado con Leche de Avena y Azúc"
+  "title": "La Mejor Receta de Espresso Helado con Leche de Avena y Azúc",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10007": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Galletas de Avena y Plátano de 3 Ingredie"
+  "title": "La Mejor Receta de Galletas de Avena y Plátano de 3 Ingredie",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10008": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Lasaña Sin Gluten y Sin Lácteos (Fácil y "
+  "title": "La Mejor Receta de Lasaña Sin Gluten y Sin Lácteos (Fácil y ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10009": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Sopa de Tortilla con Pollo en Olla de Coc"
+  "title": "La Mejor Receta de Sopa de Tortilla con Pollo en Olla de Coc",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10010": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Tacos al Pastor Callejeros Mexicanos (Fác"
+  "title": "La Mejor Receta de Tacos al Pastor Callejeros Mexicanos (Fác",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10011": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Tazas de Avena Horneada Saludable con Fru"
+  "title": "La Mejor Receta de Tazas de Avena Horneada Saludable con Fru",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10012": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Arroz con Cilantro y Limón Estilo Chipotl"
+  "title": "La Mejor Receta de Arroz con Cilantro y Limón Estilo Chipotl",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10013": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Café Helado Starbucks Bajo en Calorías (F"
+  "title": "La Mejor Receta de Café Helado Starbucks Bajo en Calorías (F",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10014": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Alitas de Coliflor Búfalo Veganas en Frei"
+  "title": "La Mejor Receta de Alitas de Coliflor Búfalo Veganas en Frei",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10015": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Pasta con Camarones a la Mantequilla de A"
+  "title": "La Mejor Receta de Pasta con Camarones a la Mantequilla de A",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10016": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Premios Caseros para Perros de Calabaza y"
+  "title": "La Mejor Receta de Premios Caseros para Perros de Calabaza y",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10017": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Macarrones con Queso de Coliflor Apto par"
+  "title": "La Mejor Receta de Macarrones con Queso de Coliflor Apto par",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10018": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Bebida Rosa Starbucks Sin Fresas (Fácil y"
+  "title": "La Mejor Receta de Bebida Rosa Starbucks Sin Fresas (Fácil y",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10019": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Pasta de Curry Verde Tailandés Auténtico "
+  "title": "La Mejor Receta de Pasta de Curry Verde Tailandés Auténtico ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10020": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Bisquets de Suero de Leche Caseros a la A"
+  "title": "La Mejor Receta de Bisquets de Suero de Leche Caseros a la A",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10021": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Bocados de Salmón en Freidora de Aire con"
+  "title": "La Mejor Receta de Bocados de Salmón en Freidora de Aire con",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10022": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Clásica Sopa de Cebolla Francesa con Ques"
+  "title": "La Mejor Receta de Clásica Sopa de Cebolla Francesa con Ques",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10023": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Cerdo Desmenuzado en Olla de Cocción Lent"
+  "title": "La Mejor Receta de Cerdo Desmenuzado en Olla de Cocción Lent",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10024": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Galletas con Chispas de Chocolate Sin Ref"
+  "title": "La Mejor Receta de Galletas con Chispas de Chocolate Sin Ref",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10025": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Auténtico Tiramisú Italiano Sin Alcohol ("
+  "title": "La Mejor Receta de Auténtico Tiramisú Italiano Sin Alcohol (",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10026": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Pan de Masa Madre Casero para Principiant"
+  "title": "La Mejor Receta de Pan de Masa Madre Casero para Principiant",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10027": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Fajitas de Pollo al Horno en una Bandeja "
+  "title": "La Mejor Receta de Fajitas de Pollo al Horno en una Bandeja ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10028": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Pasta con Pollo Toscano Cremoso Estilo Ol"
+  "title": "La Mejor Receta de Pasta con Pollo Toscano Cremoso Estilo Ol",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10029": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Cazuela Saludable de Camote con Nueces Pe"
+  "title": "La Mejor Receta de Cazuela Saludable de Camote con Nueces Pe",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10030": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Tofu Crujiente en Freidora de Aire Sin Ma"
+  "title": "La Mejor Receta de Tofu Crujiente en Freidora de Aire Sin Ma",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10031": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Auténtico Pollo Tikka Masala Estilo Resta"
+  "title": "La Mejor Receta de Auténtico Pollo Tikka Masala Estilo Resta",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10032": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Pumpkin Spice Latte de Starbucks en Casa "
+  "title": "La Mejor Receta de Pumpkin Spice Latte de Starbucks en Casa ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10033": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta Fácil de Pan de Plátano Húmedo (Fácil y Rápi"
+  "title": "La Mejor Receta Fácil de Pan de Plátano Húmedo (Fácil y Rápi",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10034": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Masa de Pizza Casera Fácil Sin Levadura ("
+  "title": "La Mejor Receta de Masa de Pizza Casera Fácil Sin Levadura (",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10035": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Masa de Pizza Keto con Harina de Almendra"
+  "title": "La Mejor Receta de Masa de Pizza Keto con Harina de Almendra",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10036": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Caldo Pho Auténtico en Estufa (Fácil y Rá"
+  "title": "La Mejor Receta de Caldo Pho Auténtico en Estufa (Fácil y Rá",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10037": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Pasta Fácil en una Olla con Tomate y Alba"
+  "title": "La Mejor Receta de Pasta Fácil en una Olla con Tomate y Alba",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10038": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Hot Cakes Saludables de Yogur Griego Alto"
+  "title": "La Mejor Receta de Hot Cakes Saludables de Yogur Griego Alto",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10039": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Alitas de Pollo Horneadas Crujientes (Fác"
+  "title": "La Mejor Receta de Alitas de Pollo Horneadas Crujientes (Fác",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10040": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta Fácil de Guacamole Casero Suave (Fácil y Ráp"
+  "title": "La Mejor Receta Fácil de Guacamole Casero Suave (Fácil y Ráp",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10041": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Auténtica Receta de Caldo para Fideos Ramen (Fácil "
+  "title": "La Mejor Auténtica Receta de Caldo para Fideos Ramen (Fácil ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10042": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Puré de Papas Cremoso con Ajo y Parmesano"
+  "title": "La Mejor Receta de Puré de Papas Cremoso con Ajo y Parmesano",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10043": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Tostada Saludable de Aguacate con Variaci"
+  "title": "La Mejor Receta de Tostada Saludable de Aguacate con Variaci",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10044": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta Fácil de Estofado de Carne en Olla de Cocció"
+  "title": "La Mejor Receta Fácil de Estofado de Carne en Olla de Cocció",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10045": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Gajos de Papa Crujientes por Fuera (Fácil"
+  "title": "La Mejor Receta de Gajos de Papa Crujientes por Fuera (Fácil",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10046": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Salsa de Caramelo Sin Crema para Batir (F"
+  "title": "La Mejor Receta de Salsa de Caramelo Sin Crema para Batir (F",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10047": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Falafel Casero Crujiente (Fácil y Rápida)"
+  "title": "La Mejor Receta de Falafel Casero Crujiente (Fácil y Rápida)",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10048": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Salmón al Horno en Papel Aluminio (Fácil "
+  "title": "La Mejor Receta de Salmón al Horno en Papel Aluminio (Fácil ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10049": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Macarrones con Queso Sin Harina (Fácil y "
+  "title": "La Mejor Receta de Macarrones con Queso Sin Harina (Fácil y ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10050": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Hot Cakes Esponjosos de Suero de Leche Ca"
+  "title": "La Mejor Receta de Hot Cakes Esponjosos de Suero de Leche Ca",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10051": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Pan de Plátano Vegano Sin Gluten con Hari"
+  "title": "La Mejor Receta de Pan de Plátano Vegano Sin Gluten con Hari",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10052": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Estofado de Res Keto en Olla de Cocción L"
+  "title": "La Mejor Receta de Estofado de Res Keto en Olla de Cocción L",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10053": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Galletas de Avena y Mantequilla de Maní d"
+  "title": "La Mejor Receta de Galletas de Avena y Mantequilla de Maní d",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10054": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Sopa de Lentejas Vegana en Instant Pot (F"
+  "title": "La Mejor Receta de Sopa de Lentejas Vegana en Instant Pot (F",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "10055": {
   "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Cheesecake de Lotus Biscoff Sin Horno (Fá"
+  "title": "La Mejor Receta de Cheesecake de Lotus Biscoff Sin Horno (Fá",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11001": {
   "status": "completed",
   "cat": 21,
   "title": "La Recette Inratable des Frites de Patate Douce Surgelées à ",
-  "note": "no change needed (already improved, no placeholders/videos, fr-FR)"
+  "note": "no change needed (already improved, no placeholders/videos, fr-FR)",
+  "edited": true,
+  "edit_note": "audited; no content change required",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11002": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Biryani de Mouton Authentique d&#821"
+  "title": "La Recette Inratable du Biryani de Mouton Authentique d&#821",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11003": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de la Tarte Keto Beurre de Cacahuète et"
+  "title": "La Recette Inratable de la Tarte Keto Beurre de Cacahuète et",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11004": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de la Salade de Poulet Hyperprotéinée S"
+  "title": "La Recette Inratable de la Salade de Poulet Hyperprotéinée S",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11005": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Gâteau Éponge Vanille Sans Œuf au Mi"
+  "title": "La Recette Inratable du Gâteau Éponge Vanille Sans Œuf au Mi",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11006": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de l&#8217;Espresso Glacé Lait d&#8217;"
+  "title": "La Recette Inratable de l&#8217;Espresso Glacé Lait d&#8217;",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11007": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Biscuits Banane Avoine 3 Ingrédient"
+  "title": "La Recette Inratable des Biscuits Banane Avoine 3 Ingrédient",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11008": {
   "status": "completed",
   "cat": 21,
-  "title": "La Meilleure Recette de Lasagnes Sans Gluten et Sans Produit"
+  "title": "La Meilleure Recette de Lasagnes Sans Gluten et Sans Produit",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11009": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de la Soupe de Tortillas au Poulet à la"
+  "title": "La Recette Inratable de la Soupe de Tortillas au Poulet à la",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11010": {
   "status": "completed",
   "cat": 21,
-  "title": "La Véritable Recette de Tacos al Pastor Mexicains (Simple et"
+  "title": "La Véritable Recette de Tacos al Pastor Mexicains (Simple et",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11011": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Coupes d&#8217;Avoine Cuites Saines"
+  "title": "La Recette Inratable des Coupes d&#8217;Avoine Cuites Saines",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11012": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Riz Coriandre Citron Vert Style Chip"
+  "title": "La Recette Inratable du Riz Coriandre Citron Vert Style Chip",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11013": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Café Glacé Starbucks Faible en Calor"
+  "title": "La Recette Inratable du Café Glacé Starbucks Faible en Calor",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11014": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Ailes de Chou-fleur Buffalo Vegan à"
+  "title": "La Recette Inratable des Ailes de Chou-fleur Buffalo Vegan à",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11015": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Pâtes Crevettes Beurre d&#8217;Ail "
+  "title": "La Recette Inratable des Pâtes Crevettes Beurre d&#8217;Ail ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11016": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Friandises Maison pour Chien Beurre"
+  "title": "La Recette Inratable des Friandises Maison pour Chien Beurre",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11017": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Macaronis au Fromage de Chou-fleur "
+  "title": "La Recette Inratable des Macaronis au Fromage de Chou-fleur ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11018": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de la Boisson Rose Starbucks Sans Frais"
+  "title": "La Recette Inratable de la Boisson Rose Starbucks Sans Frais",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11019": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de la Pâte de Curry Vert Thaï Authentiq"
+  "title": "La Recette Inratable de la Pâte de Curry Vert Thaï Authentiq",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11020": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Biscuits au Babeurre à l&#8217;Anci"
+  "title": "La Recette Inratable des Biscuits au Babeurre à l&#8217;Anci",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11021": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Bouchées de Saumon Airfryer au Miel"
+  "title": "La Recette Inratable des Bouchées de Saumon Airfryer au Miel",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11022": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de la Soupe à l&#8217;Oignon Classique "
+  "title": "La Recette Inratable de la Soupe à l&#8217;Oignon Classique ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11023": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Porc Effiloché Facile à la Mijoteuse"
+  "title": "La Recette Inratable du Porc Effiloché Facile à la Mijoteuse",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11024": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Meilleurs Cookies Pépites Chocolat "
+  "title": "La Recette Inratable des Meilleurs Cookies Pépites Chocolat ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11025": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Tiramisu Italien Authentique Sans Al"
+  "title": "La Recette Inratable du Tiramisu Italien Authentique Sans Al",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11026": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Pain au Levain Maison pour Débutants"
+  "title": "La Recette Inratable du Pain au Levain Maison pour Débutants",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11027": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Fajitas de Poulet au Four sur Plaqu"
+  "title": "La Recette Inratable des Fajitas de Poulet au Four sur Plaqu",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11028": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Pâtes au Poulet Toscan Crémeux Faço"
+  "title": "La Recette Inratable des Pâtes au Poulet Toscan Crémeux Faço",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11029": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Gratin de Patate Douce Sain aux Noix"
+  "title": "La Recette Inratable du Gratin de Patate Douce Sain aux Noix",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11030": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Tofu Croustillant Airfryer Sans Fécu"
+  "title": "La Recette Inratable du Tofu Croustillant Airfryer Sans Fécu",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11031": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Poulet Tikka Masala Authentique Styl"
+  "title": "La Recette Inratable du Poulet Tikka Masala Authentique Styl",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11032": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Pumpkin Spice Latte Starbucks Maison"
+  "title": "La Recette Inratable du Pumpkin Spice Latte Starbucks Maison",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11033": {
   "status": "completed",
   "cat": 21,
-  "title": "La Meilleure Recette Facile de Banana Bread Moelleux (Simple"
+  "title": "La Meilleure Recette Facile de Banana Bread Moelleux (Simple",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11034": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de la Pâte à Pizza Maison Facile Sans L"
+  "title": "La Recette Inratable de la Pâte à Pizza Maison Facile Sans L",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11035": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de la Pâte à Pizza Keto à la Farine d&#"
+  "title": "La Recette Inratable de la Pâte à Pizza Keto à la Farine d&#",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11036": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Authentique du Bouillon Pho sur la Cuisinière (Si"
+  "title": "La Recette Authentique du Bouillon Pho sur la Cuisinière (Si",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11037": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Pâtes Faciles Une Seule Marmite Tom"
+  "title": "La Recette Inratable des Pâtes Faciles Une Seule Marmite Tom",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11038": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Pancakes Sains Yaourt Grec Hyperpro"
+  "title": "La Recette Inratable des Pancakes Sains Yaourt Grec Hyperpro",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11039": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Ailes de Poulet au Four Croustillan"
+  "title": "La Recette Inratable des Ailes de Poulet au Four Croustillan",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11040": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Guacamole Maison Doux et Facile (Sim"
+  "title": "La Recette Inratable du Guacamole Maison Doux et Facile (Sim",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11041": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Authentique du Bouillon pour Nouilles Ramen (Simp"
+  "title": "La Recette Authentique du Bouillon pour Nouilles Ramen (Simp",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11042": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de la Purée de Pommes de Terre Crémeuse"
+  "title": "La Recette Inratable de la Purée de Pommes de Terre Crémeuse",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11043": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Toast Sain Avocat avec Variations d&"
+  "title": "La Recette Inratable du Toast Sain Avocat avec Variations d&",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11044": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Ragoût de Bœuf Facile à la Mijoteuse"
+  "title": "La Recette Inratable du Ragoût de Bœuf Facile à la Mijoteuse",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11045": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Potatoes Airfryer Croustillantes à "
+  "title": "La Recette Inratable des Potatoes Airfryer Croustillantes à ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11046": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de la Sauce Caramel Sans Crème (Simple "
+  "title": "La Recette Inratable de la Sauce Caramel Sans Crème (Simple ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11047": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Falafels Maison Croustillants (Simp"
+  "title": "La Recette Inratable des Falafels Maison Croustillants (Simp",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11048": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Saumon au Four en Papillote (Simple "
+  "title": "La Recette Inratable du Saumon au Four en Papillote (Simple ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11049": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Macaronis au Fromage Sans Farine (S"
+  "title": "La Recette Inratable des Macaronis au Fromage Sans Farine (S",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11050": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Pancakes Moelleux au Babeurre Faits"
+  "title": "La Recette Inratable des Pancakes Moelleux au Babeurre Faits",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11051": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Cake à la Banane Vegan Sans Gluten ("
+  "title": "La Recette Inratable du Cake à la Banane Vegan Sans Gluten (",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11052": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Ragoût de Bœuf Keto à la Mijoteuse ("
+  "title": "La Recette Inratable du Ragoût de Bœuf Keto à la Mijoteuse (",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11053": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable des Biscuits Avoine Beurre de Cacahuète"
+  "title": "La Recette Inratable des Biscuits Avoine Beurre de Cacahuète",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11054": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable de la Soupe de Lentilles Vegan à l&#821"
+  "title": "La Recette Inratable de la Soupe de Lentilles Vegan à l&#821",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "11055": {
   "status": "completed",
   "cat": 21,
-  "title": "La Recette Inratable du Cheesecake Sans Cuisson au Lotus Bis"
+  "title": "La Recette Inratable du Cheesecake Sans Cuisson au Lotus Bis",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12001": {
   "status": "completed",
   "cat": 25,
   "title": "A Melhor Receita de Batata-Doce Frita Congelada na Airfryer ",
-  "note": "no change needed (already improved, no placeholders/videos, pt-BR)"
+  "note": "no change needed (already improved, no placeholders/videos, pt-BR)",
+  "edited": true,
+  "edit_note": "audited; no content change required",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12002": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Biryani de Carneiro Autêntico de Hyderab"
+  "title": "A Melhor Receita de Biryani de Carneiro Autêntico de Hyderab",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12003": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Torta Keto de Pasta de Amendoim e Chocol"
+  "title": "A Melhor Receita de Torta Keto de Pasta de Amendoim e Chocol",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12004": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Salada de Frango Rica em Proteínas Sem M"
+  "title": "A Melhor Receita de Salada de Frango Rica em Proteínas Sem M",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12005": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Bolo de Baunilha Sem Ovo no Micro-ondas "
+  "title": "A Melhor Receita de Bolo de Baunilha Sem Ovo no Micro-ondas ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12006": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Espresso Gelado com Leite de Aveia e Açú"
+  "title": "A Melhor Receita de Espresso Gelado com Leite de Aveia e Açú",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12007": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Biscoitos de Aveia e Banana 3 Ingredient"
+  "title": "A Melhor Receita de Biscoitos de Aveia e Banana 3 Ingredient",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12008": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Lasanha Sem Glúten e Sem Lactose (Fácil "
+  "title": "A Melhor Receita de Lasanha Sem Glúten e Sem Lactose (Fácil ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12009": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Sopa de Tortilha de Frango na Panela Elé"
+  "title": "A Melhor Receita de Sopa de Tortilha de Frango na Panela Elé",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12010": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita Autêntica de Tacos al Pastor Mexicanos (Fác"
+  "title": "A Melhor Receita Autêntica de Tacos al Pastor Mexicanos (Fác",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12011": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Copinhos de Aveia Assada Saudáveis com F"
+  "title": "A Melhor Receita de Copinhos de Aveia Assada Saudáveis com F",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12012": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Arroz com Coentro e Limão Estilo Chipotl"
+  "title": "A Melhor Receita de Arroz com Coentro e Limão Estilo Chipotl",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12013": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Café Gelado Starbucks de Baixa Caloria ("
+  "title": "A Melhor Receita de Café Gelado Starbucks de Baixa Caloria (",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12014": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Asas de Couve-Flor Buffalo Veganas na Ai"
+  "title": "A Melhor Receita de Asas de Couve-Flor Buffalo Veganas na Ai",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12015": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Macarrão com Camarão na Manteiga de Alho"
+  "title": "A Melhor Receita de Macarrão com Camarão na Manteiga de Alho",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12016": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Petiscos Caseiros para Cães de Abóbora e"
+  "title": "A Melhor Receita de Petiscos Caseiros para Cães de Abóbora e",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12017": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Macarrão com Queijo de Couve-Flor Cetogê"
+  "title": "A Melhor Receita de Macarrão com Queijo de Couve-Flor Cetogê",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12018": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Bebida Rosa Starbucks Sem Morangos (Fáci"
+  "title": "A Melhor Receita de Bebida Rosa Starbucks Sem Morangos (Fáci",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12019": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Pasta de Curry Verde Tailandês Caseira A"
+  "title": "A Melhor Receita de Pasta de Curry Verde Tailandês Caseira A",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12020": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Biscoitos de Leitelho Caseiros à Moda An"
+  "title": "A Melhor Receita de Biscoitos de Leitelho Caseiros à Moda An",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12021": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Cubos de Salmão na Airfryer com Mel Apim"
+  "title": "A Melhor Receita de Cubos de Salmão na Airfryer com Mel Apim",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12022": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Sopa de Cebola Francesa Clássica com Que"
+  "title": "A Melhor Receita de Sopa de Cebola Francesa Clássica com Que",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12023": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Carne de Porco Desfiada na Panela Elétri"
+  "title": "A Melhor Receita de Carne de Porco Desfiada na Panela Elétri",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12024": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita dos Melhores Cookies de Gotas de Chocolate "
+  "title": "A Melhor Receita dos Melhores Cookies de Gotas de Chocolate ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12025": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Autêntico Tiramisu Italiano Sem Álcool ("
+  "title": "A Melhor Receita de Autêntico Tiramisu Italiano Sem Álcool (",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12026": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Pão de Fermentação Natural Caseiro para "
+  "title": "A Melhor Receita de Pão de Fermentação Natural Caseiro para ",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12027": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Fajitas de Frango de Assadeira Fáceis (F"
+  "title": "A Melhor Receita de Fajitas de Frango de Assadeira Fáceis (F",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12028": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Macarrão com Frango Toscano Cremoso Esti"
+  "title": "A Melhor Receita de Macarrão com Frango Toscano Cremoso Esti",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12029": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Caçarola Saudável de Batata-Doce com Noz"
+  "title": "A Melhor Receita de Caçarola Saudável de Batata-Doce com Noz",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12030": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Tofu Crocante na Airfryer Sem Maisena (F"
+  "title": "A Melhor Receita de Tofu Crocante na Airfryer Sem Maisena (F",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12031": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Autêntico Frango Tikka Masala Estilo Res"
+  "title": "A Melhor Receita de Autêntico Frango Tikka Masala Estilo Res",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12032": {
   "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Pumpkin Spice Latte da Starbucks em Casa"
+  "title": "A Melhor Receita de Pumpkin Spice Latte da Starbucks em Casa",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12033": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12034": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12035": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12036": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12037": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12038": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12039": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12040": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12041": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12042": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12043": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12044": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12045": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12046": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12047": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12048": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12049": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12050": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12051": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12052": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12053": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12054": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "12055": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14504": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14505": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14506": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14507": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14508": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14509": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14510": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14511": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14512": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14513": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14514": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14515": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "14516": {
   "status": "completed",
   "cat": null,
   "title": "",
-  "note": "Japanese: PDF placeholder removed, ASCII period fixed, Recipe+FAQ JSON-LD (ja-JP) added"
+  "note": "Japanese: PDF placeholder removed, ASCII period fixed, Recipe+FAQ JSON-LD (ja-JP) added",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30685": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30689": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30691": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30693": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30695": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30697": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30699": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30701": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30712": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30713": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30714": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  },
  "30727": {
   "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "edited": true,
+  "edit_note": "edited",
+  "saved": true,
+  "refetched": true,
+  "verified": true,
+  "verify_issues": [],
+  "verified_at": "2026-12-06"
  }
 }

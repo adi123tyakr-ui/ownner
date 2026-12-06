@@ -75,6 +75,18 @@
       "video_id": "NkVMGCeR_jE",
       "title": "Buying VS Making it? Starbucks",
       "reason": "Title does not identify the recipe; cannot be verified"
+    },
+    {
+      "post_id": 10027,
+      "video_id": "lu4LEK6-iLo",
+      "title": "Como hacer Pollo al Horno (Roasted Chicken Recipe)",
+      "reason": "Whole roasted chicken video; recipe is sheet pan fajitas"
+    },
+    {
+      "post_id": 10028,
+      "video_id": "D9i_KQaxAeM",
+      "title": "Olive Garden-Style Chicken Fettuccine Alfredo",
+      "reason": "Alfredo, not Tuscan chicken pasta; mismatch"
     }
   ]
 }

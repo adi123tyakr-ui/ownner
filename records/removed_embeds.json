@@ -45,6 +45,36 @@
       "video_id": "FHGyEiGeU2c",
       "title": "3-Minute Keto Peanut Butter Chocolate Mug Cake | Manu Echeverri",
       "reason": "Mug cake video, recipe is a no-bake pie; mismatch"
+    },
+    {
+      "post_id": 10008,
+      "video_id": "I4RmdtmNcRU",
+      "title": "LASAÑA Sin Carne (meatless)",
+      "reason": "Recipe uses ground beef; mismatch"
+    },
+    {
+      "post_id": 10011,
+      "video_id": "udeUXo1qGJ4",
+      "title": "Avena horneada con frutos rojos versión ultrarrápida (microondas)",
+      "reason": "Different method (microwave) from oven-baked cups"
+    },
+    {
+      "post_id": 10012,
+      "video_id": "aSJtzxnxnQg",
+      "title": "Cilantro rice with lime Chipotle style in the Instant Pot",
+      "reason": "Recipe is stovetop; different method"
+    },
+    {
+      "post_id": 10013,
+      "video_id": "GLPJllF3JF4",
+      "title": "Starbucks-Style Keto Frappuccino",
+      "reason": "Different drink from low-calorie iced coffee"
+    },
+    {
+      "post_id": 10018,
+      "video_id": "NkVMGCeR_jE",
+      "title": "Buying VS Making it? Starbucks",
+      "reason": "Title does not identify the recipe; cannot be verified"
     }
   ]
 }

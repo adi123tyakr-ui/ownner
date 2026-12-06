@@ -6,14 +6,16 @@
   "note": "H1->H2 headings only (12 multiple-H1 fixes); handwritten style untouched; no schema added (no stated times/servings; block editor)"
  },
  "24": {
-  "status": "pending",
+  "status": "completed",
   "cat": 6,
-  "title": "Turkey Lunch Meat Recipe: Make Fresh and Healthy Deli Meat a"
+  "title": "Turkey Lunch Meat Recipe: Make Fresh and Healthy Deli Meat a",
+  "note": "H1->H2 only; handwritten style untouched; video SSs8YzVHTaY title matches, kept"
  },
  "70": {
-  "status": "pending",
+  "status": "completed",
   "cat": 6,
-  "title": "30+ Easy Air Fryer Snacks Without Cheese (Healthy, Tasty &am"
+  "title": "30+ Easy Air Fryer Snacks Without Cheese (Healthy, Tasty &am",
+  "note": "H1->H2 only; handwritten style untouched; existing Rank Math FAQ block kept"
  },
  "9101": {
   "status": "completed",
@@ -1180,9 +1182,10 @@
   "title": ""
  },
  "14516": {
-  "status": "pending",
+  "status": "completed",
   "cat": null,
-  "title": ""
+  "title": "",
+  "note": "Japanese: PDF placeholder removed, ASCII period fixed, Recipe+FAQ JSON-LD (ja-JP) added"
  },
  "30685": {
   "status": "completed",

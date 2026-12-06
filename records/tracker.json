@@ -2684,7 +2684,7 @@
  },
  "14504": {
   "status": "completed",
-  "cat": null,
+  "cat": 25,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2692,11 +2692,12 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "pt (verified by link prefix + category re-read)"
  },
  "14505": {
   "status": "completed",
-  "cat": null,
+  "cat": 25,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2704,11 +2705,12 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "pt (verified by link prefix + category re-read)"
  },
  "14506": {
   "status": "completed",
-  "cat": null,
+  "cat": 25,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2716,11 +2718,12 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "pt (verified by link prefix + category re-read)"
  },
  "14507": {
   "status": "completed",
-  "cat": null,
+  "cat": 13,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2728,11 +2731,12 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "es (verified by link prefix + category re-read)"
  },
  "14508": {
   "status": "completed",
-  "cat": null,
+  "cat": 13,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2740,11 +2744,12 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "es (verified by link prefix + category re-read)"
  },
  "14509": {
   "status": "completed",
-  "cat": null,
+  "cat": 13,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2752,11 +2757,12 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "es (verified by link prefix + category re-read)"
  },
  "14510": {
   "status": "completed",
-  "cat": null,
+  "cat": 25,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2764,11 +2770,12 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "pt (verified by link prefix + category re-read)"
  },
  "14511": {
   "status": "completed",
-  "cat": null,
+  "cat": 25,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2776,11 +2783,12 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "pt (verified by link prefix + category re-read)"
  },
  "14512": {
   "status": "completed",
-  "cat": null,
+  "cat": 21,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2788,11 +2796,12 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "fr (verified by link prefix + category re-read)"
  },
  "14513": {
   "status": "completed",
-  "cat": null,
+  "cat": 21,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2800,11 +2809,12 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "fr (verified by link prefix + category re-read)"
  },
  "14514": {
   "status": "completed",
-  "cat": null,
+  "cat": 21,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2812,11 +2822,12 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "fr (verified by link prefix + category re-read)"
  },
  "14515": {
   "status": "completed",
-  "cat": null,
+  "cat": 21,
   "title": "",
   "edited": true,
   "edit_note": "edited",
@@ -2824,7 +2835,8 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "fr (verified by link prefix + category re-read)"
  },
  "14516": {
   "status": "completed",
@@ -2837,7 +2849,8 @@
   "refetched": true,
   "verified": true,
   "verify_issues": [],
-  "verified_at": "2026-12-06"
+  "verified_at": "2026-12-06",
+  "polylang": "unchanged: no Japanese language exists in Polylang (en,es,hi,fr,pt); left en/Blog"
  },
  "30685": {
   "status": "completed",

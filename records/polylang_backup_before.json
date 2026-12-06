@@ -1,0 +1,3 @@
+{"note":"State before Polylang correction. Verified directly for 14504,14505,14512,14516 (language en/term 8, category Blog 6, no post_translations group); the other nine were category 6 from the bulk fetch and had language read back before change was not individually captured.",
+ "posts":{"14504":{"lang":"en","cat":[6]},"14505":{"lang":"en","cat":[6]},"14506":{"cat":[6]},"14507":{"cat":[6]},"14508":{"cat":[6]},"14509":{"cat":[6]},"14510":{"cat":[6]},"14511":{"cat":[6]},"14512":{"lang":"en","cat":[6]},"14513":{"cat":[6]},"14514":{"cat":[6]},"14515":{"cat":[6]},"14516":{"lang":"en","cat":[6]}},
+ "languages":{"en":8,"es":11,"hi":15,"fr":19,"pt":23},"categories":{"pt":25,"es":13,"fr":21}}

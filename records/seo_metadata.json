@@ -83,7 +83,7 @@
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -155,7 +155,7 @@
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -183,15 +183,16 @@
   "title_len": 26,
   "meta_description": "Super crispy chicken wings made in the oven, not the fryer. A little baking powder and a hot oven give them a crackly skin.",
   "desc_len": 123,
-  "focus_keyword": "crispy baked chicken wings in oven",
+  "focus_keyword": "crispy baked chicken wings",
   "secondary_keywords": [
+   "crispy baked chicken wings in oven",
    "baked buffalo wings",
    "baking powder chicken wings",
    "oven baked wings"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -201,15 +202,16 @@
   "title_len": 20,
   "meta_description": "Chunky, fresh guacamole made with ripe avocados, lime, onion, cilantro and jalapeño. Ready in 5 minutes, plus tips to keep it green.",
   "desc_len": 132,
-  "focus_keyword": "easy guacamole recipe",
+  "focus_keyword": "easy fresh guacamole",
   "secondary_keywords": [
+   "easy guacamole recipe",
    "fresh homemade guacamole",
    "how to keep guacamole green",
    "chunky guacamole"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -255,15 +257,16 @@
   "title_len": 18,
   "meta_description": "Crispy toast topped with creamy smashed avocado, lemon, salt and chili flakes. Ready in 5 minutes, with 5 easy topping ideas.",
   "desc_len": 125,
-  "focus_keyword": "easy avocado toast recipe",
+  "focus_keyword": "easy avocado toast",
   "secondary_keywords": [
+   "easy avocado toast recipe",
    "healthy avocado toast",
    "avocado toast toppings",
    "smashed avocado toast"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -325,15 +328,16 @@
   "title_len": 23,
   "meta_description": "Crispy outside, green and fluffy inside. Homemade falafel made with soaked chickpeas, herbs and spices, plus a quick tahini sauce.",
   "desc_len": 130,
-  "focus_keyword": "crispy homemade falafel recipe",
+  "focus_keyword": "crispy homemade falafel",
   "secondary_keywords": [
+   "crispy homemade falafel recipe",
    "baked falafel",
    "falafel from dried chickpeas",
    "falafel with tahini sauce"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -434,15 +438,15 @@
   "title_len": 42,
   "meta_description": "Soft and chewy cookies made with just peanut butter, oats, brown sugar, an egg and baking soda. No flour, no butter, one bowl.",
   "desc_len": 126,
-  "focus_keyword": "5 ingredient peanut butter oatmeal cookies",
+  "focus_keyword": "flourless peanut butter oatmeal cookies",
   "secondary_keywords": [
-   "flourless peanut butter oatmeal cookies",
+   "5 ingredient peanut butter oatmeal cookies",
    "easy peanut butter cookies",
    "one bowl oatmeal cookies"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -478,7 +482,7 @@
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -524,15 +528,15 @@
   "title_len": 48,
   "meta_description": "Crispy battered cauliflower florets tossed in tangy buffalo sauce, made in the air fryer with no meat and no dairy.",
   "desc_len": 115,
-  "focus_keyword": "vegan cauliflower buffalo wings air fryer",
+  "focus_keyword": "air fryer cauliflower wings",
   "secondary_keywords": [
+   "vegan cauliflower buffalo wings air fryer",
    "buffalo cauliflower bites",
-   "air fryer cauliflower wings",
    "vegan game day appetizer"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -560,15 +564,16 @@
   "title_len": 41,
   "meta_description": "Crunchy homemade dog biscuits made with pumpkin puree, xylitol-free peanut butter, eggs and flour. Simple to make and easy to cut into fun shapes.",
   "desc_len": 146,
-  "focus_keyword": "homemade dog treats peanut butter pumpkin",
+  "focus_keyword": "pumpkin dog treats",
   "secondary_keywords": [
+   "homemade dog treats peanut butter pumpkin",
    "pumpkin dog biscuits",
    "easy dog treats",
    "xylitol free dog treats"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -668,15 +673,16 @@
   "title_len": 45,
   "meta_description": "Sweet, slow-cooked onions in a rich beef broth, topped with toasted bread and bubbling Gruyère cheese. A cozy classic made at home.",
   "desc_len": 131,
-  "focus_keyword": "classic french onion soup with gruyere cheese",
+  "focus_keyword": "french onion soup",
   "secondary_keywords": [
+   "classic french onion soup with gruyere cheese",
    "homemade french onion soup",
    "caramelized onion soup",
    "french onion soup with crostini"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -758,15 +764,15 @@
   "title_len": 45,
   "meta_description": "Sliced chicken, peppers and onions roasted on one pan with homemade fajita seasoning. Wrap in warm tortillas and add your favorite toppings.",
   "desc_len": 140,
-  "focus_keyword": "easy weeknight chicken fajitas sheet pan",
+  "focus_keyword": "sheet pan chicken fajitas",
   "secondary_keywords": [
-   "sheet pan chicken fajitas",
+   "easy weeknight chicken fajitas sheet pan",
    "easy chicken fajitas",
    "oven chicken fajitas"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -812,15 +818,15 @@
   "title_len": 37,
   "meta_description": "Golden, chewy-crisp tofu cubes made in the air fryer with no cornstarch. Just press, season and cook for an easy plant-based protein.",
   "desc_len": 133,
-  "focus_keyword": "air fryer crispy tofu no cornstarch",
+  "focus_keyword": "crispy air fryer tofu",
   "secondary_keywords": [
-   "crispy air fryer tofu",
+   "air fryer crispy tofu no cornstarch",
    "vegan air fryer tofu",
    "air fryer tofu"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -1041,18 +1047,19 @@
  {
   "post_id": 10001,
   "language": "es",
-  "seo_title": "Papas de camote congeladas en freidora de aire",
+  "seo_title": "Papas de Camote Congeladas en Freidora de Aire",
   "title_len": 46,
   "meta_description": "Papas de camote congeladas crujientes en unos 20 minutos, con una tabla de tiempo y temperatura para cada corte.",
   "desc_len": 112,
-  "focus_keyword": "papas de camote congeladas freidora de aire",
+  "focus_keyword": "papas de camote congeladas",
   "secondary_keywords": [
+   "papas de camote congeladas freidora de aire",
    "papas de camote en freidora de aire",
    "tiempo y temperatura"
   ],
-  "focus_in_title": false,
-  "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "focus_in_title": true,
+  "focus_in_desc": true,
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -1076,73 +1083,75 @@
  {
   "post_id": 10003,
   "language": "es",
-  "seo_title": "La Mejor Receta de Pay Keto de Mantequilla de Maní y",
-  "title_len": 52,
+  "seo_title": "Pay Keto de Mantequilla de Maní y Chocolate Sin Horno",
+  "title_len": 53,
   "meta_description": "Un pay de mantequilla de maní sin azúcar, con base de chocolate y almendra y una capa brillante de chocolate.",
   "desc_len": 109,
-  "focus_keyword": "pay keto de mantequilla de maní y chocolate sin horno",
+  "focus_keyword": "pay keto sin horno",
   "secondary_keywords": [
-   "pay keto sin horno",
+   "pay keto de mantequilla de maní y chocolate sin horno",
    "pay de mantequilla de maní keto",
    "postre keto sin horno"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 10004,
   "language": "es",
-  "seo_title": "La Mejor Receta de Ensalada de Pollo Alta en Proteínas Sin",
-  "title_len": 58,
+  "seo_title": "Ensalada de Pollo Alta en Proteínas Sin Mayonesa",
+  "title_len": 48,
   "meta_description": "El yogur griego hace esta ensalada de pollo cremosa sin nada de mayonesa. Llena de proteína, baja en carbohidratos y lista en unos 10 minutos con pollo.",
   "desc_len": 152,
-  "focus_keyword": "ensalada de pollo alta en proteínas sin mayonesa",
+  "focus_keyword": "ensalada de pollo sin mayonesa",
   "secondary_keywords": [
+   "ensalada de pollo alta en proteínas sin mayonesa",
    "ensalada de pollo con yogur griego",
-   "ensalada de pollo saludable",
-   "ensalada de pollo sin mayonesa"
+   "ensalada de pollo saludable"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 10005,
   "language": "es",
-  "seo_title": "La Mejor Receta de Bizcocho de Vainilla Sin Huevo en",
-  "title_len": 52,
+  "seo_title": "Bizcocho de Vainilla Sin Huevo en Microondas",
+  "title_len": 44,
   "meta_description": "Un bizcocho de vainilla sin huevo, suave y esponjoso, que se cocina en el microondas en unos 5 minutos.",
   "desc_len": 103,
-  "focus_keyword": "bizcocho de vainilla sin huevo en microondas",
+  "focus_keyword": "bizcocho de vainilla sin huevo",
   "secondary_keywords": [
+   "bizcocho de vainilla sin huevo en microondas",
    "bizcocho en microondas",
    "bizcocho sin huevo",
    "pastel de vainilla sin huevo"
   ],
-  "focus_in_title": false,
-  "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "focus_in_title": true,
+  "focus_in_desc": true,
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 10006,
   "language": "es",
-  "seo_title": "La Mejor Receta de Espresso Helado con Leche de Avena y",
-  "title_len": 55,
+  "seo_title": "Espresso Helado con Leche de Avena y Azúcar Moreno Starbucks",
+  "title_len": 60,
   "meta_description": "Una versión casera del espresso helado agitado con leche de avena y azúcar moreno de Starbucks.",
   "desc_len": 95,
-  "focus_keyword": "espresso helado con leche de avena y azúcar moreno starbucks",
+  "focus_keyword": "espresso helado con leche de avena",
   "secondary_keywords": [
+   "espresso helado con leche de avena y azúcar moreno starbucks",
    "espresso batido con leche de avena",
    "shaken espresso casero",
    "café helado estilo starbucks"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -1220,19 +1229,19 @@
  {
   "post_id": 10011,
   "language": "es",
-  "seo_title": "La Mejor Receta de Tazas de Avena Horneada Saludable con",
-  "title_len": 56,
+  "seo_title": "Tazas de Avena Horneada Saludable con Frutos Rojos",
+  "title_len": 50,
   "meta_description": "Tazas de avena suaves y afrutadas horneadas en un molde para muffins. Poco dulces, llenas de frutos rojos y perfectas para las mañanas con prisa.",
   "desc_len": 145,
-  "focus_keyword": "tazas de avena horneada saludable con frutos rojos",
+  "focus_keyword": "avena horneada con frutos rojos",
   "secondary_keywords": [
+   "tazas de avena horneada saludable con frutos rojos",
    "avena horneada en tazas",
-   "avena horneada con frutos rojos",
    "desayuno de avena para preparar con anticipación"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -1292,73 +1301,75 @@
  {
   "post_id": 10015,
   "language": "es",
-  "seo_title": "La Mejor Receta de Pasta con Camarones a la Mantequilla de",
-  "title_len": 58,
+  "seo_title": "Pasta con Camarones a la Mantequilla de Ajo en 15 Minutos",
+  "title_len": 57,
   "meta_description": "Espagueti con camarones jugosos, mucho ajo, mantequilla, limón y perejil. Una cena rápida que sabe a restaurante.",
   "desc_len": 113,
-  "focus_keyword": "pasta con camarones a la mantequilla de ajo en 15 minutos",
+  "focus_keyword": "pasta con camarones",
   "secondary_keywords": [
+   "pasta con camarones a la mantequilla de ajo en 15 minutos",
    "pasta con camarones al ajillo",
    "pasta con camarones y mantequilla de ajo",
    "pasta rápida con camarones"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 10016,
   "language": "es",
-  "seo_title": "La Mejor Receta de Premios Caseros para Perros de Calabaza y",
-  "title_len": 60,
+  "seo_title": "Premios Caseros para Perros de Calabaza y Mantequilla",
+  "title_len": 53,
   "meta_description": "Galletas caseras crujientes para perros hechas con puré de calabaza, mantequilla de maní sin xilitol, huevo y harina.",
   "desc_len": 117,
-  "focus_keyword": "premios caseros para perros calabaza y mantequilla de maní",
+  "focus_keyword": "galletas para perros de calabaza",
   "secondary_keywords": [
-   "galletas para perros de calabaza",
+   "premios caseros para perros calabaza y mantequilla de maní",
    "premios para perros caseros",
    "galletas de mantequilla de maní para perros"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 10017,
   "language": "es",
-  "seo_title": "La Mejor Receta de Macarrones con Queso de Coliflor Apto",
-  "title_len": 56,
+  "seo_title": "Macarrones con Queso de Coliflor Apto para Dieta Keto",
+  "title_len": 53,
   "meta_description": "Coliflor tierna horneada en una salsa cremosa de queso cheddar y queso crema. Comida reconfortante baja en carbohidratos que sabe a la original.",
   "desc_len": 144,
-  "focus_keyword": "macarrones con queso de coliflor apto para dieta keto",
+  "focus_keyword": "macarrones con queso keto",
   "secondary_keywords": [
-   "macarrones con queso keto",
+   "macarrones con queso de coliflor apto para dieta keto",
    "mac and cheese de coliflor",
    "coliflor con queso keto"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 10018,
   "language": "es",
-  "seo_title": "La Mejor Receta de Bebida Rosa Starbucks Sin Fresas",
-  "title_len": 51,
+  "seo_title": "Bebida Rosa Starbucks Sin Fresas",
+  "title_len": 32,
   "meta_description": "Una bebida rosa cremosa y afrutada hecha con té de maracuyá, jugo y leche de coco. No necesita fresas y está lista en 5 minutos cuando el té está frío.",
   "desc_len": 151,
-  "focus_keyword": "receta bebida rosa starbucks sin fresas",
+  "focus_keyword": "bebida rosa starbucks sin fresas",
   "secondary_keywords": [
+   "receta bebida rosa starbucks sin fresas",
    "pink drink sin fresas",
    "bebida rosa casera",
    "pink drink estilo starbucks"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -1508,19 +1519,19 @@
  {
   "post_id": 10027,
   "language": "es",
-  "seo_title": "La Mejor Receta de Fajitas de Pollo al Horno en una Bandeja",
-  "title_len": 59,
+  "seo_title": "Fajitas de Pollo al Horno en una Bandeja",
+  "title_len": 40,
   "meta_description": "Tiras de pollo, pimientos y cebolla asados en una sola charola con sazonador casero para fajitas.",
   "desc_len": 97,
-  "focus_keyword": "fajitas de pollo al horno en una bandeja fáciles",
+  "focus_keyword": "fajitas de pollo en bandeja",
   "secondary_keywords": [
-   "fajitas de pollo en bandeja",
+   "fajitas de pollo al horno en una bandeja fáciles",
    "fajitas al horno",
    "fajitas de pollo fáciles"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -1544,37 +1555,37 @@
  {
   "post_id": 10029,
   "language": "es",
-  "seo_title": "La Mejor Receta de Cazuela Saludable de Camote con Nueces",
-  "title_len": 57,
+  "seo_title": "Cazuela Saludable de Camote con Nueces Pecanas",
+  "title_len": 46,
   "meta_description": "Camote rostizado y cremoso endulzado con un poco de jarabe de maple, con una cubierta crujiente de nuez pecana y canela.",
   "desc_len": 120,
-  "focus_keyword": "cazuela saludable de camote con nueces pecanas",
+  "focus_keyword": "camote con nueces pecanas",
   "secondary_keywords": [
+   "cazuela saludable de camote con nueces pecanas",
    "cazuela de camote",
-   "camote con nueces pecanas",
    "guarnición para Día de Acción de Gracias"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 10030,
   "language": "es",
-  "seo_title": "La Mejor Receta de Tofu Crujiente en Freidora de Aire Sin",
-  "title_len": 57,
+  "seo_title": "Tofu Crujiente en Freidora de Aire Sin Maicena",
+  "title_len": 46,
   "meta_description": "Cubos de tofu dorados, crujientes y un poco masticables, hechos en freidora de aire sin maicena.",
   "desc_len": 96,
-  "focus_keyword": "tofu crujiente en freidora de aire sin maicena",
+  "focus_keyword": "tofu en freidora de aire",
   "secondary_keywords": [
-   "tofu en freidora de aire",
+   "tofu crujiente en freidora de aire sin maicena",
    "tofu crujiente sin maicena",
    "tofu vegano en freidora de aire"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -1688,55 +1699,56 @@
  {
   "post_id": 10037,
   "language": "es",
-  "seo_title": "La Mejor Receta de Pasta Fácil en una Olla con Tomate y",
-  "title_len": 55,
+  "seo_title": "Pasta Fácil en una Olla con Tomate y Albahaca",
+  "title_len": 45,
   "meta_description": "La pasta, el tomate, el ajo y la espinaca se cocinan juntos en una olla. El almidón de la pasta forma una salsa sedosa y solo lavas una olla.",
   "desc_len": 141,
-  "focus_keyword": "pasta fácil en una olla con tomate y albahaca",
+  "focus_keyword": "pasta en una sola olla",
   "secondary_keywords": [
-   "pasta en una sola olla",
+   "pasta fácil en una olla con tomate y albahaca",
    "pasta de una olla",
    "espagueti con tomate y albahaca"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 10038,
   "language": "es",
-  "seo_title": "La Mejor Receta de Hot Cakes Saludables de Yogur Griego",
-  "title_len": 55,
+  "seo_title": "Hot Cakes Saludables de Yogur Griego Altos en Proteína",
+  "title_len": 54,
   "meta_description": "Hot cakes suaves y esponjosos hechos con yogur griego para más proteína. Un tazón, ingredientes sencillos y listos en unos 20 minutos.",
   "desc_len": 134,
-  "focus_keyword": "hot cakes saludables de yogur griego altos en proteína",
+  "focus_keyword": "hot cakes de yogur griego",
   "secondary_keywords": [
-   "hot cakes de yogur griego",
+   "hot cakes saludables de yogur griego altos en proteína",
    "hot cakes altos en proteína",
    "hot cakes de avena"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 10039,
   "language": "es",
-  "seo_title": "La Mejor Receta de Alitas de Pollo Horneadas Crujientes",
-  "title_len": 55,
+  "seo_title": "Alitas de Pollo Horneadas Crujientes",
+  "title_len": 36,
   "meta_description": "Alitas de pollo súper crujientes hechas en el horno, no en la freidora. Un poco de polvo para hornear y un horno bien caliente dejan la piel crocante.",
   "desc_len": 150,
-  "focus_keyword": "alitas de pollo horneadas crujientes temperatura del horno",
+  "focus_keyword": "alitas de pollo horneadas crujientes",
   "secondary_keywords": [
+   "alitas de pollo horneadas crujientes temperatura del horno",
    "alitas de pollo al horno",
    "alitas crujientes al horno",
    "alitas búfalo al horno"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -1796,19 +1808,19 @@
  {
   "post_id": 10043,
   "language": "es",
-  "seo_title": "La Mejor Receta de Tostada Saludable de Aguacate con",
-  "title_len": 52,
+  "seo_title": "Tostada Saludable de Aguacate con Variaciones de Huevo",
+  "title_len": 54,
   "meta_description": "Pan tostado crujiente con aguacate machacado, limón, sal y hojuelas de chile. Listo en 5 minutos, con 5 ideas fáciles de toppings, como huevo estrellado.",
   "desc_len": 153,
-  "focus_keyword": "tostada saludable de aguacate con variaciones de huevo",
+  "focus_keyword": "tostada de aguacate con huevo",
   "secondary_keywords": [
+   "tostada saludable de aguacate con variaciones de huevo",
    "tostada de aguacate",
-   "tostada de aguacate con huevo",
    "pan tostado con aguacate"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -1922,19 +1934,19 @@
  {
   "post_id": 10050,
   "language": "es",
-  "seo_title": "La Mejor Receta de Hot Cakes Esponjosos de Suero de Leche",
-  "title_len": 57,
+  "seo_title": "Hot Cakes Esponjosos de Suero de Leche Caseros",
+  "title_len": 46,
   "meta_description": "Hot cakes altos, suaves y dorados de suero de leche hechos desde cero. Ingredientes sencillos, pasos fáciles y resultado de cafetería en casa.",
   "desc_len": 142,
-  "focus_keyword": "hot cakes esponjosos de suero de leche caseros",
+  "focus_keyword": "hot cakes de suero de leche",
   "secondary_keywords": [
-   "hot cakes de suero de leche",
-   "hot cakes caseros",
-   "hotcakes esponjosos"
+   "hot cakes esponjosos de suero de leche caseros",
+   "hotcakes esponjosos",
+   "hot cakes caseros"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -1958,19 +1970,19 @@
  {
   "post_id": 10052,
   "language": "es",
-  "seo_title": "La Mejor Receta de Estofado de Res Keto en Olla de Cocción",
-  "title_len": 58,
+  "seo_title": "Estofado de Res Keto en Olla de Cocción Lenta",
+  "title_len": 45,
   "meta_description": "Un estofado de res abundante y bajo en carbohidratos hecho en olla de cocción lenta, con carne suave.",
   "desc_len": 101,
-  "focus_keyword": "estofado de res keto en olla de cocción lenta",
+  "focus_keyword": "estofado keto",
   "secondary_keywords": [
-   "estofado keto",
+   "estofado de res keto en olla de cocción lenta",
    "estofado de res bajo en carbohidratos",
    "guiso de res keto"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2030,18 +2042,19 @@
  {
   "post_id": 11001,
   "language": "fr",
-  "seo_title": "Frites de patate douce surgelées à l’airfryer",
+  "seo_title": "Frites de Patate Douce Surgelées à l'Airfryer",
   "title_len": 45,
   "meta_description": "Des frites de patate douce surgelées croustillantes en 20 minutes environ, avec un tableau de temps et de température pour chaque coupe.",
   "desc_len": 136,
-  "focus_keyword": "frites de patate douce surgelées airfryer",
+  "focus_keyword": "frites de patate douce surgelées",
   "secondary_keywords": [
+   "frites de patate douce surgelées airfryer",
    "frites patate douce airfryer",
    "temps et température"
   ],
-  "focus_in_title": false,
-  "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "focus_in_title": true,
+  "focus_in_desc": true,
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2065,73 +2078,73 @@
  {
   "post_id": 11003,
   "language": "fr",
-  "seo_title": "La Recette Inratable de la Tarte Keto Beurre de Cacahuète et",
-  "title_len": 60,
+  "seo_title": "Tarte Keto Beurre de Cacahuète et Chocolat Sans Cuisson",
+  "title_len": 55,
   "meta_description": "Une tarte au beurre de cacahuète sans sucre, avec une base chocolat-amande et une couche de chocolat brillante.",
   "desc_len": 111,
-  "focus_keyword": "tarte keto beurre de cacahuète chocolat sans cuisson",
+  "focus_keyword": "tarte beurre de cacahuète chocolat",
   "secondary_keywords": [
+   "tarte keto beurre de cacahuète chocolat sans cuisson",
    "tarte keto sans cuisson",
-   "tarte beurre de cacahuète chocolat",
    "dessert keto"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 11004,
   "language": "fr",
-  "seo_title": "La Recette Inratable de la Salade de Poulet Hyperprotéinée",
-  "title_len": 58,
+  "seo_title": "Salade de Poulet Hyperprotéinée Sans Mayo",
+  "title_len": 41,
   "meta_description": "Le yaourt grec rend cette salade de poulet crémeuse sans aucune mayonnaise. Pleine de protéines.",
   "desc_len": 96,
-  "focus_keyword": "salade de poulet hyperprotéinée sans mayo",
+  "focus_keyword": "salade de poulet sans mayonnaise",
   "secondary_keywords": [
-   "salade de poulet sans mayonnaise",
+   "salade de poulet hyperprotéinée sans mayo",
    "salade de poulet au yaourt grec",
    "salade de poulet healthy"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 11005,
   "language": "fr",
-  "seo_title": "La Recette Inratable du Gâteau Éponge Vanille Sans Œuf au",
-  "title_len": 57,
+  "seo_title": "Gâteau Éponge Vanille Sans Œuf au Micro-ondes",
+  "title_len": 45,
   "meta_description": "Un gâteau éponge à la vanille sans œuf, moelleux et léger, qui cuit au micro-ondes en 5 minutes environ.",
   "desc_len": 104,
-  "focus_keyword": "gâteau éponge vanille sans oeuf au micro-ondes",
+  "focus_keyword": "gâteau sans oeuf micro-ondes",
   "secondary_keywords": [
-   "gâteau sans oeuf micro-ondes",
+   "gâteau éponge vanille sans oeuf au micro-ondes",
    "gâteau à la vanille sans oeuf",
    "gâteau micro-ondes facile"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 11006,
   "language": "fr",
-  "seo_title": "La Recette Inratable de l'Espresso Glacé Lait d'Avoine Sucre",
-  "title_len": 60,
+  "seo_title": "Espresso Glacé Lait d'Avoine Sucre Roux Starbucks",
+  "title_len": 49,
   "meta_description": "Une version maison de l'espresso glacé secoué au lait d'avoine et sucre roux de Starbucks. Secouez l'espresso avec le sirop et la cannelle.",
   "desc_len": 139,
-  "focus_keyword": "espresso glacé lait d'avoine sucre roux starbucks",
+  "focus_keyword": "espresso glacé starbucks",
   "secondary_keywords": [
-   "espresso glacé starbucks",
+   "espresso glacé lait d'avoine sucre roux starbucks",
    "café glacé lait d'avoine",
    "shaken espresso maison"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2209,19 +2222,20 @@
  {
   "post_id": 11011,
   "language": "fr",
-  "seo_title": "La Recette Inratable des Coupes d'Avoine Cuites Saines aux",
-  "title_len": 58,
+  "seo_title": "Coupes d'Avoine Cuites Saines aux Baies",
+  "title_len": 39,
   "meta_description": "Des coupes d'avoine moelleuses et fruitées cuites dans un moule à muffins. Peu sucrées, pleines de baies et parfaites pour les matins pressés.",
   "desc_len": 142,
-  "focus_keyword": "coupes d'avoine cuites saines aux baies",
+  "focus_keyword": "coupes d'avoine cuites saines",
   "secondary_keywords": [
+   "coupes d'avoine cuites saines aux baies",
    "avoine cuite au four",
    "porridge au four aux baies",
    "petit-déjeuner à l'avoine"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2245,19 +2259,19 @@
  {
   "post_id": 11013,
   "language": "fr",
-  "seo_title": "La Recette Inratable du Café Glacé Starbucks Faible en",
-  "title_len": 54,
+  "seo_title": "Café Glacé Starbucks Faible en Calories",
+  "title_len": 39,
   "meta_description": "Des changements simples pour commander un café glacé faible en calories chez Starbucks, plus une version maison facile avec du sirop de vanille sans sucre.",
   "desc_len": 155,
-  "focus_keyword": "café glacé starbucks faible en calories",
+  "focus_keyword": "café glacé faible en calories",
   "secondary_keywords": [
-   "café glacé faible en calories",
+   "café glacé starbucks faible en calories",
    "café glacé sans sucre",
    "café glacé maison"
   ],
   "focus_in_title": false,
-  "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "focus_in_desc": true,
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2281,62 +2295,63 @@
  {
   "post_id": 11015,
   "language": "fr",
-  "seo_title": "La Recette Inratable des Pâtes Crevettes Beurre d'Ail en 15",
-  "title_len": 59,
+  "seo_title": "Pâtes Crevettes Beurre d'Ail en 15 Minutes",
+  "title_len": 42,
   "meta_description": "Des spaghettis aux crevettes juteuses, beaucoup d'ail, du beurre, du citron et du persil. Un dîner rapide qui a un goût de restaurant.",
   "desc_len": 134,
-  "focus_keyword": "pâtes crevettes beurre d'ail en 15 minutes",
+  "focus_keyword": "pâtes crevettes beurre d'ail",
   "secondary_keywords": [
+   "pâtes crevettes beurre d'ail en 15 minutes",
    "pâtes aux crevettes",
    "pâtes crevettes ail",
    "recette rapide crevettes"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 11016,
   "language": "fr",
-  "seo_title": "La Recette Inratable des Friandises Maison pour Chien Beurre",
-  "title_len": 60,
+  "seo_title": "Friandises Maison pour Chien Beurre de Cacahuète Citrouille",
+  "title_len": 59,
   "meta_description": "Des biscuits maison croquants pour chien faits avec de la purée de citrouille, du beurre de cacahuète sans xylitol, des œufs et de la farine.",
   "desc_len": 141,
-  "focus_keyword": "friandises maison chien beurre de cacahuète citrouille",
+  "focus_keyword": "friandises chien beurre de cacahuète",
   "secondary_keywords": [
+   "friandises maison chien beurre de cacahuète citrouille",
    "biscuits pour chien maison",
-   "friandises chien beurre de cacahuète",
    "friandises chien citrouille"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 11017,
   "language": "fr",
-  "seo_title": "La Recette Inratable des Macaronis au Fromage de Chou-fleur",
-  "title_len": 59,
+  "seo_title": "Macaronis au Fromage de Chou-fleur Keto",
+  "title_len": 39,
   "meta_description": "Du chou-fleur tendre gratiné dans une sauce crémeuse au cheddar et au fromage frais. Un plat réconfortant pauvre en glucides qui a le goût de l'original.",
   "desc_len": 153,
-  "focus_keyword": "macaronis au fromage de chou-fleur keto",
+  "focus_keyword": "macaronis au fromage keto",
   "secondary_keywords": [
+   "macaronis au fromage de chou-fleur keto",
    "mac and cheese chou-fleur",
-   "macaronis au fromage keto",
    "gratin de chou-fleur keto"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 11018,
   "language": "fr",
-  "seo_title": "La Recette Inratable de la Boisson Rose Starbucks Sans",
-  "title_len": 54,
+  "seo_title": "Boisson Rose Starbucks Sans Fraises",
+  "title_len": 35,
   "meta_description": "Une boisson rose crémeuse et fruitée faite avec du thé fruit de la passion, des jus et du lait de coco.",
   "desc_len": 103,
   "focus_keyword": "boisson rose starbucks sans fraises",
@@ -2345,9 +2360,9 @@
    "boisson rose maison",
    "pink drink starbucks maison"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2407,62 +2422,63 @@
  {
   "post_id": 11022,
   "language": "fr",
-  "seo_title": "La Recette Inratable de la Soupe à l'Oignon Classique au",
-  "title_len": 56,
+  "seo_title": "Soupe à l'Oignon Classique au Gruyère",
+  "title_len": 37,
   "meta_description": "Des oignons doux cuits lentement dans un bouillon de bœuf riche, avec du pain grillé et du gruyère qui bouillonne dessus.",
   "desc_len": 121,
-  "focus_keyword": "soupe à l'oignon classique au gruyère",
+  "focus_keyword": "soupe à l'oignon classique",
   "secondary_keywords": [
+   "soupe à l'oignon classique au gruyère",
    "soupe à l'oignon gratinée",
    "soupe à l'oignon maison",
    "recette soupe à l'oignon"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 11023,
   "language": "fr",
-  "seo_title": "La Recette Inratable du Porc Effiloché Facile à la Mijoteuse",
-  "title_len": 60,
+  "seo_title": "Porc Effiloché Facile à la Mijoteuse pour Sandwichs",
+  "title_len": 51,
   "meta_description": "De l'échine de porc épicée cuite lentement jusqu'à ce qu'elle se défasse, puis mélangée à de la sauce barbecue pour des sandwichs au porc effiloché.",
   "desc_len": 148,
-  "focus_keyword": "porc effiloché facile mijoteuse pour sandwichs",
+  "focus_keyword": "porc effiloché mijoteuse",
   "secondary_keywords": [
-   "porc effiloché mijoteuse",
+   "porc effiloché facile mijoteuse pour sandwichs",
    "pulled pork mijoteuse",
    "sandwich au porc effiloché"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 11024,
   "language": "fr",
-  "seo_title": "La Recette Inratable des Meilleurs Cookies Pépites Chocolat",
-  "title_len": 59,
+  "seo_title": "Meilleurs Cookies Pépites Chocolat Moelleux Sans Repos",
+  "title_len": 54,
   "meta_description": "Des cookies épais et moelleux aux pépites de chocolat qui passent du saladier au four sans repos au frigo.",
   "desc_len": 106,
-  "focus_keyword": "meilleurs cookies pépites chocolat moelleux sans repos",
+  "focus_keyword": "cookies moelleux sans repos",
   "secondary_keywords": [
+   "meilleurs cookies pépites chocolat moelleux sans repos",
    "cookies pépites de chocolat",
-   "cookies moelleux sans repos",
    "cookies américains maison"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 11025,
   "language": "fr",
-  "seo_title": "La Recette Inratable du Tiramisu Italien Authentique Sans",
-  "title_len": 57,
+  "seo_title": "Tiramisu Italien Authentique Sans Alcool",
+  "title_len": 40,
   "meta_description": "Un tiramisu riche et crémeux avec des biscuits à la cuillère trempés dans le café, une crème au mascarpone et du cacao.",
   "desc_len": 119,
   "focus_keyword": "tiramisu italien authentique sans alcool",
@@ -2471,9 +2487,9 @@
    "tiramisu maison",
    "recette tiramisu"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2587,19 +2603,19 @@
  {
   "post_id": 11032,
   "language": "fr",
-  "seo_title": "La Recette Inratable du Pumpkin Spice Latte Starbucks Maison",
-  "title_len": 60,
+  "seo_title": "Pumpkin Spice Latte Starbucks Maison",
+  "title_len": 36,
   "meta_description": "De la vraie citrouille, des épices, du lait et de l'espresso réunis dans un pumpkin spice latte maison réconfortant. Prêt en 5 minutes, chaud ou glacé.",
   "desc_len": 151,
-  "focus_keyword": "recette pumpkin spice latte starbucks maison",
+  "focus_keyword": "pumpkin spice latte maison",
   "secondary_keywords": [
-   "pumpkin spice latte maison",
+   "recette pumpkin spice latte starbucks maison",
    "latte à la citrouille",
    "boisson d'automne"
   ],
   "focus_in_title": false,
-  "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "focus_in_desc": true,
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2659,44 +2675,45 @@
  {
   "post_id": 11036,
   "language": "fr",
-  "seo_title": "La Recette Authentique du Bouillon Pho sur la Cuisinière",
-  "title_len": 56,
+  "seo_title": "Bouillon Pho sur la Cuisinière",
+  "title_len": 30,
   "meta_description": "Un bouillon de bœuf clair et parfumé avec oignon et gingembre grillés et des épices chaudes, servi sur des nouilles de riz avec du bœuf en fines tranches.",
   "desc_len": 154,
-  "focus_keyword": "recette authentique bouillon pho sur la cuisinière",
+  "focus_keyword": "bouillon pho sur la cuisinière",
   "secondary_keywords": [
+   "recette authentique bouillon pho sur la cuisinière",
    "bouillon de pho",
    "pho maison",
    "soupe pho au bœuf"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 11037,
   "language": "fr",
-  "seo_title": "La Recette Inratable des Pâtes Faciles Une Seule Marmite",
-  "title_len": 56,
+  "seo_title": "Pâtes Faciles Une Seule Marmite Tomate Basilic",
+  "title_len": 46,
   "meta_description": "Les pâtes, la tomate, l'ail et les épinards cuisent ensemble dans une marmite. L'amidon des pâtes forme une sauce soyeuse et vous ne lavez qu'une marmite.",
   "desc_len": 154,
-  "focus_keyword": "pâtes faciles une seule marmite tomate basilic",
+  "focus_keyword": "pâtes une seule marmite",
   "secondary_keywords": [
-   "pâtes une seule marmite",
+   "pâtes faciles une seule marmite tomate basilic",
    "pâtes tomate basilic",
    "plat de pâtes facile"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 11038,
   "language": "fr",
-  "seo_title": "La Recette Inratable des Pancakes Sains Yaourt Grec",
-  "title_len": 51,
+  "seo_title": "Pancakes Sains Yaourt Grec Hyperprotéinés",
+  "title_len": 41,
   "meta_description": "Des pancakes tendres et moelleux faits avec du yaourt grec pour plus de protéines. Un saladier, des ingrédients simples et prêts en 20 minutes environ.",
   "desc_len": 151,
   "focus_keyword": "pancakes sains yaourt grec hyperprotéinés",
@@ -2705,9 +2722,9 @@
    "pancakes protéinés",
    "pancakes sans poudre de protéine"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2749,19 +2766,20 @@
  {
   "post_id": 11041,
   "language": "fr",
-  "seo_title": "La Recette Authentique du Bouillon pour Nouilles Ramen",
-  "title_len": 54,
+  "seo_title": "Bouillon pour Nouilles Ramen",
+  "title_len": 28,
   "meta_description": "Un bouillon de ramen au poulet riche et savoureux fait maison, assaisonné avec un tare au soja simple et servi avec des nouilles.",
   "desc_len": 129,
-  "focus_keyword": "recette authentique de bouillon pour nouilles ramen",
+  "focus_keyword": "bouillon pour nouilles ramen",
   "secondary_keywords": [
+   "recette authentique de bouillon pour nouilles ramen",
    "bouillon de ramen",
    "ramen maison",
    "ramen au poulet"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2785,19 +2803,20 @@
  {
   "post_id": 11043,
   "language": "fr",
-  "seo_title": "La Recette Inratable du Toast Sain Avocat avec Variations",
-  "title_len": 57,
+  "seo_title": "Toast Sain Avocat avec Variations d'Œufs",
+  "title_len": 40,
   "meta_description": "Du pain grillé croustillant avec de l'avocat écrasé, du citron, du sel et des flocons de piment.",
   "desc_len": 96,
-  "focus_keyword": "toast sain avocat avec variations d'œufs",
+  "focus_keyword": "toast sain avocat avec variations",
   "secondary_keywords": [
+   "toast sain avocat avec variations d'œufs",
    "toast à l'avocat",
    "avocado toast",
    "toast avocat œuf"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2821,8 +2840,8 @@
  {
   "post_id": 11045,
   "language": "fr",
-  "seo_title": "La Recette Inratable des Potatoes Airfryer Croustillantes à",
-  "title_len": 59,
+  "seo_title": "Potatoes Airfryer Croustillantes à l'Extérieur",
+  "title_len": 46,
   "meta_description": "Des potatoes dorées et croustillantes à l'ail, au paprika et au parmesan, au four ou à l'airfryer. Fondantes dedans, croustillantes dehors et sans friture.",
   "desc_len": 155,
   "focus_keyword": "potatoes airfryer croustillantes à l'extérieur",
@@ -2831,9 +2850,9 @@
    "pommes de terre airfryer",
    "potatoes croustillantes"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -2965,19 +2984,19 @@
  {
   "post_id": 11053,
   "language": "fr",
-  "seo_title": "La Recette Inratable des Biscuits Avoine Beurre de Cacahuète",
-  "title_len": 60,
+  "seo_title": "Biscuits Avoine Beurre de Cacahuète 5 Ingrédients",
+  "title_len": 49,
   "meta_description": "Des biscuits tendres et moelleux faits seulement avec du beurre de cacahuète, de l'avoine, de la cassonade, un œuf et du bicarbonate.",
   "desc_len": 133,
-  "focus_keyword": "biscuits avoine beurre de cacahuète 5 ingrédients",
+  "focus_keyword": "cookies avoine beurre de cacahuète",
   "secondary_keywords": [
-   "cookies avoine beurre de cacahuète",
+   "biscuits avoine beurre de cacahuète 5 ingrédients",
    "biscuits au beurre de cacahuète",
    "cookies à l'avoine faciles"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -3019,8 +3038,8 @@
  {
   "post_id": 12001,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Batata-Doce Frita Congelada na Airfryer",
-  "title_len": 59,
+  "seo_title": "Batata-Doce Frita Congelada na Airfryer",
+  "title_len": 39,
   "meta_description": "Batata-doce frita congelada crocante em cerca de 20 minutos, com uma tabela de tempo e temperatura para cada corte.",
   "desc_len": 115,
   "focus_keyword": "batata-doce frita congelada airfryer",
@@ -3030,7 +3049,7 @@
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -3054,37 +3073,38 @@
  {
   "post_id": 12003,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Torta Keto de Pasta de Amendoim e",
+  "seo_title": "Torta Keto de Pasta de Amendoim e Chocolate Sem Forno",
   "title_len": 53,
   "meta_description": "Uma torta de pasta de amendoim sem açúcar, com base de chocolate e amêndoa e uma camada brilhante de chocolate.",
   "desc_len": 111,
-  "focus_keyword": "torta keto de pasta de amendoim e chocolate sem forno",
+  "focus_keyword": "torta de pasta de amendoim",
   "secondary_keywords": [
-   "torta de pasta de amendoim",
+   "torta keto de pasta de amendoim e chocolate sem forno",
    "torta low carb sem forno",
    "sobremesa keto"
   ],
   "focus_in_title": false,
-  "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "focus_in_desc": true,
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 12004,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Salada de Frango Rica em Proteínas Sem",
-  "title_len": 58,
+  "seo_title": "Salada de Frango Rica em Proteínas Sem Maionese",
+  "title_len": 47,
   "meta_description": "O iogurte grego deixa esta salada de frango cremosa sem nada de maionese. Cheia de proteína, low carb e pronta em uns 10 minutos com frango cozido.",
   "desc_len": 147,
-  "focus_keyword": "salada de frango rica em proteínas sem maionese",
+  "focus_keyword": "salada de frango sem maionese",
   "secondary_keywords": [
+   "salada de frango rica em proteínas sem maionese",
    "salada de frango com iogurte grego",
-   "salpicão de frango sem maionese",
-   "salada de frango low carb"
+   "salada de frango low carb",
+   "salpicão de frango sem maionese"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -3108,37 +3128,38 @@
  {
   "post_id": 12006,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Espresso Gelado com Leite de Aveia e",
-  "title_len": 56,
+  "seo_title": "Espresso Gelado com Leite de Aveia e Açúcar Mascavo",
+  "title_len": 51,
   "meta_description": "Uma versão caseira do espresso gelado batido com leite de aveia e açúcar mascavo da Starbucks.",
   "desc_len": 94,
-  "focus_keyword": "espresso gelado leite de aveia açúcar mascavo starbucks",
+  "focus_keyword": "espresso gelado leite de aveia",
   "secondary_keywords": [
+   "espresso gelado leite de aveia açúcar mascavo starbucks",
    "espresso gelado caseiro",
    "café gelado starbucks",
    "bebida com leite de aveia"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 12007,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Biscoitos de Aveia e Banana 3",
-  "title_len": 49,
+  "seo_title": "Biscoitos de Aveia e Banana 3 Ingredientes Sem Açúcar",
+  "title_len": 53,
   "meta_description": "Bananas maduras, aveia e pasta de amendoim formam biscoitos macios sem açúcar adicionado. Uma tigela, 20 minutos, ótimos para o café da manhã ou o lanche.",
   "desc_len": 154,
-  "focus_keyword": "biscoitos de aveia e banana 3 ingredientes sem açúcar",
+  "focus_keyword": "biscoito de banana e aveia",
   "secondary_keywords": [
-   "biscoito de banana e aveia",
+   "biscoitos de aveia e banana 3 ingredientes sem açúcar",
    "biscoito fit de banana",
    "biscoito sem açúcar"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -3288,37 +3309,38 @@
  {
   "post_id": 12016,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Petiscos Caseiros para Cães de Abóbora e",
-  "title_len": 60,
+  "seo_title": "Petiscos Caseiros para Cães de Abóbora e Pasta de Amendoim",
+  "title_len": 58,
   "meta_description": "Biscoitos caseiros crocantes para cães feitos com purê de abóbora, pasta de amendoim sem xilitol, ovo e farinha.",
   "desc_len": 112,
-  "focus_keyword": "petiscos caseiros para cães abóbora e pasta de amendoim",
+  "focus_keyword": "petisco de abóbora para cães",
   "secondary_keywords": [
+   "petiscos caseiros para cães abóbora e pasta de amendoim",
    "biscoito para cachorro",
-   "petisco de abóbora para cães",
    "receita de petisco canino"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 12017,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Macarrão com Queijo de Couve-Flor",
-  "title_len": 53,
+  "seo_title": "Macarrão com Queijo de Couve-Flor Cetogênico",
+  "title_len": 44,
   "meta_description": "Couve-flor macia gratinada em um molho cremoso de cheddar e cream cheese. Comida reconfortante low carb com gosto do original.",
   "desc_len": 126,
-  "focus_keyword": "macarrão com queijo de couve-flor cetogênico",
+  "focus_keyword": "macarrão com queijo de couve-flor",
   "secondary_keywords": [
+   "macarrão com queijo de couve-flor cetogênico",
    "mac and cheese de couve-flor",
    "mac and cheese keto",
    "couve-flor com queijo low carb"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -3342,37 +3364,38 @@
  {
   "post_id": 12019,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Pasta de Curry Verde Tailandês Caseira",
-  "title_len": 58,
+  "seo_title": "Pasta de Curry Verde Tailandês Caseira Autêntica",
+  "title_len": 48,
   "meta_description": "Uma pasta de curry verde tailandês fresca e vibrante com pimentas verdes, capim-limão, galanga e ervas. Rende uns 4 curries e congela muito bem.",
   "desc_len": 144,
-  "focus_keyword": "pasta de curry verde caseira",
+  "focus_keyword": "pasta de curry verde tailandês",
   "secondary_keywords": [
-   "pasta de curry verde tailandês",
+   "pasta de curry verde caseira",
    "curry verde tailandês",
    "pasta de curry caseira"
   ],
-  "focus_in_title": false,
-  "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "focus_in_title": true,
+  "focus_in_desc": true,
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 12020,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Biscoitos de Leitelho Caseiros à Moda",
-  "title_len": 57,
+  "seo_title": "Biscoitos de Leitelho Caseiros à Moda Antiga",
+  "title_len": 44,
   "meta_description": "Biscoitos americanos de leitelho altos e dourados, com camadas macias e folhadas. Só 6 ingredientes básicos e algumas dobras fáceis.",
   "desc_len": 132,
-  "focus_keyword": "biscoitos de leitelho caseiros à moda antiga",
+  "focus_keyword": "biscoitos de leitelho caseiros",
   "secondary_keywords": [
+   "biscoitos de leitelho caseiros à moda antiga",
    "biscuits de leitelho",
    "biscoito americano de leitelho",
    "biscuits caseiros"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -3414,19 +3437,20 @@
  {
   "post_id": 12023,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Carne de Porco Desfiada na Panela",
-  "title_len": 53,
+  "seo_title": "Carne de Porco Desfiada na Panela Elétrica para Sanduíches",
+  "title_len": 58,
   "meta_description": "Paleta de porco temperada cozida devagar até desmanchar, depois misturada com molho barbecue para sanduíches de porco desfiado fáceis.",
   "desc_len": 134,
-  "focus_keyword": "carne de porco desfiada na panela elétrica para sanduíches",
+  "focus_keyword": "carne de porco desfiada",
   "secondary_keywords": [
+   "carne de porco desfiada na panela elétrica para sanduíches",
    "pulled pork na panela elétrica",
    "porco desfiado",
    "sanduíche de porco desfiado"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -3522,19 +3546,19 @@
  {
   "post_id": 12029,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Caçarola Saudável de Batata-Doce com",
-  "title_len": 56,
+  "seo_title": "Caçarola Saudável de Batata-Doce com Noz-Pecã",
+  "title_len": 45,
   "meta_description": "Batata-doce assada e cremosa adoçada com um pouco de melado de bordo, com uma cobertura crocante de noz-pecã e canela.",
   "desc_len": 118,
-  "focus_keyword": "caçarola saudável de batata doce com noz-pecã",
+  "focus_keyword": "caçarola de batata-doce",
   "secondary_keywords": [
-   "caçarola de batata-doce",
+   "caçarola saudável de batata doce com noz-pecã",
    "batata-doce com nozes pecã",
    "acompanhamento de batata-doce"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -3666,55 +3690,56 @@
  {
   "post_id": 12037,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Macarrão Fácil de Uma Panela com Tomate",
-  "title_len": 59,
+  "seo_title": "Macarrão Fácil de Uma Panela com Tomate e Manjericão",
+  "title_len": 52,
   "meta_description": "A massa, o tomate, o alho e o espinafre cozinham juntos em uma panela. O amido do macarrão forma um molho sedoso e você lava só uma panela.",
   "desc_len": 139,
-  "focus_keyword": "macarrão fácil de uma panela com tomate e manjericão",
+  "focus_keyword": "macarrão com tomate e manjericão",
   "secondary_keywords": [
+   "macarrão fácil de uma panela com tomate e manjericão",
    "macarrão de uma panela",
-   "macarrão com tomate e manjericão",
    "massa integral"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 12038,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Panquecas Saudáveis de Iogurte Grego",
-  "title_len": 56,
+  "seo_title": "Panquecas Saudáveis de Iogurte Grego Ricas em Proteínas",
+  "title_len": 55,
   "meta_description": "Panquecas macias e fofinhas feitas com iogurte grego para mais proteína. Uma tigela, ingredientes simples e prontas em uns 20 minutos.",
   "desc_len": 134,
-  "focus_keyword": "panquecas saudáveis de iogurte grego ricas em proteínas",
+  "focus_keyword": "panquecas de iogurte grego",
   "secondary_keywords": [
-   "panquecas de iogurte grego",
+   "panquecas saudáveis de iogurte grego ricas em proteínas",
    "panquecas proteicas",
    "café da manhã saudável"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
   "post_id": 12039,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Asas de Frango Assadas Crocantes",
-  "title_len": 52,
+  "seo_title": "Asas de Frango Assadas Crocantes",
+  "title_len": 32,
   "meta_description": "Asas de frango super crocantes feitas no forno, não na fritadeira. Um pouco de fermento químico e um forno bem quente deixam a pele crocante.",
   "desc_len": 141,
-  "focus_keyword": "asas de frango assadas crocantes temperatura do forno",
+  "focus_keyword": "asas de frango assadas crocantes",
   "secondary_keywords": [
+   "asas de frango assadas crocantes temperatura do forno",
    "asas de frango no forno",
    "asinhas de frango crocantes",
    "asas buffalo"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -3774,19 +3799,19 @@
  {
   "post_id": 12043,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Torrada Saudável de Abacate com",
-  "title_len": 51,
+  "seo_title": "Torrada Saudável de Abacate com Variações de Ovo",
+  "title_len": 48,
   "meta_description": "Pão torrado crocante com abacate amassado, limão, sal e pimenta calabresa. Pronto em 5 minutos, com 5 ideias fáceis de cobertura, como ovo frito.",
   "desc_len": 145,
-  "focus_keyword": "torrada saudável de abacate com variações de ovo",
+  "focus_keyword": "torrada de abacate com ovo",
   "secondary_keywords": [
+   "torrada saudável de abacate com variações de ovo",
    "torrada de abacate",
-   "torrada de abacate com ovo",
    "café da manhã saudável"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -3810,19 +3835,20 @@
  {
   "post_id": 12045,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Batatas Rústicas Crocantes por Fora",
-  "title_len": 55,
+  "seo_title": "Batatas Rústicas Crocantes por Fora",
+  "title_len": 35,
   "meta_description": "Batatas rústicas douradas e crocantes com alho, páprica e parmesão, no forno ou na airfryer. Macias por dentro, crocantes por fora e sem fritura.",
   "desc_len": 145,
-  "focus_keyword": "batatas rústicas na airfryer crocantes por fora",
+  "focus_keyword": "batatas rústicas crocantes por fora",
   "secondary_keywords": [
+   "batatas rústicas na airfryer crocantes por fora",
    "batata rústica na airfryer",
    "batata crocante na airfryer",
    "batatas na fritadeira a ar"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -3954,19 +3980,19 @@
  {
   "post_id": 12053,
   "language": "pt",
-  "seo_title": "A Melhor Receita de Biscoitos de Aveia e Pasta de Amendoim",
-  "title_len": 58,
+  "seo_title": "Biscoitos de Aveia e Pasta de Amendoim com 5 Ingredientes",
+  "title_len": 57,
   "meta_description": "Biscoitos macios feitos só com pasta de amendoim, aveia, açúcar mascavo, um ovo e bicarbonato. Sem farinha, sem manteiga, numa tigela só.",
   "desc_len": 137,
-  "focus_keyword": "biscoitos de aveia e pasta de amendoim 5 ingredientes",
+  "focus_keyword": "biscoitos de pasta de amendoim",
   "secondary_keywords": [
-   "biscoitos de pasta de amendoim",
+   "biscoitos de aveia e pasta de amendoim 5 ingredientes",
    "biscoito de aveia",
    "cookies de pasta de amendoim"
   ],
   "focus_in_title": false,
   "focus_in_desc": false,
-  "source": "derived from page schema keywords/description",
+  "source": "derived from page schema keywords/description; keyword reviewed against title/content",
   "status": "prepared"
  },
  {
@@ -4174,13 +4200,13 @@
   "title_len": 59,
   "meta_description": "Poulet à la crème et aux champignons à la poêle, prêt en environ 40 minutes, précédé de 10 idées de recettes au poulet.",
   "desc_len": 119,
-  "focus_keyword": "recette poulet",
+  "focus_keyword": "poulet crème champignons",
   "secondary_keywords": [
    "poulet à la crème et aux champignons",
    "poulet à la crème",
    "idées recettes poulet"
   ],
-  "focus_in_title": false,
+  "focus_in_title": true,
   "focus_in_desc": false,
   "source": "derived from page schema keywords/description",
   "status": "prepared"

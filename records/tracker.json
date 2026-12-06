@@ -843,32 +843,33 @@
   "title": "La Recette Inratable du Cheesecake Sans Cuisson au Lotus Bis"
  },
  "12001": {
-  "status": "pending",
+  "status": "completed",
   "cat": 25,
-  "title": "A Melhor Receita de Batata-Doce Frita Congelada na Airfryer "
+  "title": "A Melhor Receita de Batata-Doce Frita Congelada na Airfryer ",
+  "note": "no change needed (already improved, no placeholders/videos, pt-BR)"
  },
  "12002": {
-  "status": "pending",
+  "status": "completed",
   "cat": 25,
   "title": "A Melhor Receita de Biryani de Carneiro Autêntico de Hyderab"
  },
  "12003": {
-  "status": "pending",
+  "status": "completed",
   "cat": 25,
   "title": "A Melhor Receita de Torta Keto de Pasta de Amendoim e Chocol"
  },
  "12004": {
-  "status": "pending",
+  "status": "completed",
   "cat": 25,
   "title": "A Melhor Receita de Salada de Frango Rica em Proteínas Sem M"
  },
  "12005": {
-  "status": "pending",
+  "status": "completed",
   "cat": 25,
   "title": "A Melhor Receita de Bolo de Baunilha Sem Ovo no Micro-ondas "
  },
  "12006": {
-  "status": "pending",
+  "status": "completed",
   "cat": 25,
   "title": "A Melhor Receita de Espresso Gelado com Leite de Aveia e Açú"
  },

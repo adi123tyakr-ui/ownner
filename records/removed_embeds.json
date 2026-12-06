@@ -39,6 +39,12 @@
       "video_id": "R9N8QHbs0GY",
       "title": "Pumpkin & Peanut Butter Dog Treats - Just 3 Ingredients!",
       "reason": "Recipe uses 4-5 ingredients; mismatch"
+    },
+    {
+      "post_id": 10003,
+      "video_id": "FHGyEiGeU2c",
+      "title": "3-Minute Keto Peanut Butter Chocolate Mug Cake | Manu Echeverri",
+      "reason": "Mug cake video, recipe is a no-bake pie; mismatch"
     }
   ]
 }

@@ -291,32 +291,33 @@
   "title": "Chipotle Copycat Cilantro Lime Rice"
  },
  "10001": {
-  "status": "pending",
+  "status": "completed",
   "cat": 13,
-  "title": "La Mejor Receta de Papas de Camote Congeladas en Freidora de"
+  "title": "La Mejor Receta de Papas de Camote Congeladas en Freidora de",
+  "note": "audited, no change needed (es-MX, 3534 words)"
  },
  "10002": {
-  "status": "pending",
+  "status": "completed",
   "cat": 13,
   "title": "La Mejor Receta de Auténtico Biryani de Cordero de Hyderabad"
  },
  "10003": {
-  "status": "pending",
+  "status": "completed",
   "cat": 13,
   "title": "La Mejor Receta de Pay Keto de Mantequilla de Maní y Chocola"
  },
  "10004": {
-  "status": "pending",
+  "status": "completed",
   "cat": 13,
   "title": "La Mejor Receta de Ensalada de Pollo Alta en Proteínas Sin M"
  },
  "10005": {
-  "status": "pending",
+  "status": "completed",
   "cat": 13,
   "title": "La Mejor Receta de Bizcocho de Vainilla Sin Huevo en Microon"
  },
  "10006": {
-  "status": "pending",
+  "status": "completed",
   "cat": 13,
   "title": "La Mejor Receta de Espresso Helado con Leche de Avena y Azúc"
  },

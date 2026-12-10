@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShieldLock</string>
+    <string name="accessibility_description">ShieldLock uses this service only to detect which app is opened so it can show the lock screen for apps you chose to protect. If you turn on \"Protect uninstall\", it also checks whether a Settings or uninstall screen is about ShieldLock so it can ask for your PIN. It does not collect, store or send what is on your screen, and ShieldLock has no internet access.</string>
+    <string name="accessibility_summary">Shows the lock screen when a protected app opens</string>
+    <string name="admin_description">Optional. Counts failed device-unlock attempts (break-in alerts), lets Emergency Lock turn off the screen, and adds a confirmation step before ShieldLock can be uninstalled. You can deactivate it at any time in Settings.</string>
+</resources>

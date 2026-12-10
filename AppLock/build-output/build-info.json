@@ -1,0 +1,14 @@
+{
+  "app": "ShieldLock",
+  "packageName": "com.shieldlock.app",
+  "versionName": "2.0.0",
+  "versionCode": 20,
+  "minSdk": 26,
+  "targetSdk": 34,
+  "buildTime": "2026-12-10T03:52:57Z",
+  "toolchain": "aapt + javac (Java 8 bytecode) + dx + zipalign + apksigner",
+  "gitCommit": "a33783a",
+  "apks": [
+    {"file": "app-debug.apk", "buildType": "debug", "sizeBytes": 217934, "sha256": "6d6b2b105921fef739740f6721f0f3efadfa9ed42aa6e93ed1af4e9804c0320c", "signingCertSha256": "7e3d07c2924037c95476317359bb8f7efa2a82803327080911dd170ab28d0518"}
+  ]
+}

@@ -1,0 +1,50 @@
+plugins {
+    id "com.android.application"
+}
+
+def v = new Properties()
+file("../version.properties").withInputStream { v.load(it) }
+
+android {
+    namespace "com.shieldlock.app"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId v.APPLICATION_ID
+        minSdk v.MIN_SDK.toInteger()
+        targetSdk v.TARGET_SDK.toInteger()
+        versionCode v.VERSION_CODE.toInteger()
+        versionName v.VERSION_NAME
+    }
+
+    // Release signing ONLY from environment variables — never from files in this repository.
+    def ks = System.getenv("SHIELDLOCK_KEYSTORE")
+    signingConfigs {
+        if (ks) {
+            release {
+                storeFile file(ks)
+                storePassword System.getenv("SHIELDLOCK_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("SHIELDLOCK_KEY_ALIAS")
+                keyPassword System.getenv("SHIELDLOCK_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false   // no reflection-heavy libraries; R8 can be enabled later
+            if (ks) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        // QUERY_ALL_PACKAGES / accessibility use is intentional and explained in docs/PERMISSIONS.md
+        disable "QueryAllPackagesPermission"
+    }
+}

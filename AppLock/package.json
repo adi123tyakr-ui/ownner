@@ -1,0 +1,24 @@
+{
+  "name": "shieldlock",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ShieldLock Android app: build scripts and local Wi-Fi APK download server",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build:apk": "bash tools/build-apk.sh",
+    "build:release": "bash tools/build-apk.sh release",
+    "server": "node server/server.js",
+    "serve:apk": "node server/server.js",
+    "serve:pin": "node server/server.js --pin",
+    "server:stop": "node server/stop.js",
+    "test": "node --test server/test/*.test.js",
+    "test:android": "cd tests && mvn -B -q test",
+    "test:all": "npm test && npm run test:android"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  }
+}

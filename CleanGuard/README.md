@@ -16,3 +16,7 @@ Build: `apt install aapt apksigner zipalign dalvik-exchange` then `./build.sh` (
 - Works on Android 6+ (minSdk 23); layout is dp-based, respects system bars/notches and uses a centred column on tablets/landscape.
 - Internet is used only for downloading lists/update info over https. No files or personal data are uploaded.
 - The MalwareBazaar source is a public feed that may change or rate-limit; failures are shown per source in Threat definitions.
+
+## v1.2
+
+Quarantine (move flagged files into the app instead of deleting; restore or delete later), scan history, old-downloads cleaner (90+ days), app details with APK and signer SHA-256, battery and phone-health card, and extra device checks (root/custom ROM signs, VPN/Wi-Fi/mobile data, proxy, Private DNS).

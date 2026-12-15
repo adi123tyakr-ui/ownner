@@ -12,12 +12,14 @@ import java.util.Map;
 /** One pass over shared storage that collects everything the cleaner screens need. */
 final class FileIndex {
     final List<File> apks = new ArrayList<>(), junk = new ArrayList<>(), emptyFiles = new ArrayList<>(),
-            emptyDirs = new ArrayList<>(), big = new ArrayList<>(), tiny = new ArrayList<>();
+            emptyDirs = new ArrayList<>(), big = new ArrayList<>(), tiny = new ArrayList<>(), oldDl = new ArrayList<>();
     final Map<Long, List<File>> bySize = new HashMap<>();
     long files, junkBytes, totalBytes;
     volatile boolean cancelled;
     private static final long BIG = 50L * 1024 * 1024, DUP_MIN = 50L * 1024;
     private static final int MAX_FILES = 400_000;
+    private static final long OLD_MS = 90L * 86400000L;
+    private final long now = System.currentTimeMillis();
 
     static boolean isJunkName(String path, String name) {
         String n = name.toLowerCase(java.util.Locale.ROOT), p = path.toLowerCase(java.util.Locale.ROOT);
@@ -57,6 +59,10 @@ final class FileIndex {
                 if (name.toLowerCase(java.util.Locale.ROOT).endsWith(".apk")) apks.add(f);
                 if (isJunkName(f.getAbsolutePath(), name)) { junk.add(f); junkBytes += len; }
                 if (len >= BIG) big.add(f);
+                if (now - f.lastModified() > OLD_MS) {
+                    String lp = f.getAbsolutePath();
+                    if (lp.contains("/Download/") || lp.contains("/Downloads/")) oldDl.add(f);
+                }
                 if (len >= 60 && len <= 128) tiny.add(f);
                 if (len >= DUP_MIN) {
                     List<File> l = bySize.get(len);

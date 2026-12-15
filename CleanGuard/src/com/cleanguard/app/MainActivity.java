@@ -2,6 +2,8 @@ package com.cleanguard.app;
 
 import android.app.Activity;
 import android.app.ActivityManager;
+import android.content.IntentFilter;
+import android.os.BatteryManager;
 import android.app.AlertDialog;
 import android.app.AppOpsManager;
 import android.app.usage.UsageStats;
@@ -293,6 +295,9 @@ public class MainActivity extends Activity {
         addMenu("🔗  Link checker (phishing)", "Link checker", new Runnable() { public void run() { linkCheck(); } });
         addMenu("🔑  Permission manager", "Permissions", new Runnable() { public void run() { permissions(); } });
         addMenu("💤  Unused apps", "Unused apps", new Runnable() { public void run() { unused(); } });
+        addMenu("📥  Old downloads (90+ days)", "Old downloads", new Runnable() { public void run() { oldDownloads(); } });
+        addMenu("🔒  Quarantine", "Quarantine", new Runnable() { public void run() { quarantine(); } });
+        addMenu("🕘  Scan history", "History", new Runnable() { public void run() { history(); } });
         addMenu("🌐  Threat definitions (auto-update)", "Threat definitions", new Runnable() { public void run() { defsScreen(); } });
         addMenu("💾  Storage & memory", "Storage", new Runnable() { public void run() { storage(); } });
         addMenu("⚙️  Settings", "Settings", new Runnable() { public void run() { settings(); } });
@@ -323,6 +328,9 @@ public class MainActivity extends Activity {
         }
         if (appActions && f.pkg != null) {
             final String pkg = f.pkg;
+            c.addView(btn("Details & fingerprint", CARD, new View.OnClickListener() {
+                public void onClick(View v) { appDetails(pkg); }
+            }));
             c.addView(btn("App info", PRIMARY, new View.OnClickListener() {
                 public void onClick(View v) { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pkg))); }
             }));
@@ -368,6 +376,38 @@ public class MainActivity extends Activity {
                 confirmDelete(sel, total, refresh);
             }
         }));
+    }
+
+    void quarantineBar(final List<Finding> items, final Runnable refresh) {
+        body.addView(btn("🔒  Move selected to Quarantine (safer than deleting)", ORANGE, new View.OnClickListener() {
+            public void onClick(View v) {
+                int n = 0;
+                for (Finding f : items) if (f.checked && f.path != null && quarantineFile(new File(f.path))) n++;
+                idx = null;
+                toast(n + " file(s) moved to Quarantine");
+                refresh.run();
+            }
+        }));
+    }
+
+    File qdir() {
+        File d = new File(getFilesDir(), "quarantine");
+        d.mkdirs();
+        return d;
+    }
+
+    boolean quarantineFile(File src) {
+        try {
+            String stored = System.currentTimeMillis() + "_" + src.getName() + ".quar";
+            File dst = new File(qdir(), stored);
+            try (java.io.FileInputStream in = new java.io.FileInputStream(src); java.io.FileOutputStream out = new java.io.FileOutputStream(dst)) {
+                byte[] b = new byte[65536];
+                int n;
+                while ((n = in.read(b)) > 0) out.write(b, 0, n);
+            }
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(new File(qdir(), stored + ".path"))) { o.write(src.getAbsolutePath().getBytes("UTF-8")); }
+            return src.delete();
+        } catch (Exception e) { return false; }
     }
 
     void confirmDelete(final List<File> sel, long total, final Runnable refresh) {
@@ -446,7 +486,7 @@ public class MainActivity extends Activity {
         body.addView(tv("Hash blocklist: " + blocklistSize + " entries. Put SHA-256 hashes (one per line) in Download/cleanguard-hashes.txt to match known-bad files. Tip: you can test the scanner with the harmless EICAR test file.", 12, MUTED, false));
         if (res.isEmpty()) summary("✓ Nothing suspicious in your files", GREEN);
         for (Finding f : res) body.addView(findingRow(f, false, res));
-        if (!res.isEmpty()) deleteBar(res, new Runnable() { public void run() { fileScan(); } });
+        if (!res.isEmpty()) { quarantineBar(res, new Runnable() { public void run() { fileScan(); } }); deleteBar(res, new Runnable() { public void run() { fileScan(); } }); }
     }
 
     // ------------------------------------------------------------------ junk
@@ -659,6 +699,18 @@ public class MainActivity extends Activity {
             rc.addView(tv(Util.size(mi.totalMem - mi.availMem) + " used of " + Util.size(mi.totalMem) + " • " + Util.size(mi.availMem) + " free", 12, MUTED, false));
             body.addView(rc);
         } catch (Exception ignored) { }
+        try {
+            Intent b = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+            int lvl = b.getIntExtra(BatteryManager.EXTRA_LEVEL, -1), scale = b.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+            int temp = b.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0), health = b.getIntExtra(BatteryManager.EXTRA_HEALTH, 0);
+            int plug = b.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0);
+            String hs = health == BatteryManager.BATTERY_HEALTH_GOOD ? "Good" : health == BatteryManager.BATTERY_HEALTH_OVERHEAT ? "OVERHEATING" : health == BatteryManager.BATTERY_HEALTH_DEAD ? "Dead" : health == BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE ? "Over voltage" : "Unknown";
+            LinearLayout bc = card();
+            bc.addView(tv("Battery & phone health", 15, TEXT, true));
+            bc.addView(tv(lvl * 100 / Math.max(scale, 1) + "%  •  " + (plug != 0 ? "charging" : "on battery") + "  •  " + (temp / 10.0) + " °C  •  health: " + hs
+                    + "\nUptime: " + (android.os.SystemClock.elapsedRealtime() / 3600000L) + " h  •  Android " + Build.VERSION.RELEASE + "  •  " + Build.MANUFACTURER + " " + Build.MODEL, 12, MUTED, false));
+            body.addView(bc);
+        } catch (Exception ignored) { }
         body.addView(btn("Open system storage settings", PRIMARY, new View.OnClickListener() {
             public void onClick(View v) { startActivity(new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS)); }
         }));
@@ -725,6 +777,12 @@ public class MainActivity extends Activity {
         SharedPreferences.Editor e = prefs.edit();
         if (a != null) { h = m = lo = 0; for (Finding x : a) { if (x.level >= 3) h++; else if (x.level == 2) m++; else lo++; } e.putInt("high_a", h).putInt("med_a", m).putInt("low_a", lo); }
         if (f != null) { h2 = m2 = lo2 = 0; for (Finding x : f) { if (x.level >= 3) h2++; else if (x.level == 2) m2++; else lo2++; } e.putInt("high_f", h2).putInt("med_f", m2).putInt("low_f", lo2); }
+        String old = prefs.getString("history", "");
+        String line = System.currentTimeMillis() + "|" + (a != null ? "Apps" : "Files") + "|" + (a != null ? h + "|" + m + "|" + lo : h2 + "|" + m2 + "|" + lo2);
+        String[] parts = old.isEmpty() ? new String[0] : old.split("\\n");
+        StringBuilder hist = new StringBuilder(line);
+        for (int i = 0; i < Math.min(parts.length, 29); i++) hist.append("\n").append(parts[i]);
+        e.putString("history", hist.toString());
         e.putInt("high", h + h2).putInt("med", m + m2).putInt("low", lo + lo2).putLong("time", System.currentTimeMillis()).apply();
     }
 
@@ -960,6 +1018,111 @@ public class MainActivity extends Activity {
                     }));
                 } else summary("✓ You have the latest version (" + mineName + ")", GREEN);
                 body.addView(tv("Threat definitions update by themselves; this only matters for new app features.", 12, MUTED, false));
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------ v1.2 screens
+    void history() {
+        String h = prefs.getString("history", "");
+        if (h.isEmpty()) { summary("No scans yet", MUTED); return; }
+        for (String line : h.split("\n")) {
+            String[] p = line.split("\\|");
+            if (p.length < 5) continue;
+            LinearLayout c = card();
+            int hi = Integer.parseInt(p[2]), me = Integer.parseInt(p[3]);
+            c.addView(tv(p[1] + " scan  •  " + new Date(Long.parseLong(p[0])), 13, MUTED, false));
+            c.addView(tv(hi + " high, " + me + " medium, " + p[4] + " low", 15, hi > 0 ? RED : me > 0 ? ORANGE : GREEN, true));
+            body.addView(c);
+        }
+        body.addView(btn("Clear history", CARD, new View.OnClickListener() {
+            public void onClick(View v) { prefs.edit().remove("history").apply(); render("History", new Runnable() { public void run() { history(); } }); }
+        }));
+    }
+
+    void quarantine() {
+        File[] fs = qdir().listFiles();
+        List<File> items = new ArrayList<>();
+        if (fs != null) for (File f : fs) if (f.getName().endsWith(".quar")) items.add(f);
+        summary(items.isEmpty() ? "Quarantine is empty" : items.size() + " file(s) in Quarantine", items.isEmpty() ? GREEN : ORANGE);
+        body.addView(tv("Quarantined files are stored inside CleanGuard where they cannot run. Restore puts them back; Delete removes them for good.", 12, MUTED, false));
+        for (final File f : items) {
+            LinearLayout c = card();
+            String n = f.getName().replaceFirst("^\\d+_", "").replaceFirst("\\.quar$", "");
+            c.addView(tv(n, 15, TEXT, true));
+            c.addView(tv(Util.size(f.length()), 12, MUTED, false));
+            c.addView(btn("Restore", PRIMARY, new View.OnClickListener() {
+                public void onClick(View v) {
+                    try {
+                        File pf = new File(f.getPath() + ".path");
+                        String orig = "";
+                        if (pf.exists()) { try (java.io.FileInputStream in = new java.io.FileInputStream(pf)) { byte[] b = new byte[(int) pf.length()]; in.read(b); orig = new String(b, "UTF-8"); } }
+                        File dst = new File(orig);
+                        if (orig.isEmpty() || dst.getParentFile() == null || !dst.getParentFile().isDirectory())
+                            dst = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), f.getName().replaceFirst("^\\d+_", "").replaceFirst("\\.quar$", ""));
+                        try (java.io.FileInputStream in = new java.io.FileInputStream(f); java.io.FileOutputStream out = new java.io.FileOutputStream(dst)) {
+                            byte[] b = new byte[65536]; int k;
+                            while ((k = in.read(b)) > 0) out.write(b, 0, k);
+                        }
+                        f.delete(); pf.delete();
+                        toast("Restored to " + dst.getAbsolutePath());
+                    } catch (Exception e) { toast("Restore failed: " + e.getMessage()); }
+                    render("Quarantine", new Runnable() { public void run() { quarantine(); } });
+                }
+            }));
+            c.addView(btn("Delete permanently", RED, new View.OnClickListener() {
+                public void onClick(View v) {
+                    f.delete(); new File(f.getPath() + ".path").delete();
+                    render("Quarantine", new Runnable() { public void run() { quarantine(); } });
+                }
+            }));
+            body.addView(c);
+        }
+    }
+
+    void oldDownloads() {
+        withIndex("Looking for old downloads…", false, new IndexUser() {
+            public void use(FileIndex ix) {
+                List<File> l = new ArrayList<>(ix.oldDl);
+                Collections.sort(l, new Comparator<File>() { public int compare(File a, File b) { return Long.compare(b.length(), a.length()); } });
+                final List<Finding> items = new ArrayList<>();
+                long total = 0;
+                for (int i = 0; i < Math.min(l.size(), 200); i++) {
+                    File f = l.get(i);
+                    long days = (System.currentTimeMillis() - f.lastModified()) / 86400000L;
+                    Finding x = new Finding(f.getName(), "Downloaded " + days + " days ago\n" + f.getAbsolutePath(), Finding.LOW);
+                    x.path = f.getAbsolutePath(); x.size = f.length();
+                    items.add(x);
+                    total += x.size;
+                }
+                summary(items.isEmpty() ? "✓ No downloads older than 90 days" : items.size() + " old download(s), " + Util.size(total), items.isEmpty() ? GREEN : ORANGE);
+                for (Finding x : items) body.addView(findingRow(x, false, items));
+                if (!items.isEmpty()) deleteBar(items, new Runnable() { public void run() { oldDownloads(); } });
+            }
+        });
+    }
+
+    void appDetails(final String pkg) {
+        final String[] out = new String[1];
+        bg.execute(new Runnable() {
+            public void run() {
+                StringBuilder sb = new StringBuilder();
+                try {
+                    PackageManager pm = getPackageManager();
+                    PackageInfo pi = pm.getPackageInfo(pkg, PackageManager.GET_PERMISSIONS | (Build.VERSION.SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : 0));
+                    sb.append("Package: ").append(pkg).append("\nVersion: ").append(pi.versionName).append(" (").append(pi.versionCode).append(")");
+                    sb.append("\nTarget SDK: ").append(pi.applicationInfo.targetSdkVersion);
+                    sb.append("\nPermissions requested: ").append(pi.requestedPermissions == null ? 0 : pi.requestedPermissions.length);
+                    sb.append("\nInstaller: ").append(Scanner.installer(pm, pkg));
+                    sb.append("\nInstalled: ").append(new Date(pi.firstInstallTime)).append("\nUpdated: ").append(new Date(pi.lastUpdateTime));
+                    byte[] sg = Scanner.signer(pi);
+                    if (sg != null) sb.append("\nSigner SHA-256:\n").append(Util.sha256(sg));
+                    sb.append("\nAPK SHA-256:\n").append(Util.sha256(new File(pi.applicationInfo.sourceDir)));
+                } catch (Exception e) { sb.append("Could not read: ").append(e.getMessage()); }
+                out[0] = sb.toString();
+                ui.post(new Runnable() { public void run() {
+                    new AlertDialog.Builder(MainActivity.this).setTitle("App details").setMessage(out[0]).setPositiveButton("OK", null).show();
+                } });
             }
         });
     }

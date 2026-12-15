@@ -226,6 +226,20 @@ final class Scanner {
             lvl = days > 365 ? Finding.HIGH : days > 180 ? Finding.MED : Finding.OK;
         } catch (Exception ignored) { }
         l.add(new Finding("Security patch", "Android " + Build.VERSION.RELEASE + ", patch " + patch + (lvl == Finding.OK ? "" : " (old, update the phone)"), lvl));
+        boolean root = Build.TAGS != null && Build.TAGS.contains("test-keys");
+        for (String p : new String[]{"/system/bin/su", "/system/xbin/su", "/sbin/su", "/su/bin/su", "/system/app/Superuser.apk", "/data/adb/magisk"}) if (new File(p).exists()) root = true;
+        l.add(new Finding("Root / modified system", root ? "Signs of root or a custom ROM found. Banking and UPI apps are less safe on rooted phones." : "No root signs found", root ? Finding.MED : Finding.OK));
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
+            android.net.NetworkCapabilities nc = cm.getNetworkCapabilities(cm.getActiveNetwork());
+            String net = nc == null ? "Offline" : nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) ? "Wi-Fi" : nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR) ? "Mobile data" : "Other";
+            boolean vpn = nc != null && nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN);
+            l.add(new Finding("Network", net + (vpn ? ", VPN is ON" : ", no VPN") + (net.equals("Wi-Fi") ? ". On public Wi-Fi use a VPN for banking." : ""), Finding.OK));
+        } catch (Exception ignored) { }
+        String proxy = System.getProperty("http.proxyHost");
+        if (proxy != null && !proxy.isEmpty()) l.add(new Finding("Proxy", "A network proxy is set (" + proxy + "). Traffic may be inspected.", Finding.MED));
+        String dns = Settings.Global.getString(c.getContentResolver(), "private_dns_mode");
+        l.add(new Finding("Private DNS", dns == null ? "Not reported" : dns, Finding.OK));
         Set<String> acc = accessibilityPackages(c);
         l.add(new Finding("Accessibility services", acc.isEmpty() ? "None enabled" : "Enabled for: " + acc, acc.isEmpty() ? Finding.OK : Finding.LOW));
         Set<String> adm = adminPackages(c);

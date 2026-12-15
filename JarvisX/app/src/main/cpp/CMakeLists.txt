@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(jarvis_llm C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+if(NOT DEFINED LLAMA_DIR)
+    message(FATAL_ERROR "LLAMA_DIR not set (git submodule update --init)")
+endif()
+
+# Lean CPU-only build of llama.cpp: no network, no tools, no extra downloads.
+set(LLAMA_BUILD_COMMON OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_SERVER OFF CACHE BOOL "" FORCE)
+set(LLAMA_CURL OFF CACHE BOOL "" FORCE)
+set(LLAMA_OPENSSL OFF CACHE BOOL "" FORCE)
+set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
+set(GGML_CPU_KLEIDIAI OFF CACHE BOOL "" FORCE)
+set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+add_subdirectory(${LLAMA_DIR} llama-build)
+
+add_library(jarvis_llm SHARED llm_core.cpp llm_jni.cpp)
+target_include_directories(jarvis_llm PRIVATE ${LLAMA_DIR}/include ${LLAMA_DIR}/ggml/include)
+target_link_libraries(jarvis_llm llama log android)
+target_link_options(jarvis_llm PRIVATE "-Wl,-z,max-page-size=16384")

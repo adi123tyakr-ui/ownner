@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="jx_bg">#FF050B18</color>
+    <color name="jx_cyan">#FF22D3EE</color>
+    <style name="Theme.JarvisX" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/jx_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">@color/jx_cyan</item>
+    </style>
+</resources>

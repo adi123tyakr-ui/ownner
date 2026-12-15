@@ -24,3 +24,14 @@ Quarantine (move flagged files into the app instead of deleting; restore or dele
 ## v1.3
 
 Share-to-CleanGuard link check (share a link from WhatsApp/SMS/browser straight into the checker), new-app alert on open (flags risky apps installed since your last visit), weekly background scan with a notification only when something risky is found (Settings), "I trust this app" ignore list, check a single file by picking it (SHA-256 vs threat lists, EICAR, optional VirusTotal), and save/share a full text report.
+
+## v2.0: new design, boost, protection
+
+- **New UI:** animated safety-score ring, bottom navigation (Home / Protect / Clean / More), gradient tool tiles, back arrow header.
+- **Boost RAM:** asks Android to stop background processes of your apps and shows free RAM before/after. Android restarts some apps, so the gain is temporary.
+- **Chat media cleaner** (WhatsApp, WhatsApp Business, Telegram), **storage map** by file type.
+- **Protect CleanGuard itself:** optional PIN lock (salted SHA-256, 5 tries then growing lock-out), hide-in-recents / block screenshots, https-only network, custom feed URLs cannot point at local/private addresses, deletes only real files inside shared storage (symlink-safe), App integrity screen (signing certificate + APK SHA-256).
+- **Faster app scan:** APK hashing runs on 4 threads.
+- Tests: `cd tests && mvn test` (Robolectric smoke test that opens every screen).
+
+Limits: no real-time protection (Android does not let ordinary apps watch installs/files in the background), and no virus-signature engine.

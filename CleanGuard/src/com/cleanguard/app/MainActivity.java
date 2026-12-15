@@ -58,8 +58,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
-    static final int BG = 0xFF12131F, CARD = 0xFF1D1F33, PRIMARY = 0xFF6C5CE7, GREEN = 0xFF2ECC71,
-            RED = 0xFFFF6B6B, ORANGE = 0xFFFFA94D, YELLOW = 0xFFF1C40F, TEXT = 0xFFFFFFFF, MUTED = 0xFF9AA0B8;
+    static final int BG = 0xFF0E1020, CARD = 0xFF181B33, PRIMARY = 0xFF6C5CE7, GREEN = 0xFF22D3A6,
+            RED = 0xFFFF5470, ORANGE = 0xFFFFB020, YELLOW = 0xFFF1C40F, TEXT = 0xFFFFFFFF, MUTED = 0xFF9AA0B8;
+    static final int[][] GRAD = {{0xFF6C5CE7, 0xFF8E7CFF}, {0xFF22D3A6, 0xFF1AA3C7}, {0xFFFF7A59, 0xFFFFB020}, {0xFF3B82F6, 0xFF6C5CE7}, {0xFFEC4899, 0xFF8B5CF6}, {0xFF14B8A6, 0xFF22D3A6}};
 
     private LinearLayout body;
     private TextView titleTv;
@@ -72,6 +73,12 @@ public class MainActivity extends Activity {
     private volatile FileIndex building;
     private List<Finding> lastApps, lastFiles;
     private String newAppsMsg;
+    private TextView backTv;
+    private LinearLayout navBar;
+    private int tab;
+    private long lastActive;
+    private boolean lockShowing;
+    private final String[] TAB_NAMES = {"CleanGuard", "Protect", "Clean & Boost", "More"};
 
     // ------------------------------------------------------------------ lifecycle
     @Override
@@ -80,38 +87,66 @@ public class MainActivity extends Activity {
         prefs = getSharedPreferences("cg", MODE_PRIVATE);
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
+        if (prefs.getBoolean("secure", false)) getWindow().setFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE, android.view.WindowManager.LayoutParams.FLAG_SECURE);
         final LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
         root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
-                v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop() > 0 ? 0 : 0, in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+                v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
                 return in;
             }
         });
-        titleTv = tv("CleanGuard", 20, TEXT, true);
-        titleTv.setPadding(dp(20), dp(30), dp(20), dp(12));
-        root.addView(titleTv);
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setPadding(dp(8), dp(14), dp(16), dp(10));
+        backTv = tv("‹", 30, TEXT, true);
+        backTv.setPadding(dp(14), 0, dp(14), dp(4));
+        backTv.setVisibility(View.GONE);
+        backTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { onBackPressed(); } });
+        header.addView(backTv);
+        titleTv = tv("CleanGuard", 22, TEXT, true);
+        header.addView(titleTv);
+        root.addView(header);
         ScrollView sv = new ScrollView(this);
         sv.setFillViewport(false);
+        sv.setVerticalScrollBarEnabled(false);
         body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(14), 0, dp(14), dp(24));
         // Phones use the full width; tablets / landscape get a centred column at most 640dp wide.
         int screenW = getResources().getDisplayMetrics().widthPixels;
-        int maxW = dp(640);
-        FrameLayout.LayoutParams bp = new FrameLayout.LayoutParams(Math.min(screenW, maxW), -2, Gravity.CENTER_HORIZONTAL);
+        FrameLayout.LayoutParams bp = new FrameLayout.LayoutParams(Math.min(screenW, dp(640)), -2, Gravity.CENTER_HORIZONTAL);
         sv.addView(body, bp);
         root.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
+        navBar = new LinearLayout(this);
+        navBar.setOrientation(LinearLayout.HORIZONTAL);
+        navBar.setBackgroundColor(CARD);
+        String[] icons = {"🏠", "🛡", "🚀", "☰"}, names = {"Home", "Protect", "Clean", "More"};
+        for (int i = 0; i < 4; i++) {
+            final int k = i;
+            LinearLayout t = new LinearLayout(this);
+            t.setOrientation(LinearLayout.VERTICAL);
+            t.setGravity(Gravity.CENTER);
+            t.setPadding(0, dp(8), 0, dp(8));
+            t.addView(tv(icons[i], 20, TEXT, false));
+            TextView n = tv(names[i], 11, MUTED, true);
+            n.setGravity(Gravity.CENTER);
+            t.addView(n);
+            t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { setTab(k); } });
+            navBar.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
+        }
+        root.addView(navBar);
         setContentView(root);
         root.requestApplyInsets();
         UpdateJob.schedule(this);
-        handleIntent(getIntent());
         checkNewApps();
         if (prefs.getBoolean("auto", true) && Defs.stale(this)) {
             bg.execute(new Runnable() { public void run() { try { Defs.update(MainActivity.this); } catch (Throwable ignored) { } } });
         }
-        push("CleanGuard", new Runnable() { public void run() { home(); } });
+        setTab(0);
+        handleIntent(getIntent());
     }
 
     @Override
@@ -167,8 +202,15 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        lastActive = System.currentTimeMillis();
+        super.onPause();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
+        if (pinSet() && !lockShowing && System.currentTimeMillis() - lastActive > 30000) showLock();
         if (afterStorage != null && storageOk()) {
             Runnable r = afterStorage;
             afterStorage = null;
@@ -182,7 +224,8 @@ public class MainActivity extends Activity {
             stack.pop();
             Object[] top = stack.peek();
             render((String) top[0], (Runnable) top[1]);
-        } else super.onBackPressed();
+        } else if (tab != 0) setTab(0);
+        else super.onBackPressed();
     }
 
     @Override
@@ -248,6 +291,7 @@ public class MainActivity extends Activity {
 
     void render(String title, Runnable build) {
         titleTv.setText(title);
+        backTv.setVisibility(stack.size() > 1 ? View.VISIBLE : View.GONE);
         body.removeAllViews();
         build.run();
     }
@@ -285,7 +329,9 @@ public class MainActivity extends Activity {
     }
 
     boolean storageOk() {
-        if (Build.VERSION.SDK_INT >= 30) return Environment.isExternalStorageManager();
+        if (Build.VERSION.SDK_INT >= 30) {
+            try { return Environment.isExternalStorageManager(); } catch (RuntimeException e) { return false; }
+        }
         return checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == PackageManager.PERMISSION_GRANTED
                 && checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == PackageManager.PERMISSION_GRANTED;
     }
@@ -330,43 +376,142 @@ public class MainActivity extends Activity {
     // ------------------------------------------------------------------ home
     int[] last() { return new int[]{prefs.getInt("high", -1), prefs.getInt("med", 0), prefs.getInt("low", 0)}; }
 
+    void setTab(int i) {
+        tab = i;
+        for (int k = 0; k < navBar.getChildCount(); k++) {
+            LinearLayout t = (LinearLayout) navBar.getChildAt(k);
+            ((TextView) t.getChildAt(1)).setTextColor(k == i ? PRIMARY : MUTED);
+            t.setAlpha(k == i ? 1f : 0.75f);
+        }
+        stack.clear();
+        final int which = i;
+        push(TAB_NAMES[i], new Runnable() {
+            public void run() {
+                if (which == 0) home(); else if (which == 1) tabProtect(); else if (which == 2) tabClean(); else tabMore();
+            }
+        });
+    }
+
+    View tile(String emoji, String label, String sub, int g, final Runnable r, final String title) {
+        LinearLayout t = new LinearLayout(this);
+        t.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable gd = new GradientDrawable(GradientDrawable.Orientation.TL_BR, GRAD[g % GRAD.length]);
+        gd.setCornerRadius(dp(18));
+        t.setBackground(gd);
+        t.setPadding(dp(14), dp(14), dp(14), dp(14));
+        t.addView(tv(emoji, 26, TEXT, false));
+        TextView l = tv(label, 14, TEXT, true);
+        l.setPadding(0, dp(6), 0, 0);
+        t.addView(l);
+        if (sub != null) t.addView(tv(sub, 11, 0xCCFFFFFF, false));
+        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { push(title, r); } });
+        return t;
+    }
+
+    /** Lays tiles out two per row. */
+    void grid(View... tiles) {
+        for (int i = 0; i < tiles.length; i += 2) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
+            rp.topMargin = dp(10);
+            body.addView(row, rp);
+            for (int j = 0; j < 2; j++) {
+                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -1, 1f);
+                p.leftMargin = j == 1 ? dp(5) : 0;
+                p.rightMargin = j == 0 ? dp(5) : 0;
+                if (i + j < tiles.length) row.addView(tiles[i + j], p); else row.addView(new View(this), p);
+            }
+        }
+    }
+
+    void sectionTitle(String t) {
+        TextView v = tv(t, 13, MUTED, true);
+        v.setPadding(dp(4), dp(18), 0, 0);
+        body.addView(v);
+    }
+
     void home() {
         int[] l = last();
         LinearLayout s = card();
+        s.setGravity(Gravity.CENTER_HORIZONTAL);
+        ScoreRing ring = new ScoreRing(this);
         if (l[0] < 0) {
-            s.addView(tv("Not scanned yet", 22, TEXT, true));
-            s.addView(tv("Run a full scan to see your phone's safety score.", 13, MUTED, false));
+            ring.set(-1, "not scanned");
+            s.addView(ring);
+            s.addView(tv("Run a scan to see your safety score", 14, MUTED, false));
         } else {
             int score = Math.max(0, 100 - l[0] * 15 - l[1] * 7 - l[2] * 2);
-            s.addView(tv("Safety score: " + score + " / 100", 24, score >= 80 ? GREEN : score >= 50 ? ORANGE : RED, true));
-            s.addView(tv(l[0] + " high, " + l[1] + " medium, " + l[2] + " low findings\nLast scan: " + new Date(prefs.getLong("time", 0)), 13, MUTED, false));
+            ring.set(score, score >= 80 ? "protected" : score >= 50 ? "needs attention" : "at risk");
+            s.addView(ring);
+            TextView st = tv(l[0] + " high • " + l[1] + " medium • " + l[2] + " low", 14, TEXT, true);
+            st.setPadding(0, dp(6), 0, 0);
+            s.addView(st);
+            s.addView(tv("Last scan: " + new Date(prefs.getLong("time", 0)), 12, MUTED, false));
         }
+        s.addView(btn("⚡  Scan now", PRIMARY, new View.OnClickListener() { public void onClick(View v) { push("Full scan", new Runnable() { public void run() { fullScan(); } }); } }));
         body.addView(s);
         if (newAppsMsg != null) {
             LinearLayout nb = card();
             nb.addView(tv(newAppsMsg, 13, newAppsMsg.contains("risky)") ? ORANGE : GREEN, false));
             body.addView(nb);
         }
+        grid(tile("🚀", "Boost RAM", "free up memory", 2, new Runnable() { public void run() { boost(); } }, "Boost"),
+                tile("🧹", "Clean junk", "free up storage", 1, new Runnable() { public void run() { junk(); } }, "Junk cleaner"),
+                tile("🔗", "Link check", "spot phishing", 3, new Runnable() { public void run() { linkCheck(null); } }, "Link checker"),
+                tile("🔐", "Device check", "settings audit", 4, new Runnable() { public void run() { device(); } }, "Device security"));
+        sectionTitle("PHONE STATUS");
+        addBar("Storage", Environment.getExternalStorageDirectory());
+        addRam();
+    }
+
+    void addRam() {
+        try {
+            ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+            ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
+            am.getMemoryInfo(mi);
+            LinearLayout rc = card();
+            rc.addView(tv("Memory (RAM)", 15, TEXT, true));
+            ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+            pb.setMax(1000);
+            pb.setProgress((int) ((mi.totalMem - mi.availMem) * 1000 / Math.max(mi.totalMem, 1)));
+            rc.addView(pb);
+            rc.addView(tv(Util.size(mi.totalMem - mi.availMem) + " used of " + Util.size(mi.totalMem) + " • " + Util.size(mi.availMem) + " free", 12, MUTED, false));
+            body.addView(rc);
+        } catch (Exception ignored) { }
+    }
+
+    void tabProtect() {
         body.addView(btn("⚡  Full scan (apps + files + device)", PRIMARY, new View.OnClickListener() { public void onClick(View v) { push("Full scan", new Runnable() { public void run() { fullScan(); } }); } }));
-        addMenu("🛡  Scan apps for risky behaviour", "Apps", new Runnable() { public void run() { appScan(); } });
-        addMenu("🦠  Scan files & APKs", "File scan", new Runnable() { public void run() { fileScan(); } });
-        addMenu("🧹  Junk cleaner", "Junk cleaner", new Runnable() { public void run() { junk(); } });
-        addMenu("📑  Duplicate files", "Duplicates", new Runnable() { public void run() { dups(); } });
-        addMenu("🐘  Large files", "Large files", new Runnable() { public void run() { bigFiles(); } });
-        addMenu("📲  App manager", "App manager", new Runnable() { public void run() { appManager(); } });
-        addMenu("🔐  Device security check", "Device security", new Runnable() { public void run() { device(); } });
-        addMenu("📄  Check a single file", "Check a file", new Runnable() { public void run() { pickFile(); } });
-        addMenu("🔗  Link checker (phishing)", "Link checker", new Runnable() { public void run() { linkCheck(null); } });
-        addMenu("🔑  Permission manager", "Permissions", new Runnable() { public void run() { permissions(); } });
-        addMenu("💤  Unused apps", "Unused apps", new Runnable() { public void run() { unused(); } });
-        addMenu("📥  Old downloads (90+ days)", "Old downloads", new Runnable() { public void run() { oldDownloads(); } });
-        addMenu("🔒  Quarantine", "Quarantine", new Runnable() { public void run() { quarantine(); } });
-        addMenu("🕘  Scan history", "History", new Runnable() { public void run() { history(); } });
-        addMenu("🌐  Threat definitions (auto-update)", "Threat definitions", new Runnable() { public void run() { defsScreen(); } });
-        addMenu("💾  Storage & memory", "Storage", new Runnable() { public void run() { storage(); } });
-        addMenu("⚙️  Settings", "Settings", new Runnable() { public void run() { settings(); } });
-        addMenu("⬆️  Check for app update", "App update", new Runnable() { public void run() { appUpdate(); } });
-        addMenu("ℹ️  About & honest limits", "About", new Runnable() { public void run() { about(); } });
+        grid(tile("🛡", "Scan apps", "risky behaviour", 0, new Runnable() { public void run() { appScan(); } }, "Apps"),
+                tile("🦠", "Scan files", "APKs & test files", 4, new Runnable() { public void run() { fileScan(); } }, "File scan"),
+                tile("📄", "Check a file", "hash lookup", 3, new Runnable() { public void run() { pickFile(); } }, "Check a file"),
+                tile("🔗", "Link checker", "phishing signs", 2, new Runnable() { public void run() { linkCheck(null); } }, "Link checker"),
+                tile("🔐", "Device security", "settings audit", 1, new Runnable() { public void run() { device(); } }, "Device security"),
+                tile("🔒", "Quarantine", "isolated files", 5, new Runnable() { public void run() { quarantine(); } }, "Quarantine"),
+                tile("🔑", "Permissions", "who sees what", 0, new Runnable() { public void run() { permissions(); } }, "Permissions"),
+                tile("🌐", "Threat lists", "auto-updating", 3, new Runnable() { public void run() { defsScreen(); } }, "Threat definitions"));
+    }
+
+    void tabClean() {
+        body.addView(btn("🚀  Boost RAM now", PRIMARY, new View.OnClickListener() { public void onClick(View v) { push("Boost", new Runnable() { public void run() { boost(); } }); } }));
+        grid(tile("🧹", "Junk cleaner", "temp & empty files", 1, new Runnable() { public void run() { junk(); } }, "Junk cleaner"),
+                tile("💬", "Chat media", "WhatsApp, Telegram", 4, new Runnable() { public void run() { chatMedia(); } }, "Chat media"),
+                tile("📑", "Duplicates", "identical files", 0, new Runnable() { public void run() { dups(); } }, "Duplicates"),
+                tile("🐘", "Large files", "over 50 MB", 2, new Runnable() { public void run() { bigFiles(); } }, "Large files"),
+                tile("📥", "Old downloads", "90+ days", 3, new Runnable() { public void run() { oldDownloads(); } }, "Old downloads"),
+                tile("📊", "Storage map", "what uses space", 5, new Runnable() { public void run() { storageMap(); } }, "Storage map"),
+                tile("📲", "App manager", "largest apps", 0, new Runnable() { public void run() { appManager(); } }, "App manager"),
+                tile("💤", "Unused apps", "30+ days", 1, new Runnable() { public void run() { unused(); } }, "Unused apps"));
+    }
+
+    void tabMore() {
+        grid(tile("💾", "Storage & battery", "phone health", 5, new Runnable() { public void run() { storage(); } }, "Storage"),
+                tile("🕘", "History", "past scans", 3, new Runnable() { public void run() { history(); } }, "History"),
+                tile("⚙️", "Settings", "lock, updates, keys", 0, new Runnable() { public void run() { settings(); } }, "Settings"),
+                tile("⬆️", "App update", "check for new version", 2, new Runnable() { public void run() { appUpdate(); } }, "App update"),
+                tile("ℹ️", "About", "honest limits", 4, new Runnable() { public void run() { about(); } }, "About"),
+                tile("🛡", "App integrity", "verify this app", 1, new Runnable() { public void run() { integrity(); } }, "App integrity"));
     }
 
     void addMenu(String label, final String title, final Runnable r) {
@@ -1022,6 +1167,23 @@ public class MainActivity extends Activity {
     }
 
     void settings() {
+        LinearLayout pc = card();
+        pc.addView(tv("Protect CleanGuard", 15, TEXT, true));
+        pc.addView(tv(pinSet() ? "PIN lock is ON" : "PIN lock is OFF. A PIN stops others opening your scan results and quarantine.", 12, MUTED, false));
+        pc.addView(btn(pinSet() ? "Change PIN" : "Set PIN", PRIMARY, new View.OnClickListener() { public void onClick(View v) { setPinDialog(); } }));
+        if (pinSet()) pc.addView(btn("Remove PIN", CARD, new View.OnClickListener() {
+            public void onClick(View v) { prefs.edit().remove("pin_hash").remove("pin_salt").apply(); render("Settings", new Runnable() { public void run() { settings(); } }); }
+        }));
+        CheckBox sec = new CheckBox(this);
+        sec.setText("Hide in recent apps and block screenshots");
+        sec.setTextColor(TEXT);
+        sec.setChecked(prefs.getBoolean("secure", false));
+        sec.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(CompoundButton b, boolean on) { prefs.edit().putBoolean("secure", on).apply(); recreate(); }
+        });
+        pc.addView(sec);
+        body.addView(pc);
+
         LinearLayout c = card();
         c.addView(tv("Auto-update threat definitions", 15, TEXT, true));
         CheckBox auto = new CheckBox(this);
@@ -1310,6 +1472,243 @@ public class MainActivity extends Activity {
                     });
                     d.show();
                 } });
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------ v2 screens
+    void boost() {
+        final long[] mem = new long[3];
+        final int[] killed = new int[1];
+        work("Freeing memory…", new Runnable() {
+            public void run() {
+                ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+                ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
+                am.getMemoryInfo(mi);
+                mem[0] = mi.availMem;
+                mem[2] = mi.totalMem;
+                PackageManager pm = getPackageManager();
+                for (PackageInfo pi : pm.getInstalledPackages(0)) {
+                    ApplicationInfo ai = pi.applicationInfo;
+                    if (ai == null || pi.packageName.equals(getPackageName())) continue;
+                    if ((ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0 && (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0) continue;
+                    try { am.killBackgroundProcesses(pi.packageName); killed[0]++; } catch (Exception ignored) { }
+                }
+                wipe(getCacheDir());
+                try { Thread.sleep(1500); } catch (InterruptedException ignored) { }
+                am.getMemoryInfo(mi);
+                mem[1] = mi.availMem;
+            }
+        }, new Runnable() {
+            public void run() {
+                long freed = Math.max(0, mem[1] - mem[0]);
+                LinearLayout c = card();
+                c.setGravity(Gravity.CENTER_HORIZONTAL);
+                c.addView(tv("🚀", 40, TEXT, false));
+                c.addView(tv(freed > 0 ? "Freed " + Util.size(freed) : "Memory already optimised", 22, GREEN, true));
+                c.addView(tv("Free RAM: " + Util.size(mem[0]) + "  →  " + Util.size(mem[1]) + " of " + Util.size(mem[2]), 13, MUTED, false));
+                c.addView(tv("Asked Android to stop background processes of " + killed[0] + " apps.", 12, MUTED, false));
+                body.addView(c);
+                LinearLayout n = card();
+                n.addView(tv("Honest note: Android restarts some apps by itself and manages memory well, so the gain is temporary. Boost helps most before a game or heavy app. Closing apps you no longer use helps longer.", 12, MUTED, false));
+                body.addView(n);
+                body.addView(btn("Boost again", PRIMARY, new View.OnClickListener() { public void onClick(View v) { render("Boost", new Runnable() { public void run() { boost(); } }); } }));
+            }
+        });
+    }
+
+    void storageMap() {
+        withIndex("Mapping your storage…", false, new IndexUser() {
+            public void use(FileIndex ix) {
+                long total = 0;
+                for (long b : ix.catBytes) total += b;
+                LinearLayout h = card();
+                h.addView(tv(Util.size(total) + " in " + ix.files + " files", 18, TEXT, true));
+                h.addView(tv("Files you can reach on shared storage, by type", 12, MUTED, false));
+                body.addView(h);
+                int[] cols = {0xFF6C5CE7, 0xFFEC4899, 0xFF22D3A6, 0xFF3B82F6, 0xFFFFB020, 0xFF9AA0B8};
+                for (int i = 0; i < 6; i++) {
+                    LinearLayout c = card();
+                    c.addView(tv(FileIndex.CATS[i] + "  •  " + Util.size(ix.catBytes[i]) + "  (" + ix.catCount[i] + " files)", 14, TEXT, true));
+                    LinearLayout bar = new LinearLayout(MainActivity.this);
+                    bar.setOrientation(LinearLayout.HORIZONTAL);
+                    float frac = total == 0 ? 0 : (float) ix.catBytes[i] / total;
+                    View fill = new View(MainActivity.this);
+                    fill.setBackground(bgOf(cols[i], 6));
+                    View rest = new View(MainActivity.this);
+                    rest.setBackground(bgOf(0x22FFFFFF, 6));
+                    bar.addView(fill, new LinearLayout.LayoutParams(0, dp(10), Math.max(frac, 0.01f)));
+                    bar.addView(rest, new LinearLayout.LayoutParams(0, dp(10), Math.max(1f - frac, 0.01f)));
+                    LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, -2);
+                    bp.topMargin = dp(8);
+                    c.addView(bar, bp);
+                    body.addView(c);
+                }
+            }
+        });
+    }
+
+    // ---- chat media cleaner
+    File[][] chatDirs() {
+        File r = Environment.getExternalStorageDirectory();
+        String[] wa = {"WhatsApp Images", "WhatsApp Video", "WhatsApp Audio", "WhatsApp Documents", "WhatsApp Voice Notes", "WhatsApp Animated Gifs", ".Statuses"};
+        List<File[]> out = new ArrayList<>();
+        for (String pkg : new String[]{"com.whatsapp/WhatsApp", "com.whatsapp.w4b/WhatsApp Business"}) {
+            for (String s : wa) {
+                File d = new File(r, "Android/media/" + pkg + "/Media/" + s);
+                File legacy = new File(r, (pkg.contains("w4b") ? "WhatsApp Business" : "WhatsApp") + "/Media/" + s);
+                if (d.isDirectory()) out.add(new File[]{d, new File(pkg.contains("w4b") ? "WhatsApp Business " + s.replace("WhatsApp ", "") : s)});
+                if (legacy.isDirectory()) out.add(new File[]{legacy, new File(pkg.contains("w4b") ? "WhatsApp Business " + s.replace("WhatsApp ", "") : s)});
+            }
+        }
+        for (String t : new String[]{"Telegram/Telegram Images", "Telegram/Telegram Video", "Telegram/Telegram Audio", "Telegram/Telegram Documents"}) {
+            File d = new File(r, t);
+            if (d.isDirectory()) out.add(new File[]{d, new File(t.substring(9))});
+            File d2 = new File(r, "Android/media/org.telegram.messenger/" + t.substring(9));
+            if (d2.isDirectory()) out.add(new File[]{d2, new File(t.substring(9))});
+        }
+        return out.toArray(new File[0][]);
+    }
+
+    void collect(File d, List<File> out, int cap) {
+        File[] l = d.listFiles();
+        if (l == null) return;
+        for (File f : l) {
+            if (out.size() >= cap) return;
+            if (f.isDirectory()) collect(f, out, cap); else out.add(f);
+        }
+    }
+
+    void chatMedia() {
+        needStorage(new Runnable() { public void run() {
+            final List<Object[]> rows = new ArrayList<>();
+            work("Looking for chat media…", new Runnable() {
+                public void run() {
+                    for (File[] d : chatDirs()) {
+                        List<File> files = new ArrayList<>();
+                        collect(d[0], files, 20000);
+                        long s = 0;
+                        for (File f : files) s += f.length();
+                        if (!files.isEmpty()) rows.add(new Object[]{d[1].getName(), files, s});
+                    }
+                }
+            }, new Runnable() {
+                public void run() {
+                    summary(rows.isEmpty() ? "No WhatsApp / Telegram media found" : rows.size() + " chat media folder(s)", rows.isEmpty() ? GREEN : ORANGE);
+                    body.addView(tv("Media you received is also in the chat apps' cloud backups for most people, but deleting here cannot be undone. Review before deleting.", 12, MUTED, false));
+                    for (final Object[] r : rows) {
+                        final List<File> files = (List<File>) r[1];
+                        LinearLayout c = card();
+                        c.addView(tv(r[0] + "  •  " + Util.size((Long) r[2]), 15, TEXT, true));
+                        c.addView(tv(files.size() + " files", 12, MUTED, false));
+                        c.addView(btn("Review & delete", PRIMARY, new View.OnClickListener() {
+                            public void onClick(View v) { push((String) r[0], new Runnable() { public void run() { chatReview(files); } }); }
+                        }));
+                        body.addView(c);
+                    }
+                }
+            });
+        } });
+    }
+
+    void chatReview(List<File> files) {
+        List<File> l = new ArrayList<>(files);
+        Collections.sort(l, new Comparator<File>() { public int compare(File a, File b) { return Long.compare(b.length(), a.length()); } });
+        final List<Finding> items = new ArrayList<>();
+        for (int i = 0; i < Math.min(l.size(), 150); i++) {
+            File f = l.get(i);
+            Finding x = new Finding(f.getName(), new Date(f.lastModified()).toString(), Finding.LOW);
+            x.path = f.getAbsolutePath(); x.size = f.length();
+            items.add(x);
+        }
+        summary("Largest " + items.size() + " files (of " + files.size() + ")", TEXT);
+        for (Finding x : items) body.addView(findingRow(x, false, items));
+        deleteBar(items, new Runnable() { public void run() { chatMedia0(); } });
+    }
+
+    void chatMedia0() { setTab(2); push("Chat media", new Runnable() { public void run() { chatMedia(); } }); }
+
+    // ---- protection of CleanGuard itself
+    boolean pinSet() { return !prefs.getString("pin_hash", "").isEmpty(); }
+
+    String pinHash(String salt, String pin) { return Util.sha256((salt + ":" + pin).getBytes()); }
+
+    void setPinDialog() {
+        final EditText e = new EditText(this);
+        e.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        e.setHint("4 to 8 digits");
+        new AlertDialog.Builder(this).setTitle("Set CleanGuard PIN").setView(e)
+                .setPositiveButton("Save", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        String p = e.getText().toString().trim();
+                        if (!p.matches("\\d{4,8}")) { toast("PIN must be 4 to 8 digits"); return; }
+                        byte[] salt = new byte[16];
+                        new java.security.SecureRandom().nextBytes(salt);
+                        String s = Util.hex(salt);
+                        prefs.edit().putString("pin_salt", s).putString("pin_hash", pinHash(s, p)).putInt("pin_fail", 0).apply();
+                        toast("PIN set. CleanGuard locks when you leave it for 30 s.");
+                        render("Settings", new Runnable() { public void run() { settings(); } });
+                    }
+                }).setNegativeButton("Cancel", null).show();
+    }
+
+    void showLock() {
+        lockShowing = true;
+        final EditText e = new EditText(this);
+        e.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        e.setHint("PIN");
+        final AlertDialog d = new AlertDialog.Builder(this).setTitle("CleanGuard is locked").setView(e).setCancelable(false)
+                .setPositiveButton("Unlock", null).setNegativeButton("Exit", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface x, int w) { lockShowing = false; finish(); }
+                }).create();
+        d.show();
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                long until = prefs.getLong("pin_until", 0);
+                if (System.currentTimeMillis() < until) { toast("Too many wrong tries. Wait " + (until - System.currentTimeMillis()) / 1000 + " s"); return; }
+                String got = pinHash(prefs.getString("pin_salt", ""), e.getText().toString().trim());
+                if (java.security.MessageDigest.isEqual(got.getBytes(), prefs.getString("pin_hash", "").getBytes())) {
+                    prefs.edit().putInt("pin_fail", 0).apply();
+                    lockShowing = false;
+                    lastActive = System.currentTimeMillis();
+                    d.dismiss();
+                } else {
+                    int f = prefs.getInt("pin_fail", 0) + 1;
+                    SharedPreferences.Editor ed = prefs.edit().putInt("pin_fail", f);
+                    if (f >= 5) { ed.putLong("pin_until", System.currentTimeMillis() + 30000L * (1L << Math.min(f - 5, 6))); toast("Locked for a while after too many tries"); }
+                    else toast("Wrong PIN (" + f + "/5)");
+                    ed.apply();
+                    e.setText("");
+                }
+            }
+        });
+    }
+
+    void integrity() {
+        final String[] out = new String[1];
+        work("Checking this app…", new Runnable() {
+            public void run() {
+                StringBuilder sb = new StringBuilder();
+                try {
+                    PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), Build.VERSION.SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : 0);
+                    sb.append("Version: ").append(pi.versionName).append(" (").append(pi.versionCode).append(")\n");
+                    sb.append("Installed from: ").append(Scanner.installer(getPackageManager(), getPackageName())).append("\n\n");
+                    byte[] sg = Scanner.signer(pi);
+                    sb.append("Signing certificate SHA-256:\n").append(sg == null ? "unknown" : Util.sha256(sg)).append("\n\n");
+                    sb.append("APK SHA-256:\n").append(Util.sha256(new File(pi.applicationInfo.sourceDir))).append("\n\n");
+                    sb.append("Debuggable: ").append((pi.applicationInfo.flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0).append("\n");
+                    sb.append("Allows backup: ").append((pi.applicationInfo.flags & ApplicationInfo.FLAG_ALLOW_BACKUP) != 0).append("\n");
+                    sb.append("Internet only for https downloads of hash lists / update info. No files or personal data are uploaded.");
+                } catch (Exception e) { sb.append("Could not read: ").append(e.getMessage()); }
+                out[0] = sb.toString();
+            }
+        }, new Runnable() {
+            public void run() {
+                LinearLayout c = card();
+                c.addView(tv("This app", 16, TEXT, true));
+                c.addView(tv(out[0], 12, MUTED, false));
+                body.addView(c);
+                body.addView(tv("Compare the signing certificate with the one in the GitHub README; if they differ, the APK was changed after we built it.", 12, MUTED, false));
             }
         });
     }

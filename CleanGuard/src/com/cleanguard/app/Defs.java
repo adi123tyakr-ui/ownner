@@ -42,9 +42,20 @@ final class Defs {
         String custom = prefs(c).getString("custom_feeds", "");
         for (String line : custom.split("\\n")) {
             line = line.trim();
-            if (line.startsWith("https://")) l.add(new String[]{"Custom: " + line, line});
+            if (line.startsWith("https://") && publicHost(line)) l.add(new String[]{"Custom: " + line, line});
         }
         return l;
+    }
+
+    /** Blocks custom feeds that point at this phone or the local network. */
+    static boolean publicHost(String url) {
+        try {
+            String h = new java.net.URI(url).getHost();
+            if (h == null) return false;
+            h = h.toLowerCase(java.util.Locale.ROOT);
+            if (h.equals("localhost") || h.endsWith(".local") || h.endsWith(".internal")) return false;
+            return !h.matches("(127|10|0)\\..*|192\\.168\\..*|169\\.254\\..*|172\\.(1[6-9]|2\\d|3[01])\\..*|\\[.*");
+        } catch (Exception e) { return false; }
     }
 
     static Set<String> parse(String text) {

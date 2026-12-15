@@ -105,7 +105,19 @@ final class Scanner {
         Set<String> acc = accessibilityPackages(c), adm = adminPackages(c), bad = blocklist(c), trust = trusted(c);
         List<Finding> out = new ArrayList<>();
         int total = 0;
-        for (PackageInfo pi : pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)) {
+        List<PackageInfo> pkgs = pm.getInstalledPackages(PackageManager.GET_PERMISSIONS);
+        final java.util.Map<String, String> hashes = new java.util.concurrent.ConcurrentHashMap<>();
+        if (!bad.isEmpty()) { // hash all APKs in parallel (4 threads) so large blocklists stay fast
+            java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(4);
+            for (final PackageInfo p0 : pkgs) {
+                if (p0.applicationInfo == null || p0.applicationInfo.sourceDir == null) continue;
+                final String sd = p0.applicationInfo.sourceDir, name = p0.packageName;
+                pool.execute(new Runnable() { public void run() { hashes.put(name, Util.sha256(new File(sd))); } });
+            }
+            pool.shutdown();
+            try { pool.awaitTermination(5, java.util.concurrent.TimeUnit.MINUTES); } catch (InterruptedException ignored) { }
+        }
+        for (PackageInfo pi : pkgs) {
             ApplicationInfo ai = pi.applicationInfo;
             if (ai == null || pi.packageName.equals(c.getPackageName())) continue;
             boolean system = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0
@@ -117,7 +129,7 @@ final class Scanner {
             int score = 0;
             List<String> why = new ArrayList<>();
             String[] p = pi.requestedPermissions;
-            if (!bad.isEmpty() && ai.sourceDir != null && bad.contains(Util.sha256(new File(ai.sourceDir)))) {
+            if (!bad.isEmpty() && hashes.get(pi.packageName) != null && bad.contains(hashes.get(pi.packageName))) {
                 score += 10; why.add("APK hash is on YOUR blocklist (known bad)");
             }
             if (side) { score += 1; why.add(ins == null ? "installed outside any app store" : "installed by " + ins); }

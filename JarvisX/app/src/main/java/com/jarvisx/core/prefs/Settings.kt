@@ -76,6 +76,14 @@ class Settings @Inject constructor(@ApplicationContext private val ctx: Context)
         val FOCUS_UNTIL = longPreferencesKey("focus_until")
         val FOLDERS = stringSetPreferencesKey("folders") // "uri|caps" entries
         val DAILY_GOAL = intPreferencesKey("daily_goal")
+        val THEME = stringPreferencesKey("theme_mode")           // system | dark | light
+        val HINDI_HELP = booleanPreferencesKey("hindi_help")
+        val XP_GOAL = intPreferencesKey("daily_xp_goal")
+        val PROFILE_NAME = stringPreferencesKey("profile_name")
+        val REMIND_ON = booleanPreferencesKey("study_reminder_on")
+        val REMIND_HOUR = intPreferencesKey("study_reminder_hour")
+        val PLACEMENT_DONE = booleanPreferencesKey("placement_done")
+        val LAST_STUDY_DAY = stringPreferencesKey("last_study_day")
         val CONFIG_HASH = stringPreferencesKey("config_hash")
     }
 }

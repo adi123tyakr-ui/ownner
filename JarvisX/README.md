@@ -12,7 +12,9 @@ Jarvis X is a privacy-first Android assistant. Its AI model runs **on the phone*
 | AI brain | Downloads Qwen2.5 0.5B/1.5B/3B or Gemma 3 1B GGUF files from Hugging Face (HTTPS, host allowlist, resumable, GGUF magic check, SHA-256), or imports a GGUF. Chat streams offline. Idle models unload after 10 min and also unload when memory is low. |
 | Voice | Android SpeechRecognizer (it prefers on-device recognition) and TextToSpeech, with speed, pitch and voice choice. Continuous conversation mode. The mic is only on while the mic indicator is shown. |
 | Commands | Offline English/Hinglish parser for timer, alarm, reminder, battery, storage, time, open app, settings pages, flashlight, volume, media, call, SMS, navigation, web search and memory. |
-| English | Rule-based grammar checker with explanations, 20 conversation modes, lessons covering all 12 tenses and more, vocabulary, idioms, quizzes, mistake tracking, pronunciation practice, streaks and a progress report. |
+| English learning (v0.3) | Bottom tabs: Home, Learn, AI Chat, Progress, Profile. Placement test and 4 levels. A 20-lesson path with unlocking and 9 exercise types (choice, fill-in, translate, arrange, listen, speak, match, fix the sentence, conversation). 14 grammar topics with Hindi notes and quizzes. Vocabulary with spaced-repetition flashcards, favourites, search and a quiz. Speaking practice (speech-recognition word matching, not a pronunciation score). 12 listening items with speed control and transcripts. 9 writing tasks with corrections that keep your original text. 12 roleplays with a feedback report. A mistake notebook with "Practise my mistakes". XP, streaks, a 7-day chart, a 30-day calendar, skill accuracy and 12 achievements, all computed from your real activity. An optional daily reminder (off by default). |
+| AI English teacher | Voice or text chat: corrections, explanations, an optional Hindi hint, "Now try saying…", replay, mute, clear, continue a previous session, and level-adapted replies. Full conversation needs a downloaded model; grammar corrections work without one. |
+| Themes | Dark, Light or Follow system, saved across restarts. Every text/background pair is unit-tested for WCAG AA contrast (≥ 4.5:1). |
 | Local server | Ktor on `127.0.0.1` (LAN only when you allow it). It uses a random bearer token per start, rate limiting, brute-force bans, an idle auto-stop and a foreground notification with a Stop button. |
 | Access Control Center | Per-capability switches: mic, contacts, phone, SMS, notifications, files, camera/flash, location, internet, LAN and memory. Each shows its Android permission state. |
 | Files | SAF folders you pick, each with its own read/write/delete/share rights. Search, storage analysis, duplicate finder, copy/move/rename/delete with confirmation. |
@@ -64,9 +66,11 @@ In some countries, including India, Google Play Protect's fraud protection block
 
 If Play Protect still warns you, tap **More details → Install anyway**. Only do this for an APK you downloaded from this repository, and check its SHA-256 first.
 
-SHA-256 (v0.2.2):
-* `jarvisx-safe.apk`: `ca1a9f6713f85bebb9bce477046bcf165d7dd410096a94a789ef64021eefc626`
-* `jarvisx-full.apk`: `d4d45db4a4c6af904d7ad1baa15136c357ae5f0077312faccb92d4daee852b86`
+SHA-256 (v0.3.0):
+* `jarvisx-safe.apk`: `33fbb015363296f03e53bf8058d7b78694c6067c3a9e3dda5255def8d81d54a8`
+* `jarvisx-full.apk`: `c85aa06493a31a9ba601578db98d3fda7efc08e216eb0d15564df1f131e16de7`
+
+Updating from v0.2.x keeps your data: the database migrates from version 1 to version 2 automatically.
 
 ## Install and first run
 

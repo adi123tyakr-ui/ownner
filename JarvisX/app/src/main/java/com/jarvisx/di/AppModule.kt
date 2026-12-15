@@ -32,6 +32,6 @@ object AppModule {
     fun db(@ApplicationContext ctx: Context, crypto: KeystoreCrypto): AppDatabase {
         System.loadLibrary("sqlcipher")
         val factory = SupportOpenHelperFactory(dbPassphrase(ctx, crypto))
-        return Room.databaseBuilder(ctx, AppDatabase::class.java, "jarvis.db").openHelperFactory(factory).build()
+        return Room.databaseBuilder(ctx, AppDatabase::class.java, "jarvis.db").openHelperFactory(factory).addMigrations(com.jarvisx.core.db.MIGRATION_1_2).build()
     }
 }

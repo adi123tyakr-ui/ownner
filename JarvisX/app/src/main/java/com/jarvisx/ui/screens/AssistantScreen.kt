@@ -38,7 +38,7 @@ fun Bubble(role: String, text: String) {
     val me = role == "user"
     Row(Modifier.fillMaxWidth(), horizontalArrangement = if (me) Arrangement.End else Arrangement.Start) {
         Box(Modifier.widthIn(max = 320.dp).clip(RoundedCornerShape(18.dp, 18.dp, if (me) 4.dp else 18.dp, if (me) 18.dp else 4.dp))
-            .background(if (me) JX.Blue.copy(alpha = 0.35f) else JX.Card2).padding(12.dp)) { Text(text, style = MaterialTheme.typography.bodyLarge) }
+            .background(if (me) JX.Blue.copy(alpha = 0.35f) else JX.Card2).padding(12.dp)) { Text(text, style = MaterialTheme.typography.bodyLarge, color = JX.Text) }
     }
 }
 

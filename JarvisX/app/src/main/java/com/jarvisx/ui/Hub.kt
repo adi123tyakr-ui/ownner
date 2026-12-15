@@ -38,6 +38,7 @@ class Hub @Inject constructor(
     val server: LocalServer, val files: FileAccess, val vault: Vault, val backup: BackupManager, val health: DeviceHealth,
     val notifications: NotificationHub, val phone: PhoneComms, val tools: Tools, val contacts: Contacts,
     val focus: com.jarvisx.comms.FocusMode,
+    val learning: com.jarvisx.english.LearningRepo,
 ) : ViewModel() {
     val scope: CoroutineScope get() = viewModelScope
     val toast = MutableStateFlow<String?>(null)
@@ -48,5 +49,7 @@ class Hub @Inject constructor(
     suspend fun exportText(uri: android.net.Uri, text: String) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         files.contentResolver().openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
     }
+    /** Speaks English text, initialising text-to-speech first if needed. */
+    fun speak(text: String, rate: Float? = null) { voice.initTts { launch { voice.speak(text, "en-US", rate) } } }
     init { launch { llm.loadActiveIfAny() } }
 }

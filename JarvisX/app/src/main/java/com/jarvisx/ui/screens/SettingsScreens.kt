@@ -28,13 +28,49 @@ fun SettingsScreen(hub: Hub, back: () -> Unit, go: (String) -> Unit) {
     val timeout by s.flow(Settings.LOCK_TIMEOUT_S, 60).collectAsState(60)
     val bio by s.flow(Settings.BIOMETRIC, false).collectAsState(false)
     val idle by s.flow(Settings.SERVER_IDLE_MIN, 30).collectAsState(30)
-    val goal by s.flow(Settings.DAILY_GOAL, 10).collectAsState(10)
     var voices by remember { mutableStateOf(emptyList<android.speech.tts.Voice>()) }
     var instr by remember(custom) { mutableStateOf(custom) }
     var changePin by remember { mutableStateOf(false) }
     var newPin by remember { mutableStateOf("") }
+    val theme by s.flow(Settings.THEME, "system").collectAsState("system")
+    val hindi by s.flow(Settings.HINDI_HELP, true).collectAsState(true)
+    val remind by s.flow(Settings.REMIND_ON, false).collectAsState(false)
+    val remindHour by s.flow(Settings.REMIND_HOUR, 19).collectAsState(19)
+    var confirmDelete by remember { mutableStateOf(false) }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val notifPerm = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
+        if (!ok) hub.say("Notifications are off, so reminders can't be shown. You can allow them in Android settings.")
+    }
+    val exporter = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri != null) hub.launch {
+            val ev = hub.db.learn().all()
+            val csv = buildString { appendLine("day,kind,activity,correct,total,xp,seconds"); ev.forEach { appendLine("${it.day},${it.kind},${it.ref.replace(',', ' ')},${it.correct},${it.total},${it.xp},${it.seconds}") } }
+            hub.exportText(uri, csv); hub.say("Exported ${ev.size} activities")
+        }
+    }
     LaunchedEffect(Unit) { hub.voice.initTts { voices = hub.voice.voices() } }
     Screen("Settings", back) {
+        item { SectionTitle("Appearance") }
+        item { JCard {
+            Text("Theme", color = JX.Text)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { listOf("system" to "Follow system", "light" to "Light", "dark" to "Dark").forEach { (k, l) -> FilterChip(theme == k, { hub.launch { s.set(Settings.THEME, k) } }, { Text(l) }) } }
+            Muted("App language: English. Hindi help appears inside lessons and the AI teacher.")
+            Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("Hindi explanations", color = JX.Text); Muted("Show Hindi meanings and grammar notes; the AI teacher may add short Hinglish tips.") }; Switch(hindi, { v -> hub.launch { s.set(Settings.HINDI_HELP, v) } }) }
+        } }
+        item { SectionTitle("Study reminders") }
+        item { JCard {
+            Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("Daily reminder", color = JX.Text); Muted("Only if you haven't studied that day. Off by default.") }
+                Switch(remind, { v -> hub.launch { s.set(Settings.REMIND_ON, v); com.jarvisx.english.StudyReminderWorker.schedule(ctx, v, remindHour) }
+                    if (v && android.os.Build.VERSION.SDK_INT >= 33) notifPerm.launch(android.Manifest.permission.POST_NOTIFICATIONS) }) }
+            if (remind) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { listOf(8, 13, 19, 21).forEach { h -> FilterChip(remindHour == h, { hub.launch { s.set(Settings.REMIND_HOUR, h); com.jarvisx.english.StudyReminderWorker.schedule(ctx, true, h) } }, { Text("%02d:00".format(h)) }) } }
+        } }
+        item { SectionTitle("Learning data") }
+        item { JCard {
+            Muted("All learning progress is stored encrypted on this phone. Nothing is uploaded.")
+            GhostButton("Export progress (CSV)", Modifier.fillMaxWidth()) { exporter.launch("jarvisx-progress.csv") }
+            GhostButton("Delete all learning data", Modifier.fillMaxWidth(), color = JX.Red) { confirmDelete = true }
+            GhostButton("Manage AI models", Modifier.fillMaxWidth()) { go("models") }
+        } }
         item { SectionTitle("Voice") }
         item { JCard {
             Muted("Speech speed %.1fx".format(rate)); Slider(rate, { v -> hub.launch { s.set(Settings.TTS_RATE, v) } }, valueRange = 0.5f..2f)
@@ -63,14 +99,17 @@ fun SettingsScreen(hub: Hub, back: () -> Unit, go: (String) -> Unit) {
             GhostButton("Change PIN", Modifier.fillMaxWidth()) { if (hub.auth.recentlyAuthenticated()) changePin = true else hub.auth.lock() }
             GhostButton("Access Control Center", Modifier.fillMaxWidth()) { go("access") }
         } }
-        item { SectionTitle("Server & learning") }
+        item { SectionTitle("Server") }
         item { JCard {
             Text("Stop idle server after"); Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { listOf(10, 30, 60, 0).forEach { v -> FilterChip(idle == v, { hub.launch { s.set(Settings.SERVER_IDLE_MIN, v) } }, { Text(if (v == 0) "Never" else "$v min") }) } }
-            Text("Daily English goal"); Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { listOf(5, 10, 20, 30).forEach { v -> FilterChip(goal == v, { hub.launch { s.set(Settings.DAILY_GOAL, v) } }, { Text("$v") }) } }
+            Muted("Daily XP target is set in Profile.")
         } }
         item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { GhostButton("Activity log", Modifier.weight(1f)) { go("logs/all") }; GhostButton("About", Modifier.weight(1f)) { go("about") } } }
     }
-    if (changePin) AlertDialog(onDismissRequest = { changePin = false }, containerColor = JX.Card2, title = { Text("New PIN") },
+    if (confirmDelete) ConfirmDialog("Delete learning data?", "XP, streaks, lesson results, vocabulary progress and the mistake notebook will be deleted. Chats and other Jarvis data are kept.", "Delete", danger = true, onDismiss = { confirmDelete = false }) {
+        confirmDelete = false; hub.launch { hub.learning.clearLearningData(); hub.say("Learning data deleted") }
+    }
+    if (changePin) AlertDialog(onDismissRequest = { changePin = false }, containerColor = JX.Card, title = { Text("New PIN") },
         text = { OutlinedTextField(newPin, { if (it.all(Char::isDigit) && it.length <= 12) newPin = it }, label = { Text("4-12 digits") }, visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation()) },
         confirmButton = { TextButton(onClick = { val p = newPin; newPin = ""; changePin = false; hub.launch { hub.auth.setPin(p.toCharArray()); hub.say("PIN changed") } }, enabled = newPin.length >= 4) { Text("Save") } },
         dismissButton = { TextButton(onClick = { changePin = false; newPin = "" }) { Text("Cancel") } })

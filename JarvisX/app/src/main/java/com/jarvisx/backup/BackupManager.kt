@@ -26,6 +26,7 @@ data class BackupPayload(
     val chats: List<ChatMessage> = emptyList(),
     val memories: List<Memory> = emptyList(),
     val mistakes: List<Mistake> = emptyList(),
+    val learnEvents: List<com.jarvisx.core.db.LearnEvent> = emptyList(),
     val vocab: List<VocabProgress> = emptyList(),
     val days: List<PracticeDay> = emptyList(),
     val vault: List<VaultItem> = emptyList(),
@@ -57,6 +58,7 @@ class BackupManager @Inject constructor(
             memories = if (BackupPart.MEMORY in parts) db.memory().all() else emptyList(),
             mistakes = if (BackupPart.ENGLISH in parts) db.english().allMistakes() else emptyList(),
             vocab = if (BackupPart.ENGLISH in parts) db.english().allVocab() else emptyList(),
+            learnEvents = if (BackupPart.ENGLISH in parts) db.learn().all() else emptyList(),
             days = if (BackupPart.ENGLISH in parts) db.english().allDays() else emptyList(),
             vault = vaultItems,
             vaultData = vaultItems.associate { v -> v.id to ByteArrayOutputStream().also { vault.decryptTo(v, it) }.toByteArray().let { Base64.getEncoder().encodeToString(it) } },
@@ -86,7 +88,7 @@ class BackupManager @Inject constructor(
         val parts = p.parts.mapNotNull { runCatching { BackupPart.valueOf(it) }.getOrNull() }.toSet()
         if (BackupPart.CHATS in parts) { db.chat().clearAll(); db.chat().insertAll(p.chats.map { it.copy(id = 0) }) }
         if (BackupPart.MEMORY in parts) { db.memory().clear(); db.memory().insertAll(p.memories.map { it.copy(id = 0) }) }
-        if (BackupPart.ENGLISH in parts) { db.english().clearMistakes(); db.english().clearVocab(); db.english().clearDays(); db.english().insertMistakes(p.mistakes.map { it.copy(id = 0) }); db.english().insertVocab(p.vocab); db.english().insertDays(p.days) }
+        if (BackupPart.ENGLISH in parts) { db.english().clearMistakes(); db.english().clearVocab(); db.english().clearDays(); db.english().insertMistakes(p.mistakes.map { it.copy(id = 0) }); db.english().insertVocab(p.vocab); db.english().insertDays(p.days); db.learn().clear(); db.learn().insertAll(p.learnEvents.map { it.copy(id = 0) }) }
         if (BackupPart.VAULT in parts) for (v in p.vault) {
             val bytes = Base64.getDecoder().decode(p.vaultData.getValue(v.id))
             vault.fileOf(v.id).outputStream().use { out -> com.jarvisx.core.security.KeystoreCrypto().encryptStream(com.jarvisx.core.security.KeystoreCrypto.VAULT_KEY, bytes.inputStream(), out, v.id.toByteArray()) }

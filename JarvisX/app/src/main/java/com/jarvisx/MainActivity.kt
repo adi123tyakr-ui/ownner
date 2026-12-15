@@ -13,6 +13,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.material.icons.filled.*
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.NavHost
@@ -38,7 +43,7 @@ class MainActivity : FragmentActivity() {
     companion object {
         const val EXTRA_ROUTE = "com.jarvisx.ROUTE"
         /** Only these screens may be opened from outside (tile, shortcuts); everything else is ignored. */
-        val ROUTES = setOf("assistant", "todo", "quick", "english", "grammar")
+        val ROUTES = setOf("assistant", "todo", "quick", "english", "grammar", "learn")
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,8 +53,11 @@ class MainActivity : FragmentActivity() {
         enableEdgeToEdge()
         routeReq.value = routeFrom(intent)
         val shared = intent?.takeIf { it.action == android.content.Intent.ACTION_SEND }?.getStringExtra(android.content.Intent.EXTRA_TEXT)?.take(2000)
+        val initialTheme = kotlinx.coroutines.runBlocking { runCatching { hub.settings.get(Settings.THEME, "system") }.getOrDefault("system") }
         setContent {
-            JarvisTheme {
+            val themeName by hub.settings.flow(Settings.THEME, initialTheme).collectAsState(initialTheme)
+            val mode = when (themeName) { "dark" -> com.jarvisx.ui.theme.ThemeMode.DARK; "light" -> com.jarvisx.ui.theme.ThemeMode.LIGHT; else -> com.jarvisx.ui.theme.ThemeMode.SYSTEM }
+            JarvisTheme(mode) {
                 val unlocked by hub.auth.unlocked.collectAsState()
                 var stage by remember { mutableStateOf("splash") }
                 LaunchedEffect(Unit) {
@@ -108,19 +116,59 @@ private fun MainActivity.CrashReportDialog() {
     }
 }
 
+private data class Tab(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
+private val TABS = listOf(
+    Tab("home", "Home", androidx.compose.material.icons.Icons.Default.Home),
+    Tab("learn", "Learn", androidx.compose.material.icons.Icons.Default.School),
+    Tab("assistant", "AI Chat", androidx.compose.material.icons.Icons.Default.AutoAwesome),
+    Tab("progress", "Progress", androidx.compose.material.icons.Icons.Default.Insights),
+    Tab("profile", "Profile", androidx.compose.material.icons.Icons.Default.Person),
+)
+
 @androidx.compose.runtime.Composable
 fun AppNav(hub: Hub, shared: String?, routeReq: androidx.compose.runtime.MutableState<String?>) {
     val nav = rememberNavController()
-    val back: () -> Unit = { nav.popBackStack() }
+    val back: () -> Unit = { if (!nav.popBackStack()) nav.navigate("home") }
     val go: (String) -> Unit = { nav.navigate(it) { launchSingleTop = true } }
-    androidx.compose.runtime.LaunchedEffect(routeReq.value) { routeReq.value?.let { r -> routeReq.value = null; go(r) } }
-    NavHost(nav, startDestination = if (shared != null) "grammar" else "home") {
-        composable("home") { DashboardScreen(hub, go) }
+    val tabGo: (String) -> Unit = { r -> nav.navigate(r) { popUpTo("home") { saveState = true }; launchSingleTop = true; restoreState = true } }
+    androidx.compose.runtime.LaunchedEffect(routeReq.value) { routeReq.value?.let { r -> routeReq.value = null; go(if (r == "english") "learn" else r) } }
+    val entry by nav.currentBackStackEntryAsState()
+    val current = entry?.destination?.route
+    Scaffold(containerColor = androidx.compose.ui.graphics.Color.Transparent, contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+        bottomBar = {
+            if (current in TABS.map { it.route }) NavigationBar(containerColor = JX.Card, tonalElevation = 0.dp) {
+                TABS.forEach { t ->
+                    NavigationBarItem(selected = current == t.route, onClick = { tabGo(t.route) }, icon = { Icon(t.icon, null) }, label = { Text(t.label) },
+                        colors = NavigationBarItemDefaults.colors(selectedIconColor = JX.OnPrimary, selectedTextColor = JX.Primary, indicatorColor = JX.Primary, unselectedIconColor = JX.Text2, unselectedTextColor = JX.Text2))
+                }
+            }
+        }) { pad ->
+    NavHost(nav, startDestination = if (shared != null) "grammar" else "home", modifier = Modifier.padding(pad).consumeWindowInsets(pad)) {
+        composable("home") { HomeScreen(hub, go) }
+        composable("learn") { LearnHubScreen(hub, go) }
+        composable("progress") { ProgressScreen(hub, go) }
+        composable("profile") { ProfileScreen(hub, go) }
+        composable("tools") { DashboardScreen(hub, go) }
         composable("assistant") { AssistantScreen(hub, back) }
-        composable("english") { EnglishHomeScreen(hub, back, go) }
+        composable("english") { LearnHubScreen(hub, go) }
         composable("english/{mode}") { EnglishChatScreen(hub, it.arguments?.getString("mode") ?: "daily", back) }
         composable("grammar") { GrammarScreen(hub, back, shared) }
-        composable("learn") { LearningScreen(hub, back) }
+        composable("path") { PathScreen(hub, back, go) }
+        composable("lesson/{id}") { LessonScreen(hub, it.arguments?.getString("id") ?: "", back) }
+        composable("placement") { PlacementScreen(hub, back) }
+        composable("vocab") { VocabScreen(hub, back, go) }
+        composable("flashcards") { FlashcardsScreen(hub, back) }
+        composable("vocabquiz") { VocabQuizScreen(hub, back) }
+        composable("grammar_topics") { GrammarTopicsScreen(hub, back, go) }
+        composable("gtopic/{id}") { GrammarTopicScreen(hub, it.arguments?.getString("id") ?: "", back) }
+        composable("speaking") { SpeakingScreen(hub, back) }
+        composable("listening") { ListeningListScreen(hub, back, go) }
+        composable("listen/{id}") { ListeningScreen(hub, it.arguments?.getString("id") ?: "", back) }
+        composable("writing") { WritingListScreen(hub, back, go) }
+        composable("write/{id}") { WritingScreen(hub, it.arguments?.getString("id") ?: "", back) }
+        composable("roleplays") { RoleplaysScreen(hub, back, go) }
+        composable("mistakes") { MistakesScreen(hub, back, go) }
+        composable("mistakepractice") { MistakePracticeScreen(hub, back) }
         composable("models") { ModelsScreen(hub, back) }
         composable("server") { ServerScreen(hub, back, go) }
         composable("logs/{cat}") { LogsScreen(hub, it.arguments?.getString("cat") ?: "all", back) }
@@ -137,5 +185,6 @@ fun AppNav(hub: Hub, shared: String?, routeReq: androidx.compose.runtime.Mutable
         composable("about") { AboutScreen(hub, back) }
         composable("todo") { TodoScreen(hub, back) }
         composable("quick") { QuickToolsScreen(hub, back) }
+    }
     }
 }

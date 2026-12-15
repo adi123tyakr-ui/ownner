@@ -41,7 +41,7 @@ fun Screen(title: String, onBack: (() -> Unit)?, actions: @Composable RowScope.(
                 title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
                 actions = actions,
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = JX.Text, navigationIconContentColor = JX.Text, actionIconContentColor = JX.Cyan),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = JX.Text, navigationIconContentColor = JX.Text, actionIconContentColor = JX.Primary),
             )
         },
     ) { pad ->
@@ -51,13 +51,13 @@ fun Screen(title: String, onBack: (() -> Unit)?, actions: @Composable RowScope.(
 
 @Composable
 fun JCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    val m = modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Brush.linearGradient(listOf(JX.Card2, JX.Card)))
+    val m = modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(JX.Card)
         .border(1.dp, JX.Line, RoundedCornerShape(20.dp)).let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(16.dp)
     Column(m, verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
 }
 
 @Composable
-fun SectionTitle(t: String) = Text(t.uppercase(), style = MaterialTheme.typography.labelSmall, color = JX.Cyan, modifier = Modifier.padding(top = 8.dp, start = 4.dp))
+fun SectionTitle(t: String) = Text(t.uppercase(), style = MaterialTheme.typography.labelSmall, color = JX.Text2, modifier = Modifier.padding(top = 8.dp, start = 4.dp))
 
 @Composable
 fun Pill(text: String, color: Color) {
@@ -79,14 +79,14 @@ fun KV(k: String, v: String?, note: String = "") {
 
 @Composable
 fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, icon: ImageVector? = null, onClick: () -> Unit) {
-    Button(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = JX.Cyan, contentColor = JX.Navy)) {
+    Button(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = JX.Primary, contentColor = JX.OnPrimary)) {
         if (icon != null) { Icon(icon, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)) }
         Text(text, fontWeight = FontWeight.SemiBold)
     }
 }
 
 @Composable
-fun GhostButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, color: Color = JX.Cyan, onClick: () -> Unit) {
+fun GhostButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, color: Color = JX.Primary, onClick: () -> Unit) {
     OutlinedButton(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = RoundedCornerShape(14.dp), border = androidx.compose.foundation.BorderStroke(1.dp, color.copy(alpha = 0.6f))) {
         Text(text, color = color)
     }
@@ -117,7 +117,7 @@ fun Orb(size: Dp, active: Boolean, level: Float = 0f, color: Color = JX.Cyan) {
         val s = pulse + level * 0.25f
         drawCircle(Brush.radialGradient(listOf(color.copy(alpha = 0.55f), color.copy(alpha = 0.05f), Color.Transparent), c, r), r)
         drawCircle(color.copy(alpha = 0.9f), r * 0.28f * s, c)
-        drawCircle(Color.White.copy(alpha = 0.7f), r * 0.12f * s, c)
+        drawCircle((if (JX.isDark) Color.White else JX.Navy).copy(alpha = 0.7f), r * 0.12f * s, c)
         for (i in 0..2) {
             val rr = r * (0.48f + i * 0.14f)
             drawArc(color.copy(alpha = 0.8f - i * 0.2f), rot * (if (i % 2 == 0) 1 else -1) + i * 40, 250f - i * 50, false, Offset(c.x - rr, c.y - rr), androidx.compose.ui.geometry.Size(rr * 2, rr * 2), style = Stroke(width = 3f + (2 - i)))
@@ -128,7 +128,7 @@ fun Orb(size: Dp, active: Boolean, level: Float = 0f, color: Color = JX.Cyan) {
 @Composable
 fun ConfirmDialog(title: String, text: String, confirm: String = "Confirm", danger: Boolean = false, onDismiss: () -> Unit, onConfirm: () -> Unit) {
     AlertDialog(onDismissRequest = onDismiss, containerColor = JX.Card2, title = { Text(title) }, text = { Text(text) },
-        confirmButton = { TextButton(onClick = onConfirm) { Text(confirm, color = if (danger) JX.Red else JX.Cyan) } },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(confirm, color = if (danger) JX.Red else JX.Primary) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel", color = JX.Muted) } })
 }
 

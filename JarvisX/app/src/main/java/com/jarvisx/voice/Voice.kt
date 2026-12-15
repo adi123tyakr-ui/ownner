@@ -55,10 +55,10 @@ class VoiceController @Inject constructor(@ApplicationContext private val ctx: C
 
     fun voices(): List<Voice> = try { tts?.voices?.filter { it.locale.language in setOf("en", "hi") && !it.isNetworkConnectionRequired }?.sortedBy { it.name } ?: emptyList() } catch (e: Exception) { emptyList() }
 
-    suspend fun speak(text: String, lang: String? = null) {
+    suspend fun speak(text: String, lang: String? = null, rate: Float? = null) {
         val t = tts ?: return
         if (!ttsReady) return
-        t.setSpeechRate(settings.get(Settings.TTS_RATE, 1.0f))
+        t.setSpeechRate(rate ?: settings.get(Settings.TTS_RATE, 1.0f))
         t.setPitch(settings.get(Settings.TTS_PITCH, 1.0f))
         val vName = settings.get(Settings.TTS_VOICE, "")
         val v = voices().firstOrNull { it.name == vName }

@@ -28,18 +28,21 @@ class EnglishTutor @Inject constructor(
     private val llm: com.jarvisx.ai.LlmEngine,
     private val db: AppDatabase,
     private val settings: Settings,
+    private val learning: LearningRepo,
 ) {
     /** Testable core with an injectable generator. */
     internal var generator: TextGenerator = llm
 
     suspend fun level() = settings.get(Settings.ENGLISH_LEVEL, "Beginner")
 
-    fun systemPrompt(mode: ConversationMode, level: String) = """
-        You are Jarvis, a friendly English-speaking partner for an Indian learner at $level level.
-        Situation: ${mode.scenario}.
-        Rules: reply in natural, simple English suited to the level (short sentences for Beginner).
-        Keep replies to 1-3 sentences, then ask ONE interesting follow-up question. Do not repeat earlier questions.
-        Be warm and encouraging. Do not correct grammar in your reply; corrections are shown separately.
+    fun systemPrompt(mode: ConversationMode, level: String, hindi: Boolean = false) = """
+        You are Jarvis, a friendly, patient English teacher and speaking partner for an Indian learner at $level level.
+        Situation: ${mode.scenario}. Stay in this role.
+        Rules: reply in natural English suited to the level (very short, simple sentences for Beginner and Elementary;
+        richer vocabulary for Intermediate and Advanced). Keep replies to 1-3 sentences, then ask ONE follow-up question
+        that fits the level. Do not repeat earlier questions. Be warm and encouraging, never embarrassing.
+        Do not correct grammar in your reply; corrections are shown separately by the app.
+        ${if (hindi) "If the learner seems confused or asks, add one short explanation in simple Hinglish." else "Answer in English only unless the learner asks for Hindi."}
         Never ask for passwords, OTPs or personal identity numbers.
     """.trimIndent()
 
@@ -65,8 +68,10 @@ class EnglishTutor @Inject constructor(
         val issues = if (spoken) raw.issues.filter { it.category != "Punctuation" && it.category != "Capitalisation" } else raw.issues
         val result = raw.copy(issues = issues)
         emit(TutorEvent.Correction(result))
-        for (i in issues) if (i.category != "Punctuation" && i.category != "Capitalisation")
-            db.english().addMistake(Mistake(wrong = i.wrong, right = i.right, rule = i.explanation, category = i.category))
+        if (issues.any { it.category != "Punctuation" && it.category != "Capitalisation" }) {
+            val main = issues.first { it.category != "Punctuation" && it.category != "Capitalisation" }
+            learning.saveMistake(result.original, result.corrected, main.explanation, if (spoken) "Speaking" else main.category)
+        }
         recordDay(sentences = 1, corrections = issues.size)
         db.chat().insert(ChatMessage(conversation = conv, role = "user", text = userText))
 
@@ -77,7 +82,7 @@ class EnglishTutor @Inject constructor(
             emit(TutorEvent.NoModel(fb)); return@flow
         }
         val history = db.chat().last(conv, 12).asReversed()
-        val turns = listOf(Turn("system", systemPrompt(mode, level()))) + history.map { Turn(it.role, it.text) }
+        val turns = listOf(Turn("system", systemPrompt(mode, level(), settings.get(Settings.HINDI_HELP, false)))) + history.map { Turn(it.role, it.text) }
         val sb = StringBuilder()
         try {
             generator.generate(turns).collect { sb.append(it); emit(TutorEvent.Token(it)) }

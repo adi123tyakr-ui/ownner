@@ -30,6 +30,7 @@ data class Mistake(
     val category: String,
     val time: Long = System.currentTimeMillis(),
     val reviewed: Int = 0,
+    @ColumnInfo(defaultValue = "1") val count: Int = 1,
 )
 
 @Serializable @Entity(tableName = "vocab")
@@ -38,6 +39,24 @@ data class VocabProgress(
     val correct: Int = 0,
     val wrong: Int = 0,
     val lastSeen: Long = 0,
+    /** Leitner box 0-5 for spaced repetition; [due] is the epoch day the word should be reviewed. */
+    @ColumnInfo(defaultValue = "0") val box: Int = 0,
+    @ColumnInfo(defaultValue = "0") val due: Long = 0,
+    @ColumnInfo(defaultValue = "0") val favorite: Boolean = false,
+)
+
+/** One finished learning activity. Progress, XP, streaks and achievements are all computed from these rows. */
+@Serializable @Entity(tableName = "learn_events", indices = [Index("day"), Index("kind")])
+data class LearnEvent(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val kind: String,    // lesson | vocab | grammar | speak | listen | write | chat | roleplay | placement | mistakes
+    val ref: String,     // lesson id, topic id, word …
+    val correct: Int,
+    val total: Int,
+    val xp: Int,
+    val seconds: Int,
+    val day: String,     // yyyy-MM-dd
+    val time: Long = System.currentTimeMillis(),
 )
 
 @Serializable @Entity(tableName = "activity")
@@ -118,6 +137,17 @@ data class ConversationInfo(val conversation: String, val n: Int, val last: Long
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertDays(l: List<PracticeDay>)
 }
 
+@Dao interface LearnDao {
+    @Insert suspend fun insert(e: LearnEvent)
+    @Query("SELECT * FROM learn_events ORDER BY time") fun flow(): Flow<List<LearnEvent>>
+    @Query("SELECT * FROM learn_events") suspend fun all(): List<LearnEvent>
+    @Query("DELETE FROM learn_events") suspend fun clear()
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertAll(l: List<LearnEvent>)
+    @Query("SELECT * FROM vocab WHERE due <= :today ORDER BY due, box LIMIT :n") suspend fun dueVocab(today: Long, n: Int): List<VocabProgress>
+    @Query("SELECT * FROM mistakes WHERE wrong = :w AND `right` = :r LIMIT 1") suspend fun findMistake(w: String, r: String): Mistake?
+    @Query("SELECT * FROM mistakes ORDER BY reviewed, count DESC, time DESC LIMIT :n") suspend fun mistakesToPractise(n: Int): List<Mistake>
+}
+
 @Dao interface ActivityDao {
     @Query("SELECT * FROM activity ORDER BY id DESC LIMIT 500") fun flow(): Flow<List<ActivityEntry>>
     @Query("SELECT * FROM activity WHERE category = :c ORDER BY id DESC LIMIT 300") fun byCategory(c: String): Flow<List<ActivityEntry>>
@@ -136,8 +166,8 @@ data class ConversationInfo(val conversation: String, val n: Int, val last: Long
 }
 
 @Database(
-    entities = [ChatMessage::class, Memory::class, Mistake::class, VocabProgress::class, ActivityEntry::class, VaultItem::class, PracticeDay::class],
-    version = 1, exportSchema = false,
+    entities = [ChatMessage::class, Memory::class, Mistake::class, VocabProgress::class, ActivityEntry::class, VaultItem::class, PracticeDay::class, LearnEvent::class],
+    version = 2, exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun chat(): ChatDao
@@ -145,4 +175,18 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun english(): EnglishDao
     abstract fun activity(): ActivityDao
     abstract fun vault(): VaultDao
+    abstract fun learn(): LearnDao
+}
+
+/** v1 → v2: learning events table, spaced-repetition columns and mistake repeat counts. Existing data is kept. */
+val MIGRATION_1_2 = object : androidx.room.migration.Migration(1, 2) {
+    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `learn_events` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `kind` TEXT NOT NULL, `ref` TEXT NOT NULL, `correct` INTEGER NOT NULL, `total` INTEGER NOT NULL, `xp` INTEGER NOT NULL, `seconds` INTEGER NOT NULL, `day` TEXT NOT NULL, `time` INTEGER NOT NULL)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_learn_events_day` ON `learn_events` (`day`)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_learn_events_kind` ON `learn_events` (`kind`)")
+        db.execSQL("ALTER TABLE `vocab` ADD COLUMN `box` INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("ALTER TABLE `vocab` ADD COLUMN `due` INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("ALTER TABLE `vocab` ADD COLUMN `favorite` INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("ALTER TABLE `mistakes` ADD COLUMN `count` INTEGER NOT NULL DEFAULT 1")
+    }
 }

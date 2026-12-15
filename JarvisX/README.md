@@ -47,7 +47,7 @@ Then run `./gradlew assembleRelease`.
 ## Install and first run
 
 1. Copy `jarvisx-release.apk` to the phone and allow installs from your file manager.
-   SHA-256 of the APK file is in the release notes; the signer certificate SHA-256 is `3bd493174a8077de87b610094b75655d16c9d9c8e24f0c4e3aec91308361b613`.
+   APK SHA-256: `26bcf68e855a9df98074097751e71bb08fb4a20bffdccd385a1f2773bb4d6661`; signer certificate SHA-256 is `3bd493174a8077de87b610094b75655d16c9d9c8e24f0c4e3aec91308361b613`.
 2. Set a PIN. You can also turn on fingerprint later in Settings.
 3. Go to **AI Models**. The app recommends a model for your RAM. **Qwen2.5 1.5B** suits most 6–8 GB phones. Download it over Wi-Fi (about 1 GB).
 4. Turn on only the capabilities you need in the **Access Control Center**.

@@ -17,7 +17,7 @@ if [ ! -f "$KS" ]; then
 fi
 rm -rf build; mkdir -p build/cls
 aapt package -f -M AndroidManifest.xml -I "$AJ" --min-sdk-version 23 --target-sdk-version 34 \
-  --version-code 3 --version-name 1.2.0 -F build/unsigned.apk
+  --version-code 4 --version-name 1.3.0 -F build/unsigned.apk
 javac --release 8 -nowarn -encoding UTF-8 -cp "$AJ" -d build/cls src/com/cleanguard/app/*.java 2>&1 | grep -v '^Note\|warning: \[options\]' || true
 dalvik-exchange --dex --min-sdk-version=23 --output=build/classes.dex build/cls
 (cd build && zip -q -X unsigned.apk classes.dex)

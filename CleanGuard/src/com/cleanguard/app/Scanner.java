@@ -58,6 +58,12 @@ final class Scanner {
         return s;
     }
 
+    static Set<String> trusted(Context c) {
+        Set<String> t = new HashSet<>();
+        for (String l : Defs.prefs(c).getString("trusted", "").split("\\n")) if (!l.trim().isEmpty()) t.add(l.trim());
+        return t;
+    }
+
     static String installer(PackageManager pm, String pkg) {
         try {
             if (Build.VERSION.SDK_INT >= 30) return pm.getInstallSourceInfo(pkg).getInstallingPackageName();
@@ -96,7 +102,7 @@ final class Scanner {
     /** Scans installed user apps. Returns findings sorted by risk (highest first). */
     static List<Finding> scanApps(Context c, int[] outCounts) {
         PackageManager pm = c.getPackageManager();
-        Set<String> acc = accessibilityPackages(c), adm = adminPackages(c), bad = blocklist(c);
+        Set<String> acc = accessibilityPackages(c), adm = adminPackages(c), bad = blocklist(c), trust = trusted(c);
         List<Finding> out = new ArrayList<>();
         int total = 0;
         for (PackageInfo pi : pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)) {
@@ -104,7 +110,7 @@ final class Scanner {
             if (ai == null || pi.packageName.equals(c.getPackageName())) continue;
             boolean system = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0
                     && (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0;
-            if (system) continue;
+            if (system || trust.contains(pi.packageName)) continue;
             total++;
             String ins = installer(pm, pi.packageName);
             boolean side = ins == null || !STORES.contains(ins);

@@ -20,3 +20,7 @@ Build: `apt install aapt apksigner zipalign dalvik-exchange` then `./build.sh` (
 ## v1.2
 
 Quarantine (move flagged files into the app instead of deleting; restore or delete later), scan history, old-downloads cleaner (90+ days), app details with APK and signer SHA-256, battery and phone-health card, and extra device checks (root/custom ROM signs, VPN/Wi-Fi/mobile data, proxy, Private DNS).
+
+## v1.3
+
+Share-to-CleanGuard link check (share a link from WhatsApp/SMS/browser straight into the checker), new-app alert on open (flags risky apps installed since your last visit), weekly background scan with a notification only when something risky is found (Settings), "I trust this app" ignore list, check a single file by picking it (SHA-256 vs threat lists, EICAR, optional VirusTotal), and save/share a full text report.

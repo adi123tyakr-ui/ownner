@@ -2,6 +2,8 @@ package com.cleanguard.app;
 
 import android.app.Activity;
 import android.app.ActivityManager;
+import android.database.Cursor;
+import android.provider.OpenableColumns;
 import android.content.IntentFilter;
 import android.os.BatteryManager;
 import android.app.AlertDialog;
@@ -68,6 +70,8 @@ public class MainActivity extends Activity {
     private FileIndex idx;
     private Runnable afterStorage;
     private volatile FileIndex building;
+    private List<Finding> lastApps, lastFiles;
+    private String newAppsMsg;
 
     // ------------------------------------------------------------------ lifecycle
     @Override
@@ -102,10 +106,64 @@ public class MainActivity extends Activity {
         setContentView(root);
         root.requestApplyInsets();
         UpdateJob.schedule(this);
+        handleIntent(getIntent());
+        checkNewApps();
         if (prefs.getBoolean("auto", true) && Defs.stale(this)) {
             bg.execute(new Runnable() { public void run() { try { Defs.update(MainActivity.this); } catch (Throwable ignored) { } } });
         }
         push("CleanGuard", new Runnable() { public void run() { home(); } });
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        handleIntent(i);
+    }
+
+    void handleIntent(Intent i) {
+        if (i == null || !Intent.ACTION_SEND.equals(i.getAction())) return;
+        String t = i.getStringExtra(Intent.EXTRA_TEXT);
+        if (t == null || t.trim().isEmpty()) return;
+        java.util.regex.Matcher mt = java.util.regex.Pattern.compile("(?i)https?://\\S+").matcher(t);
+        final String link = mt.find() ? mt.group() : t.trim();
+        push("Link checker", new Runnable() { public void run() { linkCheck(link); } });
+    }
+
+    /** Compares installed apps with the list from the last visit and flags new risky ones. */
+    void checkNewApps() {
+        bg.execute(new Runnable() {
+            public void run() {
+                try {
+                    PackageManager pm = getPackageManager();
+                    java.util.Set<String> now = new java.util.HashSet<>();
+                    for (PackageInfo pi : pm.getInstalledPackages(0)) {
+                        ApplicationInfo ai = pi.applicationInfo;
+                        if (ai != null && (ai.flags & ApplicationInfo.FLAG_SYSTEM) == 0) now.add(pi.packageName);
+                    }
+                    String old = prefs.getString("pkgs", "");
+                    prefs.edit().putString("pkgs", Scanner.join(new ArrayList<>(now)).replace(" • ", "\n")).apply();
+                    if (old.isEmpty()) return;
+                    java.util.Set<String> before = new java.util.HashSet<>(java.util.Arrays.asList(old.split("\\n")));
+                    List<String> fresh = new ArrayList<>();
+                    for (String p : now) if (!before.contains(p)) fresh.add(p);
+                    if (fresh.isEmpty()) return;
+                    List<Finding> l = Scanner.scanApps(MainActivity.this, null);
+                    StringBuilder sb = new StringBuilder("New app(s) since your last visit: ");
+                    int flagged = 0;
+                    for (String p : fresh) {
+                        String label = p;
+                        try { label = String.valueOf(pm.getApplicationLabel(pm.getApplicationInfo(p, 0))); } catch (Exception ignored) { }
+                        boolean bad = false;
+                        for (Finding f : l) if (p.equals(f.pkg)) bad = true;
+                        if (bad) flagged++;
+                        sb.append(label).append(bad ? " (⚠ risky)" : "").append(", ");
+                    }
+                    final String msg = sb.toString().replaceAll(", $", "") + (flagged > 0 ? "\nOpen 'Scan apps' to review." : "\nNothing risky found.");
+                    ui.post(new Runnable() { public void run() { newAppsMsg = msg; if (stack.size() == 1) render("CleanGuard", new Runnable() { public void run() { home(); } }); } });
+                } catch (Throwable ignored) { }
+            }
+        });
     }
 
     @Override
@@ -284,6 +342,11 @@ public class MainActivity extends Activity {
             s.addView(tv(l[0] + " high, " + l[1] + " medium, " + l[2] + " low findings\nLast scan: " + new Date(prefs.getLong("time", 0)), 13, MUTED, false));
         }
         body.addView(s);
+        if (newAppsMsg != null) {
+            LinearLayout nb = card();
+            nb.addView(tv(newAppsMsg, 13, newAppsMsg.contains("risky)") ? ORANGE : GREEN, false));
+            body.addView(nb);
+        }
         body.addView(btn("⚡  Full scan (apps + files + device)", PRIMARY, new View.OnClickListener() { public void onClick(View v) { push("Full scan", new Runnable() { public void run() { fullScan(); } }); } }));
         addMenu("🛡  Scan apps for risky behaviour", "Apps", new Runnable() { public void run() { appScan(); } });
         addMenu("🦠  Scan files & APKs", "File scan", new Runnable() { public void run() { fileScan(); } });
@@ -292,7 +355,8 @@ public class MainActivity extends Activity {
         addMenu("🐘  Large files", "Large files", new Runnable() { public void run() { bigFiles(); } });
         addMenu("📲  App manager", "App manager", new Runnable() { public void run() { appManager(); } });
         addMenu("🔐  Device security check", "Device security", new Runnable() { public void run() { device(); } });
-        addMenu("🔗  Link checker (phishing)", "Link checker", new Runnable() { public void run() { linkCheck(); } });
+        addMenu("📄  Check a single file", "Check a file", new Runnable() { public void run() { pickFile(); } });
+        addMenu("🔗  Link checker (phishing)", "Link checker", new Runnable() { public void run() { linkCheck(null); } });
         addMenu("🔑  Permission manager", "Permissions", new Runnable() { public void run() { permissions(); } });
         addMenu("💤  Unused apps", "Unused apps", new Runnable() { public void run() { unused(); } });
         addMenu("📥  Old downloads (90+ days)", "Old downloads", new Runnable() { public void run() { oldDownloads(); } });
@@ -328,6 +392,13 @@ public class MainActivity extends Activity {
         }
         if (appActions && f.pkg != null) {
             final String pkg = f.pkg;
+            if (f.level > Finding.OK) c.addView(btn("I trust this app (ignore)", CARD, new View.OnClickListener() {
+                public void onClick(View v) {
+                    String t = prefs.getString("trusted", "");
+                    prefs.edit().putString("trusted", t + pkg + "\n").apply();
+                    toast("Will be ignored in future scans. Undo in Settings.");
+                }
+            }));
             c.addView(btn("Details & fingerprint", CARD, new View.OnClickListener() {
                 public void onClick(View v) { appDetails(pkg); }
             }));
@@ -759,6 +830,9 @@ public class MainActivity extends Activity {
                 addMenu("See risky apps", "Apps", new Runnable() { public void run() { appScan(); } });
                 addMenu("See file results", "File scan", new Runnable() { public void run() { fileScan(); } });
                 addMenu("Clean junk", "Junk cleaner", new Runnable() { public void run() { junk(); } });
+                body.addView(btn("Save report to Downloads", PRIMARY, new View.OnClickListener() {
+                    public void onClick(View v) { saveReport(); }
+                }));
                 body.addView(btn("Share report", PRIMARY, new View.OnClickListener() {
                     public void onClick(View v) {
                         Intent i = new Intent(Intent.ACTION_SEND);
@@ -772,6 +846,8 @@ public class MainActivity extends Activity {
     }
 
     void saveScan(List<Finding> a, List<Finding> f) {
+        if (a != null) lastApps = a;
+        if (f != null) lastFiles = f;
         int h = prefs.getInt("high_a", 0), m = prefs.getInt("med_a", 0), lo = prefs.getInt("low_a", 0);
         int h2 = prefs.getInt("high_f", 0), m2 = prefs.getInt("med_f", 0), lo2 = prefs.getInt("low_f", 0);
         SharedPreferences.Editor e = prefs.edit();
@@ -788,7 +864,7 @@ public class MainActivity extends Activity {
 
 
     // ------------------------------------------------------------------ link checker
-    void linkCheck() {
+    void linkCheck(String prefill) {
         LinearLayout c = card();
         c.addView(tv("Paste a link (SMS, WhatsApp, e-mail) to check it for phishing signs.", 13, MUTED, false));
         final EditText in = new EditText(this);
@@ -799,7 +875,7 @@ public class MainActivity extends Activity {
         c.addView(in);
         final LinearLayout res = new LinearLayout(this);
         res.setOrientation(LinearLayout.VERTICAL);
-        c.addView(btn("Check link", PRIMARY, new View.OnClickListener() {
+        final View.OnClickListener doCheck = new View.OnClickListener() {
             public void onClick(View v) {
                 res.removeAllViews();
                 String t = in.getText().toString().trim();
@@ -809,8 +885,10 @@ public class MainActivity extends Activity {
                 res.addView(tv(levelName(lvl[0]), 18, levelColor(lvl[0]), true));
                 res.addView(tv(why.isEmpty() ? "No phishing signs found. This is a quick local check, so stay careful with links that ask for passwords, OTP or money." : "• " + Scanner.join(why).replace(" • ", "\n• "), 13, MUTED, false));
             }
-        }));
+        };
+        c.addView(btn("Check link", PRIMARY, doCheck));
         c.addView(res);
+        if (prefill != null) { in.setText(prefill); doCheck.onClick(null); }
         body.addView(c);
     }
 
@@ -954,7 +1032,30 @@ public class MainActivity extends Activity {
             public void onCheckedChanged(CompoundButton b, boolean on) { prefs.edit().putBoolean("auto", on).apply(); }
         });
         c.addView(auto);
+        CheckBox bgs = new CheckBox(this);
+        bgs.setText("Weekly background scan + alert if something risky is found");
+        bgs.setTextColor(TEXT);
+        bgs.setChecked(prefs.getBoolean("bgscan", false));
+        bgs.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(CompoundButton b, boolean on) {
+                prefs.edit().putBoolean("bgscan", on).apply();
+                ScanJob.set(MainActivity.this, on);
+                if (on && Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 9);
+            }
+        });
+        c.addView(bgs);
         body.addView(c);
+
+        String tr = prefs.getString("trusted", "").trim();
+        if (!tr.isEmpty()) {
+            LinearLayout tc = card();
+            tc.addView(tv("Trusted apps (ignored by scans)", 15, TEXT, true));
+            tc.addView(tv(tr, 12, MUTED, false));
+            tc.addView(btn("Clear trusted list", CARD, new View.OnClickListener() {
+                public void onClick(View v) { prefs.edit().remove("trusted").apply(); render("Settings", new Runnable() { public void run() { settings(); } }); }
+            }));
+            body.addView(tc);
+        }
 
         LinearLayout f = card();
         f.addView(tv("Your own hash lists (https links, one per line)", 15, TEXT, true));
@@ -1122,6 +1223,92 @@ public class MainActivity extends Activity {
                 out[0] = sb.toString();
                 ui.post(new Runnable() { public void run() {
                     new AlertDialog.Builder(MainActivity.this).setTitle("App details").setMessage(out[0]).setPositiveButton("OK", null).show();
+                } });
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------ v1.3 screens
+    String buildReport() {
+        StringBuilder sb = new StringBuilder("CleanGuard report\n" + new Date() + "\n" + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE + "\n\n");
+        sb.append("== Apps ==\n");
+        if (lastApps == null || lastApps.isEmpty()) sb.append("No risky apps found (or not scanned).\n");
+        else for (Finding f : lastApps) sb.append("[").append(levelName(f.level)).append("] ").append(f.title).append(" (").append(f.pkg).append(")\n   ").append(f.detail).append("\n");
+        sb.append("\n== Files ==\n");
+        if (lastFiles == null || lastFiles.isEmpty()) sb.append("Nothing suspicious (or not scanned).\n");
+        else for (Finding f : lastFiles) sb.append("[").append(levelName(f.level)).append("] ").append(f.title).append("\n   ").append(f.detail.replace("\n", "\n   ")).append("\n");
+        sb.append("\n== Device ==\n");
+        for (Finding f : Scanner.deviceCheck(this)) sb.append("[").append(levelName(f.level)).append("] ").append(f.title).append(": ").append(f.detail).append("\n");
+        return sb.toString();
+    }
+
+    void saveReport() {
+        try {
+            File out = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "CleanGuard-report-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.US).format(new Date()) + ".txt");
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(out)) { o.write(buildReport().getBytes("UTF-8")); }
+            toast("Saved: " + out.getAbsolutePath());
+        } catch (Exception e) { toast("Could not save: " + e.getMessage()); }
+    }
+
+    void pickFile() {
+        LinearLayout c = card();
+        c.addView(tv("Pick any file (APK, document, download). CleanGuard computes its SHA-256 on the phone and checks it against your threat lists and the EICAR test string.", 13, MUTED, false));
+        c.addView(btn("Choose file", PRIMARY, new View.OnClickListener() {
+            public void onClick(View v) {
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.setType("*/*");
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                startActivityForResult(Intent.createChooser(i, "Choose a file"), 55);
+            }
+        }));
+        body.addView(c);
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != 55 || res != RESULT_OK || data == null || data.getData() == null) return;
+        final Uri u = data.getData();
+        toast("Checking file…");
+        bg.execute(new Runnable() {
+            public void run() {
+                String name = "file";
+                long size = -1;
+                try (Cursor cu = getContentResolver().query(u, null, null, null, null)) {
+                    if (cu != null && cu.moveToFirst()) {
+                        int ni = cu.getColumnIndex(OpenableColumns.DISPLAY_NAME), si = cu.getColumnIndex(OpenableColumns.SIZE);
+                        if (ni >= 0) name = cu.getString(ni);
+                        if (si >= 0) size = cu.getLong(si);
+                    }
+                } catch (Exception ignored) { }
+                String msg, sha = "";
+                try (java.io.InputStream in = getContentResolver().openInputStream(u)) {
+                    java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+                    byte[] b = new byte[65536];
+                    int n;
+                    boolean first = true, eicar = false;
+                    while ((n = in.read(b)) > 0) {
+                        md.update(b, 0, n);
+                        if (first) { eicar = new String(b, 0, Math.min(n, 256), "ISO-8859-1").contains(Scanner.EICAR); first = false; }
+                    }
+                    sha = Util.hex(md.digest());
+                    boolean bad = Scanner.blocklist(MainActivity.this).contains(sha);
+                    msg = name + (size >= 0 ? " (" + Util.size(size) + ")" : "") + "\n\n" + (bad ? "⚠ HIGH RISK: this hash is on your threat lists." : eicar ? "⚠ EICAR antivirus TEST file (harmless)." : "✓ Not on your threat lists.\n(That is not proof it is safe; a hash list only knows files it has seen.)") + "\n\nSHA-256:\n" + sha;
+                } catch (Exception e) { msg = "Could not read the file: " + e.getMessage(); }
+                final String fm = msg, fsha = sha;
+                ui.post(new Runnable() { public void run() {
+                    AlertDialog.Builder d = new AlertDialog.Builder(MainActivity.this).setTitle("File check").setMessage(fm).setPositiveButton("OK", null);
+                    if (!fsha.isEmpty() && !prefs.getString("vt_key", "").isEmpty()) d.setNeutralButton("VirusTotal", new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface x, int w) {
+                            bg.execute(new Runnable() { public void run() {
+                                String r;
+                                try { r = Net.virusTotal(fsha, prefs.getString("vt_key", "")); } catch (Exception e) { r = "Lookup failed: " + e.getMessage(); }
+                                final String rr = r;
+                                ui.post(new Runnable() { public void run() { new AlertDialog.Builder(MainActivity.this).setTitle("VirusTotal").setMessage(rr).setPositiveButton("OK", null).show(); } });
+                            } });
+                        }
+                    });
+                    d.show();
                 } });
             }
         });

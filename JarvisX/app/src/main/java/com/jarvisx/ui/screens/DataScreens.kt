@@ -338,6 +338,7 @@ fun CallsScreen(hub: Hub, back: () -> Unit) {
 @Composable
 fun NotificationsScreen(hub: Hub, back: () -> Unit) {
     val ctx = LocalContext.current
+    val full = com.jarvisx.tools.PhoneFeatures.direct
     val items by hub.notifications.items.collectAsState()
     val connected by hub.notifications.connected.collectAsState()
     val allowed by hub.settings.flow(Settings.NOTIF_APPS, emptySet()).collectAsState(emptySet())
@@ -347,29 +348,38 @@ fun NotificationsScreen(hub: Hub, back: () -> Unit) {
     val focusOn by hub.settings.flow(Settings.FOCUS_ON, false).collectAsState(false)
     val focusUntil by hub.settings.flow(Settings.FOCUS_UNTIL, 0L).collectAsState(0L)
     val blockedCount by hub.focus.blockedCount.collectAsState()
-    val enabledListeners = android.provider.Settings.Secure.getString(ctx.contentResolver, "enabled_notification_listeners") ?: ""
-    val granted = enabledListeners.contains(ComponentName(ctx, JarvisNotificationListener::class.java).flattenToString())
+    var refresh by remember { mutableIntStateOf(0) }
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(owner) { val o = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) refresh++ }; owner.lifecycle.addObserver(o); onDispose { owner.lifecycle.removeObserver(o) } }
+    val granted = remember(refresh) { if (full) hub.focus.listenerGranted() else hub.focus.dndGranted() }
     val apps = remember { ctx.packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0).map { it.activityInfo.packageName to it.loadLabel(ctx.packageManager).toString() }.distinctBy { it.first }.sortedBy { it.second.lowercase() } }
-    Screen("Notifications", back) {
+    val setFocus: (Boolean, Int?) -> Unit = { on, mins -> if (on && !granted) { hub.say(if (full) "Grant notification access first" else "Allow Do Not Disturb access for Jarvis X"); ctx.startActivity(Intent(hub.focus.accessSettingsAction())) } else hub.launch { hub.focus.set(on, mins) } }
+    Screen(if (full) "Notifications" else "Focus Mode", back) {
         item { JCard {
-            KV("Android notification access", if (granted) "Granted" else "Not granted"); KV("Listener", if (connected) "Connected" else "Not connected")
-            GhostButton(if (granted) "Revoke in Android settings" else "Grant in Android settings", Modifier.fillMaxWidth()) { ctx.startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
-            Row(verticalAlignment = Alignment.CenterVertically) { Text("Read aloud new notifications", Modifier.weight(1f)); Switch(speak, { v -> hub.launch { hub.settings.set(Settings.NOTIF_SPEAK, v) } }) }
-            Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("Hide message content"); Muted("Only app and title are kept") }; Switch(hide, { v -> hub.launch { hub.settings.set(Settings.NOTIF_HIDE_CONTENT, v) } }) }
-            Muted("Notifications are kept in memory only while Jarvis runs, never saved to disk, and only for apps you tick below. The Notifications switch in Access Control must also be on.")
+            Text("Focus Mode", style = MaterialTheme.typography.titleMedium)
+            Muted(if (full) "While on, notifications from the apps you block below are removed as they arrive. Calls, alarms and other ongoing notifications cannot be blocked by apps."
+                  else "Turns on your phone's Do Not Disturb (priority only), so your own exceptions for calls, alarms and starred contacts still apply. Choose those exceptions in Android's Do Not Disturb settings.")
+            KV(if (full) "Notification access" else "Do Not Disturb access", if (granted) "Granted" else "Not granted")
+            if (!granted) GhostButton("Grant in Android settings", Modifier.fillMaxWidth()) { ctx.startActivity(Intent(hub.focus.accessSettingsAction())) }
+            Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(if (focusOn) "On" + (if (focusUntil > 0) " until ${DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(focusUntil))}" else "") else "Off"); if (full) Muted("Blocked this session: $blockedCount") }
+                Switch(focusOn, { v -> setFocus(v, null) }) }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { listOf(30, 60, 120).forEach { mins -> FilterChip(false, { setFocus(true, mins) }, { Text(if (mins < 60) "$mins min" else "${mins / 60} h") }) } }
         } }
-        item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { PrimaryButton("Read summary", Modifier.weight(1f)) { hub.launch { hub.voice.initTts { }; delay(300); hub.voice.speak(hub.notifications.summary()) } }; GhostButton("Clear", Modifier.weight(1f)) { hub.notifications.clear() } } }
-        items(items) { n -> JCard { Text(n.app, color = JX.Cyan, style = MaterialTheme.typography.labelSmall); Text(n.title, style = MaterialTheme.typography.titleMedium); if (n.text.isNotEmpty()) Text(n.text) } }
-        item { JCard {
-            Text("Focus Mode (notification blocker)", style = MaterialTheme.typography.titleMedium)
-            Muted("While on, notifications from the apps you block below are removed as they arrive. Needs notification access above. Calls, alarms and other ongoing notifications cannot be blocked by apps.")
-            Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(if (focusOn) "On" + (if (focusUntil > 0) " until ${DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(focusUntil))}" else "") else "Off"); Muted("Blocked this session: $blockedCount") }
-                Switch(focusOn, { v -> if (v && !granted) hub.say("Grant notification access first") else hub.launch { hub.focus.set(v, null) } }) }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { listOf(30, 60, 120).forEach { mins -> FilterChip(false, { if (!granted) hub.say("Grant notification access first") else hub.launch { hub.focus.set(true, mins) } }, { Text(if (mins < 60) "$mins min" else "${mins / 60} h") }) } }
-        } }
-        item { SectionTitle("Apps to block in Focus Mode (${blocked.size})") }
-        items(apps, key = { "b_" + it.first }) { (pkg, label) -> Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(pkg in blocked, { c -> hub.launch { hub.settings.set(Settings.NOTIF_BLOCKED, if (c) blocked + pkg else blocked - pkg) } }); Text(label) } }
-        item { SectionTitle("Apps Jarvis may read (${allowed.size})") }
-        items(apps, key = { "r_" + it.first }) { (pkg, label) -> Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(pkg in allowed, { c -> hub.launch { hub.settings.set(Settings.NOTIF_APPS, if (c) allowed + pkg else allowed - pkg) } }); Text(label) } }
+        if (!full) item { Muted("Reading and blocking individual apps' notifications needs Android notification access. Google Play Protect blocks sideloaded apps that request it, so that part is only in the Full build.") }
+        if (full) {
+            item { JCard {
+                KV("Listener", if (connected) "Connected" else "Not connected")
+                GhostButton(if (granted) "Revoke in Android settings" else "Grant in Android settings", Modifier.fillMaxWidth()) { ctx.startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("Read aloud new notifications", Modifier.weight(1f)); Switch(speak, { v -> hub.launch { hub.settings.set(Settings.NOTIF_SPEAK, v) } }) }
+                Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("Hide message content"); Muted("Only app and title are kept") }; Switch(hide, { v -> hub.launch { hub.settings.set(Settings.NOTIF_HIDE_CONTENT, v) } }) }
+                Muted("Notifications are kept in memory only while Jarvis runs, never saved to disk, and only for apps you tick below. The Notifications switch in Access Control must also be on.")
+            } }
+            item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { PrimaryButton("Read summary", Modifier.weight(1f)) { hub.launch { hub.voice.initTts { }; delay(300); hub.voice.speak(hub.notifications.summary()) } }; GhostButton("Clear", Modifier.weight(1f)) { hub.notifications.clear() } } }
+            items(items) { n -> JCard { Text(n.app, color = JX.Cyan, style = MaterialTheme.typography.labelSmall); Text(n.title, style = MaterialTheme.typography.titleMedium); if (n.text.isNotEmpty()) Text(n.text) } }
+            item { SectionTitle("Apps to block in Focus Mode (${blocked.size})") }
+            items(apps, key = { "b_" + it.first }) { (pkg, label) -> Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(pkg in blocked, { c -> hub.launch { hub.settings.set(Settings.NOTIF_BLOCKED, if (c) blocked + pkg else blocked - pkg) } }); Text(label) } }
+            item { SectionTitle("Apps Jarvis may read (${allowed.size})") }
+            items(apps, key = { "r_" + it.first }) { (pkg, label) -> Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(pkg in allowed, { c -> hub.launch { hub.settings.set(Settings.NOTIF_APPS, if (c) allowed + pkg else allowed - pkg) } }); Text(label) } }
+        }
     }
 }

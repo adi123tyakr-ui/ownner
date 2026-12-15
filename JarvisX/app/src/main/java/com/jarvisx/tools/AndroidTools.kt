@@ -172,8 +172,11 @@ class AndroidToolBackend @Inject constructor(
                 focus.set(on, a["minutes"] as Int?)
                 if (!on) "Focus Mode off." else {
                     val n = settingsBlockedCount()
-                    "Focus Mode on" + ((a["minutes"] as Int?)?.let { " for $it minutes" } ?: "") + ". " +
-                        if (n == 0) "No apps are chosen yet: pick them in Notifications → Focus Mode." else "Blocking notifications from $n apps."
+                    "Focus Mode on" + ((a["minutes"] as Int?)?.let { " for $it minutes" } ?: "") + ". " + when {
+                        !PhoneFeatures.direct -> "Do Not Disturb is set to priority only."
+                        n == 0 -> "No apps are chosen yet: pick them in Notifications → Focus Mode."
+                        else -> "Blocking notifications from $n apps."
+                    }
                 }
             }
             "briefing" -> briefing()

@@ -19,7 +19,7 @@ Jarvis X is a privacy-first Android assistant. Its AI model runs **on the phone*
 | Vault | Android Keystore AES-256-GCM encrypted files with an integrity check and PIN re-authentication. |
 | Security | PIN (PBKDF2) plus biometric lock, auto-lock, lockout, FLAG_SECURE, an encrypted database, and checks for root hints, signature, debuggable/ADB, screen lock and patch level. |
 | Tool security | Allowlist of 17 tools, strict argument schema, capability and Android permission check, confirmation for calls and SMS, and an audit log. The model cannot run shell commands or grant permissions. |
-| Focus Mode | Blocks notifications from the apps you choose, either until you turn it off or for 30 min / 1 h / 2 h. Voice: "turn on focus mode for 1 hour". |
+| Focus Mode | Safe build: turns on the phone's Do Not Disturb. Full build: blocks notifications from the apps you choose. Either until you turn it off or for 30 min / 1 h / 2 h. Voice: "turn on focus mode for 1 hour". |
 | To-do | An encrypted to-do list. Voice: "add milk to my list", "what's on my list", "mark milk done". |
 | Quick Tools | Offline calculator ("15% of 2400", "sqrt of 144"), unit converter (length, weight, volume, speed, data, time, temperature) and a daily briefing ("good morning"). |
 | Shortcuts | A Quick Settings tile ("Jarvis") and long-press app icon shortcuts (Talk, To-do, Grammar). The app PIN lock still applies. |
@@ -55,16 +55,18 @@ Then run `./gradlew assembleSafeRelease assembleFullRelease`.
 | Call a contact | Dialer opens with the number already filled in. You press Call. | Calls directly after you confirm. |
 | Send SMS | Messaging app opens with the text already filled in. You press Send. | Sends directly after you confirm. |
 | Answer/end calls, read SMS, announce callers | — | ✓ |
-| SMS/call permissions | **None** | CALL_PHONE, ANSWER_PHONE_CALLS, READ_PHONE_STATE, READ_SMS, SEND_SMS |
+| Focus Mode | Phone's Do Not Disturb (priority only) | Blocks the apps you choose, using notification access |
+| Read notifications aloud / summary | — | ✓ |
+| Sensitive permissions | **None**: no SMS, no call control, no notification access | CALL_PHONE, ANSWER_PHONE_CALLS, READ_PHONE_STATE, READ_SMS, SEND_SMS, notification listener |
 | Google Play Protect | Usually installs normally | May show **"App blocked to protect your device"** |
 
-Play Protect blocks sideloaded apps that ask for SMS and call permissions and are not from the Play Store. This is common for assistant apps. The Safe build drops those permissions, so it should install normally.
+In some countries, including India, Google Play Protect's fraud protection blocks sideloaded apps that request SMS permissions or **notification access**. It shows "App blocked to protect your device" and gives no "Install anyway" button. The Safe build requests none of these, so it should install normally.
 
 If Play Protect still warns you, tap **More details → Install anyway**. Only do this for an APK you downloaded from this repository, and check its SHA-256 first.
 
-SHA-256 (v0.2.0):
-* `jarvisx-safe.apk`: `04d13d8d2073884d6dcc8f8d2b92f1307a7640e66ce573d9be43f4b4d5989dc9`
-* `jarvisx-full.apk`: `6ac02d4a502b38e193a38e336d6a000ec1ac6967635478d67d8b35322000c766`
+SHA-256 (v0.2.1):
+* `jarvisx-safe.apk`: `fda3a5522a4781c4479a2f810814e71fe71f1f4a39a5f4ba877cb13bd3d63eef`
+* `jarvisx-full.apk`: `b66fb7a4b5aae0e9525611566ba754140f4ba078357b12f2028066d3e3854764`
 
 ## Install and first run
 

@@ -65,7 +65,7 @@ object ToolRegistry {
         ToolSpec("calculate", "Calculate a maths expression offline (numbers, + - * / ^, sqrt)", listOf(Param("expression", PType.STRING, maxLen = 100))),
         ToolSpec("convert", "Convert units (length, weight, volume, speed, data, time, temperature)", listOf(Param("value", PType.STRING, maxLen = 20), Param("from", PType.STRING, maxLen = 20), Param("to", PType.STRING, maxLen = 20))),
         ToolSpec("todo", "Manage the user's to-do list", listOf(Param("action", PType.STRING, oneOf = setOf("add", "list", "done", "clear")), Param("text", PType.STRING, required = false, maxLen = 120)), listOf(Capability.MEMORY)),
-        ToolSpec("focus_mode", "Turn Focus Mode (blocks notifications from chosen apps) on or off", listOf(Param("on", PType.BOOL), Param("minutes", PType.INT, required = false, min = 1, max = 1440)), listOf(Capability.NOTIFICATIONS)),
+        ToolSpec("focus_mode", "Turn Focus Mode (blocks notifications from chosen apps) on or off", listOf(Param("on", PType.BOOL), Param("minutes", PType.INT, required = false, min = 1, max = 1440)), if (PhoneFeatures.direct) listOf(Capability.NOTIFICATIONS) else emptyList()),
         ToolSpec("briefing", "Give a short daily briefing: time, battery, to-dos, notifications and word of the day"),
     ).associateBy { it.name }
 

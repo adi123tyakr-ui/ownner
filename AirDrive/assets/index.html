@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AirDrive</title>
+<style nonce="{{NONCE}}">
+:root{--bg:#0e1020;--card:#181b33;--pri:#6c5ce7;--mut:#9aa0b8;--red:#ff5470;--grn:#22d3a6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px system-ui,sans-serif}
+header{position:sticky;top:0;background:#12142a;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5;border-bottom:1px solid #23264a}
+header b{font-size:18px}.sp{flex:1}
+input[type=text]{padding:9px 12px;border-radius:10px;border:1px solid #2b2f55;background:var(--bg);color:#fff;min-width:140px}
+button,.btn{padding:9px 14px;border:0;border-radius:10px;background:var(--pri);color:#fff;cursor:pointer;font-size:14px}
+button.g{background:#252849}button.r{background:var(--red)}button:disabled{opacity:.4;cursor:default}
+main{max-width:980px;margin:0 auto;padding:14px}
+#bc{margin:6px 0 12px;color:var(--mut);word-break:break-all}#bc a{color:#b9b0ff;cursor:pointer;text-decoration:none}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);padding:10px 12px;border-radius:12px;margin-bottom:6px}
+.row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.row .m{color:var(--mut);font-size:12px;white-space:nowrap}.ic{width:26px;text-align:center}
+.row button{padding:6px 9px;font-size:13px}
+#drop{border:2px dashed #3a3f75;border-radius:14px;padding:14px;text-align:center;color:var(--mut);margin-bottom:12px}
+#drop.on{border-color:var(--grn);color:var(--grn)}
+#st{color:var(--mut);font-size:12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#252849;padding:10px 18px;border-radius:12px;display:none;max-width:90vw}
+#mod{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;flex-direction:column;gap:10px}
+#mod img,#mod video{max-width:94vw;max-height:80vh;border-radius:10px}
+@media(max-width:480px){.row .m{display:none}header input[type=text]{flex:1}}
+.pbar{height:4px;background:#252849;border-radius:2px;margin:4px 0}.pbar i{display:block;height:100%;background:var(--grn);width:0}
+</style></head><body>
+<header><b>📂 AirDrive</b><span id="st"></span><span class="sp"></span>
+<input type="text" id="q" placeholder="Search…"><button class="g" id="go">Search</button>
+<button id="up">⬆ Upload</button><button class="g" id="mk">＋ Folder</button><button class="g" id="tr">🗑 Trash</button><button class="g" id="lo">Logout</button>
+<input type="file" id="fi" multiple hidden></header>
+<main><div id="bc"></div><div id="drop">Drop files here to upload (needs "Allow changes" on the phone)</div><div id="prog"></div><div id="list"></div></main>
+<div id="toast"></div><div id="mod"></div>
+<script nonce="{{NONCE}}">
+var CSRF="{{CSRF}}",cur="",canWrite=false;
+function $(i){return document.getElementById(i)}
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},3500)}
+function api(method,url,body,cb,raw){var x=new XMLHttpRequest();x.open(method,url);x.setRequestHeader('X-CSRF',CSRF);
+x.onload=function(){if(x.status==401){location.href='/';return}if(x.status>=400){toast(x.responseText||('Error '+x.status));return}cb&&cb(raw?x.responseText:JSON.parse(x.responseText||'null'))};
+x.onerror=function(){toast('Connection lost')};x.send(body||null)}
+function sz(n){if(n<1024)return n+' B';var u=['KB','MB','GB','TB'],i=-1;do{n/=1024;i++}while(n>=1024&&i<3);return n.toFixed(n<10?1:0)+' '+u[i]}
+function enc(p){return encodeURIComponent(p)}
+function icon(n,d){if(d)return'📁';var e=(n.split('.').pop()||'').toLowerCase();
+if('jpg jpeg png gif webp bmp heic'.split(' ').indexOf(e)>=0)return'🖼';if('mp4 mkv webm mov 3gp avi'.split(' ').indexOf(e)>=0)return'🎬';
+if('mp3 m4a wav ogg flac aac opus'.split(' ').indexOf(e)>=0)return'🎵';if(e=='pdf')return'📕';if('zip rar 7z tar gz'.split(' ').indexOf(e)>=0)return'🗜';if(e=='apk')return'🤖';return'📄'}
+function join(a,b){return a?a+'/'+b:b}
+function crumbs(){var b=$('bc');b.textContent='';var a=document.createElement('a');a.textContent='🏠 Phone';a.onclick=function(){load('')};b.appendChild(a);
+var acc='';cur.split('/').filter(Boolean).forEach(function(s){acc=join(acc,s);var p=acc;b.appendChild(document.createTextNode(' / '));var l=document.createElement('a');l.textContent=s;l.onclick=function(){load(p)};b.appendChild(l)})}
+function btn(t,cls,f){var b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.onclick=function(ev){ev.stopPropagation();f()};return b}
+function render(items,searching){var L=$('list');L.textContent='';
+if(!items.length){var e=document.createElement('div');e.style.color='#9aa0b8';e.textContent=searching?'No results':'Empty folder';L.appendChild(e)}
+items.forEach(function(it){var p=it.path||join(cur,it.name),r=document.createElement('div');r.className='row';
+var i=document.createElement('span');i.className='ic';i.textContent=icon(it.name,it.dir);var n=document.createElement('span');n.className='n';n.textContent=searching?it.path:it.name;
+var m=document.createElement('span');m.className='m';m.textContent=(it.dir?'':sz(it.size)+' · ')+new Date(it.mtime).toLocaleDateString();
+n.onclick=function(){if(it.dir)load(p);else open_(p,it.name)};r.appendChild(i);r.appendChild(n);r.appendChild(m);
+if(it.dir){r.appendChild(btn('⬇ zip','g',function(){location.href='/zip?p='+enc(p)}))}
+else{r.appendChild(btn('⬇','g',function(){location.href='/file?dl=1&p='+enc(p)}));r.appendChild(btn('🔗','g',function(){share(p)}))}
+if(canWrite){r.appendChild(btn('✎','g',function(){var t=prompt('New name',it.name);if(t)api('POST','/api/rename?p='+enc(p)+'&to='+enc(t),null,function(){reload()})}));
+r.appendChild(btn('🗑','r',function(){if(confirm('Delete '+it.name+'? (moved to Trash)'))api('POST','/api/delete?p='+enc(p),null,function(){reload()})}))}
+L.appendChild(r)})}
+function load(p){cur=p;api('GET','/api/list?p='+enc(p),null,function(d){canWrite=d.write;$('st').textContent=sz(d.free)+' free of '+sz(d.total)+(d.write?'':' · read-only');
+$('up').disabled=$('mk').disabled=!d.write;crumbs();render(d.items,false)})}
+function reload(){load(cur)}
+function open_(p,name){var e=(name.split('.').pop()||'').toLowerCase(),u='/file?p='+enc(p),m=$('mod');m.textContent='';var el=null;
+if('jpg jpeg png gif webp bmp'.split(' ').indexOf(e)>=0){el=document.createElement('img')}
+else if('mp4 webm mov 3gp mkv'.split(' ').indexOf(e)>=0){el=document.createElement('video');el.controls=true;el.autoplay=true}
+else if('mp3 m4a wav ogg flac aac opus'.split(' ').indexOf(e)>=0){el=document.createElement('audio');el.controls=true;el.autoplay=true}
+if(!el){location.href='/file?dl=1&p='+enc(p);return}
+el.src=u;m.appendChild(el);var c=btn('Close','',function(){m.style.display='none';m.textContent=''});m.appendChild(c);m.style.display='flex'}
+function share(p){api('POST','/api/share?p='+enc(p),null,function(d){var u=location.origin+d.url;
+if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).catch(function(){});prompt('One-time link (10 min, 1 download):',u)})}
+function upload(files){if(!canWrite){toast('Uploads are off on the phone');return}
+Array.prototype.forEach.call(files,function(f){var bar=document.createElement('div');bar.innerHTML='';var t=document.createElement('div');t.textContent=f.name;
+var pb=document.createElement('div');pb.className='pbar';var i=document.createElement('i');pb.appendChild(i);bar.appendChild(t);bar.appendChild(pb);$('prog').appendChild(bar);
+var x=new XMLHttpRequest();x.open('POST','/api/upload?p='+enc(cur)+'&name='+enc(f.name));x.setRequestHeader('X-CSRF',CSRF);
+x.upload.onprogress=function(e){if(e.lengthComputable)i.style.width=(e.loaded*100/e.total)+'%'};
+x.onload=function(){bar.remove();if(x.status<300){toast('Uploaded '+f.name);reload()}else toast(x.responseText||'Upload failed')};
+x.onerror=function(){bar.remove();toast('Upload failed')};x.send(f)})}
+$('up').onclick=function(){$('fi').click()};$('fi').onchange=function(){upload(this.files);this.value=''};
+$('mk').onclick=function(){var n=prompt('Folder name');if(n)api('POST','/api/mkdir?p='+enc(cur)+'&name='+enc(n),null,function(){reload()})};
+$('tr').onclick=function(){load('.airdrive-trash')};
+$('lo').onclick=function(){api('POST','/logout',null,function(){location.href='/'},true)};
+function doSearch(){var q=$('q').value.trim();if(!q){reload();return}api('GET','/api/search?q='+enc(q),null,function(d){$('bc').textContent='Search: '+q;render(d.items,true)})}
+$('go').onclick=doSearch;$('q').onkeydown=function(e){if(e.key=='Enter')doSearch()};
+var dr=$('drop');['dragenter','dragover'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();dr.classList.add('on')})});
+['dragleave','drop'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();dr.classList.remove('on')})});
+document.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files.length)upload(e.dataTransfer.files)});
+load('');
+</script></body></html>

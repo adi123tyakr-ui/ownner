@@ -63,7 +63,7 @@ class Vault @Inject constructor(
 
     fun open(item: VaultItem): InputStream = crypto.decryptStream(KeystoreCrypto.VAULT_KEY, fileOf(item.id).inputStream().buffered(), item.id.toByteArray())
 
-    suspend fun verify(item: VaultItem): Boolean = try { decryptTo(item, OutputStream.nullOutputStream()); true } catch (e: Exception) { log.log("vault", "Integrity check failed: ${item.name}", false); false }
+    suspend fun verify(item: VaultItem): Boolean = try { decryptTo(item, object : OutputStream() { override fun write(b: Int) {}; override fun write(b: ByteArray, off: Int, len: Int) {} }); true } catch (e: Exception) { log.log("vault", "Integrity check failed: ${item.name}", false); false }
 
     suspend fun export(item: VaultItem, dest: Uri) { ctx.contentResolver.openOutputStream(dest)!!.use { decryptTo(item, it) }; log.log("vault", "Exported ${item.name} from the vault") }
 

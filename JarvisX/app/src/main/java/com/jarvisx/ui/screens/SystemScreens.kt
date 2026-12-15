@@ -51,7 +51,7 @@ fun ModelsScreen(hub: Hub, back: () -> Unit) {
             installed = hub.models.installed()
         }
     }
-    LaunchedEffect(dl?.finished) { installed = hub.models.installed() }
+    LaunchedEffect(dl?.finished) { installed = runCatching { hub.models.installed() }.getOrDefault(emptyList()) }
     Screen("AI Models", back) {
         item {
             JCard {
@@ -125,6 +125,7 @@ fun ModelsScreen(hub: Hub, back: () -> Unit) {
 @Composable
 fun ServerScreen(hub: Hub, back: () -> Unit, go: (String) -> Unit) {
     val st by hub.server.state.collectAsState()
+    val llmNow by hub.llm.state.collectAsState()
     val ctx = LocalContext.current
     var lanAsk by remember { mutableStateOf(false) }
     var tick by remember { mutableIntStateOf(0) }
@@ -150,7 +151,7 @@ fun ServerScreen(hub: Hub, back: () -> Unit, go: (String) -> Unit) {
                     KV("Requests", s.requests.get().toString()); KV("Errors", s.errors.get().toString())
                     KV("Rejected logins", s.authFailures.get().toString()); KV("Open WebSockets", s.activeSockets.get().toString())
                     KV("Clients seen", s.clients.size.toString())
-                    KV("Free RAM", "${hub.models.availRamMb()} MB"); KV("AI", llmLabel(hub.llm.state.value))
+                    KV("Free RAM", "${hub.models.availRamMb()} MB"); KV("AI", llmLabel(llmNow))
                     Text("Access token", color = JX.Muted, style = MaterialTheme.typography.labelSmall)
                     Text(if (showToken) st.token else "•".repeat(24), style = MaterialTheme.typography.labelSmall)
                     Row { TextButton(onClick = { showToken = !showToken }) { Text(if (showToken) "Hide" else "Show") }

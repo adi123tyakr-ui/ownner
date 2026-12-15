@@ -10,6 +10,10 @@ class QuickTile : TileService() {
     override fun onClick() {
         val i = Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_ROUTE, "assistant").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         if (Build.VERSION.SDK_INT >= 34) startActivityAndCollapse(PendingIntent.getActivity(this, 1, i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
-        else @Suppress("DEPRECATION") startActivityAndCollapse(i)
+        else startLegacy(i)
     }
+
+    @android.annotation.SuppressLint("StartActivityAndCollapseDeprecated")
+    @Suppress("DEPRECATION")
+    private fun startLegacy(i: Intent) = startActivityAndCollapse(i)
 }

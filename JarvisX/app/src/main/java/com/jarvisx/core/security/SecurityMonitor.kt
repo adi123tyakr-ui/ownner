@@ -43,7 +43,11 @@ class SecurityMonitor @Inject constructor(
         return hints
     }
 
-    suspend fun run(): List<SecurityCheck> {
+    suspend fun run(): List<SecurityCheck> = try { runChecks() } catch (e: Exception) {
+        listOf(SecurityCheck("Security checks", false, "Could not run all checks on this phone: ${e.javaClass.simpleName}", 1))
+    }
+
+    private suspend fun runChecks(): List<SecurityCheck> {
         val out = mutableListOf<SecurityCheck>()
         val root = rootHints()
         out += SecurityCheck("Root / tampering signs", root.isEmpty(), if (root.isEmpty()) "No common root signs found (this cannot prove the phone is clean)" else root.joinToString("; "), 3)
@@ -58,7 +62,7 @@ class SecurityMonitor @Inject constructor(
         val debuggable = (ctx.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
         out += SecurityCheck("Release build", !debuggable, if (debuggable) "Debug build: use the signed release APK for real use" else "Not debuggable", 2)
 
-        val adb = SysSettings.Global.getInt(ctx.contentResolver, SysSettings.Global.ADB_ENABLED, 0) == 1
+        val adb = runCatching { SysSettings.Global.getInt(ctx.contentResolver, SysSettings.Global.ADB_ENABLED, 0) == 1 }.getOrDefault(false)
         out += SecurityCheck("USB debugging", !adb, if (adb) "USB debugging is ON: anyone with your unlocked phone and a cable can read app data on some builds" else "Off", 2)
 
         val km = ctx.getSystemService(android.app.KeyguardManager::class.java)
@@ -69,8 +73,6 @@ class SecurityMonitor @Inject constructor(
 
         out += SecurityCheck("App PIN", settings.get(Settings.PIN_HASH, "").isNotEmpty(), "Jarvis lock is required for vault, backups and settings", 2)
 
-        val unknownSources = ctx.packageManager.canRequestPackageInstalls()
-        out += SecurityCheck("Install unknown apps", !unknownSources, if (unknownSources) "Jarvis is allowed to install apps (not needed; you can turn it off)" else "Not allowed", 1)
 
         // Configuration change detection: hash of app-level capabilities.
         val p = settings.data.first()

@@ -76,7 +76,7 @@ class EnglishTutor @Inject constructor(
             db.chat().insert(ChatMessage(conversation = conv, role = "assistant", text = fb))
             emit(TutorEvent.NoModel(fb)); return@flow
         }
-        val history = db.chat().last(conv, 12).reversed()
+        val history = db.chat().last(conv, 12).asReversed()
         val turns = listOf(Turn("system", systemPrompt(mode, level()))) + history.map { Turn(it.role, it.text) }
         val sb = StringBuilder()
         try {

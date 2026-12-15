@@ -57,7 +57,7 @@ class Assistant @Inject constructor(
         CommandParser.parse(text)?.let { call ->
             emitAll(runTool(call, false)); return@flow
         }
-        val history = db.chat().last(conversation, 10).reversed()
+        val history = db.chat().last(conversation, 10).asReversed()
         val turns = listOf(Turn("system", systemPrompt())) + history.map { Turn(it.role, it.text) }
         val sb = StringBuilder()
         try {

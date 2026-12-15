@@ -65,7 +65,7 @@ fun FilesScreen(hub: Hub, back: () -> Unit) {
         when (sort) { "size" -> l.sortedByDescending { it.size }; "date" -> l.sortedByDescending { it.modified }; "type" -> l.sortedBy { it.name.substringAfterLast('.', "") }; else -> l }
     }
     val r = root
-    Screen(if (r == null) "Files" else (stack.lastOrNull()?.second ?: r.name), { if (r == null) back() else if (stack.isNotEmpty()) stack.removeLast() else { root = null; analysis = null } }) {
+    Screen(if (r == null) "Files" else (stack.lastOrNull()?.second ?: r.name), { if (r == null) back() else if (stack.isNotEmpty()) stack.removeAt(stack.lastIndex) else { root = null; analysis = null } }) {
         if (r == null) {
             item { Muted("Jarvis can only see folders you pick here (Android's folder picker). Each folder starts read-only; turn on extra rights below.") }
             items(folders) { f ->

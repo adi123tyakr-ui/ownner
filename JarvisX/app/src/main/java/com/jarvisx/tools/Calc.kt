@@ -41,8 +41,16 @@ object Calc {
             if (e.stripTrailingZeros().scale() > 0 || e.abs() > BigDecimal(999)) throw CalcError("Powers must be whole numbers up to 999")
             val n = e.toInt(); return if (n >= 0) b.pow(n, mc) else { if (b.signum() == 0) throw CalcError("Cannot divide by zero"); BigDecimal.ONE.divide(b.pow(-n, mc), mc) } }; return b }
         fun unary(): BigDecimal = if (i < s.length && s[i] == '-') { i++; unary().negate() } else if (i < s.length && s[i] == '+') { i++; unary() } else atom()
+        /** Newton's method (BigDecimal.sqrt needs Android 13+). */
+        fun sqrt(v: BigDecimal): BigDecimal {
+            if (v.signum() == 0) return BigDecimal.ZERO
+            var x = BigDecimal(Math.sqrt(v.toDouble()))
+            val two = BigDecimal(2)
+            repeat(6) { x = x.add(v.divide(x, mc), mc).divide(two, mc) }
+            return x
+        }
         fun atom(): BigDecimal {
-            if (s.startsWith("sqrt(", i)) { i += 4; val v = atom(); if (v.signum() < 0) throw CalcError("No square root of a negative number"); return v.sqrt(mc) }
+            if (s.startsWith("sqrt(", i)) { i += 4; val v = atom(); if (v.signum() < 0) throw CalcError("No square root of a negative number"); return sqrt(v) }
             if (i < s.length && s[i] == '(') { i++; val v = expr(); if (i >= s.length || s[i] != ')') throw CalcError("Missing )"); i++; return v }
             val st = i; while (i < s.length && (s[i].isDigit() || s[i] == '.')) i++
             if (st == i) throw CalcError("Expected a number")

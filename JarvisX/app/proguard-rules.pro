@@ -11,3 +11,5 @@
 -keep,includedescriptorclasses class com.jarvisx.**$$serializer { *; }
 -keepclassmembers class com.jarvisx.** { *** Companion; kotlinx.serialization.KSerializer serializer(...); }
 -keep interface com.jarvisx.ai.TokenCallback { *; }
+-dontobfuscate
+-keepattributes SourceFile,LineNumberTable

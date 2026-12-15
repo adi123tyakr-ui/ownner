@@ -90,7 +90,7 @@ class FileAccess @Inject constructor(
         val stack = ArrayDeque<DocumentFile>().apply { add(DocumentFile.fromTreeUri(ctx, root.uri)!!) }
         var visited = 0
         while (stack.isNotEmpty() && out.size < limit && visited < 5000) {
-            for (f in stack.removeLast().listFiles()) {
+            for (f in stack.removeAt(stack.lastIndex).listFiles()) {
                 visited++
                 if ((f.name ?: "").lowercase().contains(q)) out += toEntry(f)
                 if (f.isDirectory) stack.add(f)
@@ -105,7 +105,7 @@ class FileAccess @Inject constructor(
         require(root, FileCap.READ)
         val all = mutableListOf<Entry>()
         val stack = ArrayDeque<DocumentFile>().apply { add(DocumentFile.fromTreeUri(ctx, root.uri)!!) }
-        while (stack.isNotEmpty() && all.size < 20000) for (f in stack.removeLast().listFiles()) if (f.isDirectory) stack.add(f) else all += toEntry(f)
+        while (stack.isNotEmpty() && all.size < 20000) for (f in stack.removeAt(stack.lastIndex).listFiles()) if (f.isDirectory) stack.add(f) else all += toEntry(f)
         val byType = all.groupBy { (it.name.substringAfterLast('.', "other")).lowercase().take(6) }.mapValues { e -> e.value.sumOf { it.size } }.entries.sortedByDescending { it.value }.take(10).associate { it.key to it.value }
         // Duplicates: same size and same name stem first, confirmed by hashing the first 64 KB + size.
         val dups = all.filter { it.size > 0 }.groupBy { it.size }.values.filter { it.size > 1 }.flatMap { g ->

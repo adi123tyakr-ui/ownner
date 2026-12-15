@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
@@ -71,6 +72,7 @@ class MainActivity : FragmentActivity() {
                         else -> AppNav(hub, shared, routeReq)
                     }
                     SnackbarHost(snack, Modifier.align(androidx.compose.ui.Alignment.BottomCenter))
+                    CrashReportDialog()
                 }
             }
         }
@@ -84,6 +86,25 @@ class MainActivity : FragmentActivity() {
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL) hub.llm.onLowMemory()
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun MainActivity.CrashReportDialog() {
+    val f = JarvisApp.crashFile(application)
+    var text by remember { mutableStateOf(if (f.exists()) runCatching { f.readText() }.getOrNull() else null) }
+    val clip = androidx.compose.ui.platform.LocalClipboardManager.current
+    text?.let { t ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { },
+            title = { androidx.compose.material3.Text("Jarvis X closed unexpectedly last time") },
+            text = { androidx.compose.foundation.layout.Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                androidx.compose.material3.Text("This report stays on your phone. Send a screenshot or copy it to the developer to get it fixed.")
+                androidx.compose.material3.Text(t, style = androidx.compose.material3.MaterialTheme.typography.bodySmall, color = JX.Muted)
+            } },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { clip.setText(androidx.compose.ui.text.AnnotatedString(t)) }) { androidx.compose.material3.Text("Copy") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { f.delete(); text = null }) { androidx.compose.material3.Text("Dismiss") } },
+        )
     }
 }
 

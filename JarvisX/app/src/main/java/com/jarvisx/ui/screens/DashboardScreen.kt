@@ -16,6 +16,7 @@ import com.jarvisx.ui.Hub
 import com.jarvisx.ui.components.*
 import com.jarvisx.ui.theme.JX
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.catch
 import java.text.DateFormat
 import java.util.Date
 
@@ -28,13 +29,13 @@ fun llmLabel(s: LlmState) = when (s) {
 fun DashboardScreen(hub: Hub, go: (String) -> Unit) {
     val llm by hub.llm.state.collectAsState()
     val server by hub.server.state.collectAsState()
-    val recent by hub.db.activity().flow().collectAsState(emptyList())
+    val recent by remember { hub.db.activity().flow().catch { emit(emptyList()) } }.collectAsState(emptyList())
     var online by remember { mutableStateOf(false) }
     var battery by remember { mutableIntStateOf(0) }
     var secIssues by remember { mutableIntStateOf(-1) }
     LaunchedEffect(Unit) {
-        secIssues = hub.security.run().count { !it.ok && it.severity >= 2 }
-        while (true) { online = hub.health.online(); battery = hub.health.batteryPercent(); delay(5000) }
+        secIssues = runCatching { hub.security.run().count { !it.ok && it.severity >= 2 } }.getOrDefault(0)
+        while (true) { runCatching { online = hub.health.online(); battery = hub.health.batteryPercent() }; delay(5000) }
     }
     LazyColumn(Modifier.fillMaxSize().systemBarsPadding(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {

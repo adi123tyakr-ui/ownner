@@ -64,7 +64,8 @@ class ToolSecurityTest {
         val c = ToolRegistry.parseModelOutput("""Sure. <tool>{"name":"set_timer","args":{"seconds":300}}</tool>""")
         assertEquals("set_timer", c?.name)
         assertNull(ToolRegistry.parseModelOutput("just text"))
-        assertNull(ToolRegistry.parseModelOutput("<tool>{not json</tool>"))
+        val bad = ToolRegistry.parseModelOutput("<tool>{not json</tool>")!!
+        assertTrue(ToolRegistry.validate(bad).isFailure)
     }
     @Test fun offlineCommands() {
         assertEquals("set_timer", CommandParser.parse("set a timer for 5 minutes")?.name)

@@ -24,8 +24,8 @@ android {
         applicationId = "com.jarvisx.app"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         ndk { abiFilters += listOf("arm64-v8a") }
         externalNativeBuild {
             cmake {
@@ -33,6 +33,14 @@ android {
                 cppFlags += listOf("-std=c++17")
             }
         }
+    }
+
+    flavorDimensions += "phone"
+    productFlavors {
+        // Default: no SMS / call-control permissions, so Google Play Protect does not block the sideloaded APK.
+        create("safe") { dimension = "phone"; isDefault = true; buildConfigField("boolean", "DIRECT_PHONE", "false") }
+        // Optional: direct call/SMS, answer calls, read SMS, caller announcements. Play Protect may block this one.
+        create("full") { dimension = "phone"; versionNameSuffix = "-full"; buildConfigField("boolean", "DIRECT_PHONE", "true") }
     }
 
     signingConfigs {

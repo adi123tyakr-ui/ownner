@@ -89,6 +89,9 @@ data class ConversationInfo(val conversation: String, val n: Int, val last: Long
     @Delete suspend fun delete(m: Memory)
     @Query("DELETE FROM memories") suspend fun clear()
     @Query("SELECT * FROM memories") suspend fun all(): List<Memory>
+    @Query("SELECT * FROM memories WHERE kind = :kind ORDER BY time") suspend fun byKind(kind: String): List<Memory>
+    @Query("SELECT * FROM memories WHERE kind = :kind ORDER BY time") fun flowByKind(kind: String): Flow<List<Memory>>
+    @Query("DELETE FROM memories WHERE kind = :kind") suspend fun clearKind(kind: String)
     @Insert suspend fun insertAll(l: List<Memory>)
 }
 

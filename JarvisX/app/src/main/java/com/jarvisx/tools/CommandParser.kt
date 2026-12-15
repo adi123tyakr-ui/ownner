@@ -60,6 +60,27 @@ object CommandParser {
             return ToolCall("send_sms", mapOf("who" to it.groupValues[1], "text" to body))
         }
         Regex("^(?:remember|note) (?:that )?(.+)$").find(s)?.let { return ToolCall("remember", mapOf("text" to Regex("(?i)^(?:hey jarvis,? )?(?:remember|note) (?:that )?").replace(input.trim(), ""))) }
+        if (s in setOf("good morning", "daily briefing", "briefing", "my briefing", "what's my day", "what is my day", "aaj ka update", "morning briefing")) return ToolCall("briefing", emptyMap())
+        Regex("^(?:turn on|start|enable|switch on) focus mode(?: for (\\d+) ?(minutes?|mins?|hours?|hrs?))?$|^focus mode on$").find(s)?.let { m ->
+            val n = m.groupValues[1].toIntOrNull()
+            val mins = n?.let { if (m.groupValues[2].startsWith("h")) it * 60 else it }
+            return ToolCall("focus_mode", if (mins != null) mapOf("on" to true, "minutes" to mins) else mapOf("on" to true))
+        }
+        if (Regex("^(?:turn off|stop|disable|end|switch off) focus mode$|^focus mode off$").matches(s)) return ToolCall("focus_mode", mapOf("on" to false))
+        Regex("^add (.+?) to (?:my )?(?:to-?do |todo |shopping )?list$").find(s)?.let { return ToolCall("todo", mapOf("action" to "add", "text" to it.groupValues[1])) }
+        if (Regex("^(?:show|read|what(?:'s| is) on|check) (?:my )?(?:to-?do |todo )?list$|^(?:my )?(?:to-?do|todo) list$").matches(s)) return ToolCall("todo", mapOf("action" to "list"))
+        if (Regex("^clear (?:my )?(?:to-?do |todo )?list$").matches(s)) return ToolCall("todo", mapOf("action" to "clear"))
+        Regex("^(?:mark|tick off|complete) (.+?)(?: as)?(?: done| complete)?$").find(s)?.let { return ToolCall("todo", mapOf("action" to "done", "text" to it.groupValues[1])) }
+        Regex("^(?:convert )?([\\d.]+) ?([a-z°/]+) (?:to|in|into) ([a-z°/]+)$").find(s)?.let { m ->
+            if (Units.knows(m.groupValues[2]) && Units.knows(m.groupValues[3])) return ToolCall("convert", mapOf("value" to m.groupValues[1], "from" to m.groupValues[2], "to" to m.groupValues[3]))
+        }
+        Regex("^(?:calculate|what(?:'s| is)|kitna hota hai|solve) (.+)$|^(.+?) kitna hota hai$").find(s)?.let { m ->
+            val e = m.groupValues[1].ifEmpty { m.groupValues[2] }
+            if (Regex("\\d").containsMatchIn(e) && Regex("[+\\-*/^%×÷x]|times|plus|minus|divided|multiplied|percent|root|squared|cubed|power|into|over").containsMatchIn(e)) {
+                val expr = Calc.normalise(e)
+                if (Regex("^[0-9+\\-*/^().sqrt]+$").matches(expr)) return ToolCall("calculate", mapOf("expression" to expr))
+            }
+        }
         Regex("^(?:open|launch|start) (.+?)( app)?$").find(s)?.let { return ToolCall("open_app", mapOf("name" to it.groupValues[1])) }
         return null
     }

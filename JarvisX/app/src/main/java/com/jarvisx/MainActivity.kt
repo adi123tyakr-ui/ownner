@@ -28,12 +28,24 @@ import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class MainActivity : FragmentActivity() {
     private val hub: Hub by viewModels()
+    private val routeReq = mutableStateOf<String?>(null)
+
+    private fun routeFrom(i: android.content.Intent?) = i?.getStringExtra(EXTRA_ROUTE)?.takeIf { it in ROUTES }
+
+    override fun onNewIntent(intent: android.content.Intent) { super.onNewIntent(intent); routeFrom(intent)?.let { routeReq.value = it } }
+
+    companion object {
+        const val EXTRA_ROUTE = "com.jarvisx.ROUTE"
+        /** Only these screens may be opened from outside (tile, shortcuts); everything else is ignored. */
+        val ROUTES = setOf("assistant", "todo", "quick", "english", "grammar")
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Sensitive app: hide content from screenshots, screen recording and the recent-apps preview.
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         enableEdgeToEdge()
+        routeReq.value = routeFrom(intent)
         val shared = intent?.takeIf { it.action == android.content.Intent.ACTION_SEND }?.getStringExtra(android.content.Intent.EXTRA_TEXT)?.take(2000)
         setContent {
             JarvisTheme {
@@ -56,7 +68,7 @@ class MainActivity : FragmentActivity() {
                         stage == "welcome" -> WelcomeScreen { stage = "setup" }
                         stage == "setup" -> SecuritySetupScreen(hub) { lifecycleScope.launch { hub.settings.set(Settings.ONBOARDED, true) }; stage = "main" }
                         !unlocked -> LockScreen(hub, this@MainActivity)
-                        else -> AppNav(hub, shared)
+                        else -> AppNav(hub, shared, routeReq)
                     }
                     SnackbarHost(snack, Modifier.align(androidx.compose.ui.Alignment.BottomCenter))
                 }
@@ -76,10 +88,11 @@ class MainActivity : FragmentActivity() {
 }
 
 @androidx.compose.runtime.Composable
-fun AppNav(hub: Hub, shared: String?) {
+fun AppNav(hub: Hub, shared: String?, routeReq: androidx.compose.runtime.MutableState<String?>) {
     val nav = rememberNavController()
     val back: () -> Unit = { nav.popBackStack() }
     val go: (String) -> Unit = { nav.navigate(it) { launchSingleTop = true } }
+    androidx.compose.runtime.LaunchedEffect(routeReq.value) { routeReq.value?.let { r -> routeReq.value = null; go(r) } }
     NavHost(nav, startDestination = if (shared != null) "grammar" else "home") {
         composable("home") { DashboardScreen(hub, go) }
         composable("assistant") { AssistantScreen(hub, back) }
@@ -101,5 +114,7 @@ fun AppNav(hub: Hub, shared: String?) {
         composable("notifications") { NotificationsScreen(hub, back) }
         composable("settings") { SettingsScreen(hub, back, go) }
         composable("about") { AboutScreen(hub, back) }
+        composable("todo") { TodoScreen(hub, back) }
+        composable("quick") { QuickToolsScreen(hub, back) }
     }
 }

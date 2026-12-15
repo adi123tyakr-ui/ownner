@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="talk" android:enabled="true" android:icon="@drawable/ic_launcher_fg"
+        android:shortcutShortLabel="@string/sc_talk">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.jarvisx.app" android:targetClass="com.jarvisx.MainActivity">
+            <extra android:name="com.jarvisx.ROUTE" android:value="assistant" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="todo" android:enabled="true" android:icon="@drawable/ic_launcher_fg"
+        android:shortcutShortLabel="@string/sc_todo">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.jarvisx.app" android:targetClass="com.jarvisx.MainActivity">
+            <extra android:name="com.jarvisx.ROUTE" android:value="todo" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="grammar" android:enabled="true" android:icon="@drawable/ic_launcher_fg"
+        android:shortcutShortLabel="@string/sc_grammar">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.jarvisx.app" android:targetClass="com.jarvisx.MainActivity">
+            <extra android:name="com.jarvisx.ROUTE" android:value="grammar" />
+        </intent>
+    </shortcut>
+</shortcuts>

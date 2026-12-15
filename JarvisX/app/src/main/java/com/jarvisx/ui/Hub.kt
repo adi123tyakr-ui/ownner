@@ -37,6 +37,7 @@ class Hub @Inject constructor(
     val llm: LlmEngine, val models: ModelManager, val assistant: Assistant, val tutor: EnglishTutor, val voice: VoiceController,
     val server: LocalServer, val files: FileAccess, val vault: Vault, val backup: BackupManager, val health: DeviceHealth,
     val notifications: NotificationHub, val phone: PhoneComms, val tools: Tools, val contacts: Contacts,
+    val focus: com.jarvisx.comms.FocusMode,
 ) : ViewModel() {
     val scope: CoroutineScope get() = viewModelScope
     val toast = MutableStateFlow<String?>(null)

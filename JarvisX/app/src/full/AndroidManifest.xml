@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Full" build only: direct calling/SMS, answering calls and caller announcement.
+     These permissions are why Google Play Protect may block a sideloaded install of this flavour. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <application>
+        <receiver android:name="com.jarvisx.comms.CallAnnouncer" android:exported="true"
+            android:permission="android.permission.READ_PHONE_STATE">
+            <intent-filter><action android:name="android.intent.action.PHONE_STATE" /></intent-filter>
+        </receiver>
+    </application>
+</manifest>

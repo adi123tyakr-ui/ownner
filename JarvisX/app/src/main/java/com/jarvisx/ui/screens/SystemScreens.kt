@@ -213,8 +213,8 @@ fun AccessScreen(hub: Hub, back: () -> Unit, go: (String) -> Unit) {
     val map = listOf(
         SysPerm(Capability.MICROPHONE, listOf(Manifest.permission.RECORD_AUDIO)),
         SysPerm(Capability.CONTACTS, listOf(Manifest.permission.READ_CONTACTS)),
-        SysPerm(Capability.PHONE, listOf(Manifest.permission.CALL_PHONE, Manifest.permission.ANSWER_PHONE_CALLS, Manifest.permission.READ_PHONE_STATE, Manifest.permission.READ_CALL_LOG)),
-        SysPerm(Capability.SMS, listOf(Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS)),
+        SysPerm(Capability.PHONE, if (com.jarvisx.tools.PhoneFeatures.direct) listOf(Manifest.permission.CALL_PHONE, Manifest.permission.ANSWER_PHONE_CALLS, Manifest.permission.READ_PHONE_STATE) else emptyList()),
+        SysPerm(Capability.SMS, if (com.jarvisx.tools.PhoneFeatures.direct) listOf(Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS) else emptyList()),
         SysPerm(Capability.NOTIFICATIONS, listOf(Manifest.permission.POST_NOTIFICATIONS)),
         SysPerm(Capability.FILES, emptyList()), SysPerm(Capability.CAMERA, emptyList()), SysPerm(Capability.LOCATION, emptyList()),
         SysPerm(Capability.INTERNET, emptyList()), SysPerm(Capability.LAN, emptyList()), SysPerm(Capability.MEMORY, emptyList()),

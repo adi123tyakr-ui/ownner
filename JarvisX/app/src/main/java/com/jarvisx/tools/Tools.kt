@@ -57,11 +57,16 @@ object ToolRegistry {
         ToolSpec("navigate", "Open maps navigation to a place", listOf(Param("destination", PType.STRING, maxLen = 120)), listOf(Capability.LOCATION)),
         ToolSpec("web_search", "Search the web in the browser", listOf(Param("query", PType.STRING, maxLen = 200)), listOf(Capability.INTERNET)),
         ToolSpec("call_contact", "Call a contact by name or a phone number", listOf(Param("who", PType.STRING, maxLen = 60)),
-            listOf(Capability.PHONE, Capability.CONTACTS), listOf("android.permission.CALL_PHONE", "android.permission.READ_CONTACTS"), Risk.CONFIRM),
+            listOf(Capability.PHONE, Capability.CONTACTS), PhoneFeatures.callPermissions + "android.permission.READ_CONTACTS", Risk.CONFIRM),
         ToolSpec("send_sms", "Send an SMS to a contact or number", listOf(Param("who", PType.STRING, maxLen = 60), Param("text", PType.STRING, maxLen = 480)),
-            listOf(Capability.SMS, Capability.CONTACTS), listOf("android.permission.SEND_SMS", "android.permission.READ_CONTACTS"), Risk.CONFIRM),
+            listOf(Capability.SMS, Capability.CONTACTS), PhoneFeatures.smsPermissions + "android.permission.READ_CONTACTS", Risk.CONFIRM),
         ToolSpec("emergency", "Open the dialer with the emergency number"),
         ToolSpec("remember", "Save a note to Jarvis memory", listOf(Param("text", PType.STRING, maxLen = 300)), listOf(Capability.MEMORY)),
+        ToolSpec("calculate", "Calculate a maths expression offline (numbers, + - * / ^, sqrt)", listOf(Param("expression", PType.STRING, maxLen = 100))),
+        ToolSpec("convert", "Convert units (length, weight, volume, speed, data, time, temperature)", listOf(Param("value", PType.STRING, maxLen = 20), Param("from", PType.STRING, maxLen = 20), Param("to", PType.STRING, maxLen = 20))),
+        ToolSpec("todo", "Manage the user's to-do list", listOf(Param("action", PType.STRING, oneOf = setOf("add", "list", "done", "clear")), Param("text", PType.STRING, required = false, maxLen = 120)), listOf(Capability.MEMORY)),
+        ToolSpec("focus_mode", "Turn Focus Mode (blocks notifications from chosen apps) on or off", listOf(Param("on", PType.BOOL), Param("minutes", PType.INT, required = false, min = 1, max = 1440)), listOf(Capability.NOTIFICATIONS)),
+        ToolSpec("briefing", "Give a short daily briefing: time, battery, to-dos, notifications and word of the day"),
     ).associateBy { it.name }
 
     private val secretLike = Regex("(?i)(password|passcode|\\bpin\\b|otp|cvv|token|secret)")

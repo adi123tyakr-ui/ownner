@@ -78,12 +78,17 @@ class AndroidToolBackend @Inject constructor(
     @ApplicationContext private val ctx: Context,
     private val contacts: Contacts,
     private val db: AppDatabase,
+    private val notifications: com.jarvisx.comms.NotificationHub,
+    private val focus: com.jarvisx.comms.FocusMode,
+    private val settings: Settings,
 ) : ToolBackend {
     private fun start(i: Intent) { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
 
     override fun describe(call: ToolCall): String = when (call.name) {
-        "call_contact" -> contacts.resolve(call.args["who"] as String)?.let { "Call ${it.name} (${it.number})?" } ?: "Call ${call.args["who"]}? (no matching contact found)"
-        "send_sms" -> contacts.resolve(call.args["who"] as String)?.let { "Send to ${it.name} (${it.number}):\n\"${call.args["text"]}\"" } ?: "Send to ${call.args["who"]}: \"${call.args["text"]}\"? (no matching contact found)"
+        "call_contact" -> (contacts.resolve(call.args["who"] as String)?.let { "Call ${it.name} (${it.number})?" } ?: "Call ${call.args["who"]}? (no matching contact found)") +
+            if (PhoneFeatures.direct) "" else "\nThe dialer opens with the number; you press Call."
+        "send_sms" -> (contacts.resolve(call.args["who"] as String)?.let { "Send to ${it.name} (${it.number}):\n\"${call.args["text"]}\"" } ?: "Send to ${call.args["who"]}: \"${call.args["text"]}\"? (no matching contact found)") +
+            if (PhoneFeatures.direct) "" else "\nYour messaging app opens with the text; you press Send."
         else -> "Run ${call.name}?"
     }
 
@@ -144,18 +149,68 @@ class AndroidToolBackend @Inject constructor(
             "emergency" -> { start(Intent(Intent.ACTION_DIAL, Uri.parse("tel:112"))); "Dialer opened with 112. Press call if you need help." }
             "call_contact" -> {
                 val c = contacts.resolve(a["who"] as String) ?: error("No contact named \"${a["who"]}\"")
-                start(Intent(Intent.ACTION_CALL, Uri.parse("tel:" + Uri.encode(c.number)))); "Calling ${c.name}."
+                if (PhoneFeatures.direct) { start(Intent(Intent.ACTION_CALL, Uri.parse("tel:" + Uri.encode(c.number)))); "Calling ${c.name}." }
+                else { start(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(c.number)))); "Dialer opened for ${c.name}. Press Call." }
             }
             "send_sms" -> {
                 val c = contacts.resolve(a["who"] as String) ?: error("No contact named \"${a["who"]}\"")
+                if (!PhoneFeatures.direct) {
+                    start(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + Uri.encode(c.number))).putExtra("sms_body", a["text"] as String))
+                    return "Messaging app opened for ${c.name}. Press Send."
+                }
                 val sms = ctx.getSystemService(SmsManager::class.java)
                 val parts = sms.divideMessage(a["text"] as String)
                 sms.sendMultipartTextMessage(c.number, null, parts, null, null)
                 "Message handed to the SMS app for ${c.name}."
             }
             "remember" -> { db.memory().upsert(Memory(kind = "note", text = a["text"] as String)); "Saved to memory." }
+            "calculate" -> { val e = a["expression"] as String; "${e.replace("*", " × ").replace("/", " ÷ ")} = ${Calc.format(Calc.eval(e))}" }
+            "convert" -> Units.convert((a["value"] as String).toDoubleOrNull() ?: error("\"${a["value"]}\" is not a number"), a["from"] as String, a["to"] as String)
+            "todo" -> todo(a["action"] as String, (a["text"] as String?)?.trim())
+            "focus_mode" -> {
+                val on = a["on"] as Boolean
+                focus.set(on, a["minutes"] as Int?)
+                if (!on) "Focus Mode off." else {
+                    val n = settingsBlockedCount()
+                    "Focus Mode on" + ((a["minutes"] as Int?)?.let { " for $it minutes" } ?: "") + ". " +
+                        if (n == 0) "No apps are chosen yet: pick them in Notifications → Focus Mode." else "Blocking notifications from $n apps."
+                }
+            }
+            "briefing" -> briefing()
             else -> error("Not supported")
         }
+    }
+
+    private suspend fun settingsBlockedCount() = settings.get(Settings.NOTIF_BLOCKED, emptySet()).size
+
+    private suspend fun todo(action: String, text: String?): String {
+        val dao = db.memory()
+        return when (action) {
+            "add" -> { if (text.isNullOrBlank()) error("What should I add?"); dao.upsert(Memory(kind = "todo", text = text)); "Added \"$text\" to your list." }
+            "list" -> dao.byKind("todo").let { l -> if (l.isEmpty()) "Your to-do list is empty." else "You have ${l.size} to-dos: " + l.joinToString("; ") { it.text } + "." }
+            "done" -> {
+                val l = dao.byKind("todo"); val q = text?.lowercase() ?: error("Which item?")
+                val hit = l.firstOrNull { it.text.lowercase() == q } ?: l.firstOrNull { it.text.lowercase().contains(q) || q.contains(it.text.lowercase()) } ?: error("\"$text\" is not on your list")
+                dao.delete(hit); "Done: ${hit.text}."
+            }
+            else -> { val n = dao.byKind("todo").size; dao.clearKind("todo"); "Cleared $n items from your list." }
+        }
+    }
+
+    private suspend fun briefing(): String {
+        val sb = StringBuilder()
+        val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+        sb.append(when { hour < 12 -> "Good morning. "; hour < 17 -> "Good afternoon. "; else -> "Good evening. " })
+        sb.append("It is ${DateFormat.getDateTimeInstance(DateFormat.FULL, DateFormat.SHORT).format(Date())}. ")
+        val bm = ctx.getSystemService(BatteryManager::class.java)
+        sb.append("Battery ${bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)}%. ")
+        val todos = db.memory().byKind("todo")
+        sb.append(if (todos.isEmpty()) "Your to-do list is empty. " else "You have ${todos.size} to-dos, starting with: ${todos.take(3).joinToString(", ") { it.text }}. ")
+        if (notifications.connected.value) sb.append(notifications.summary()).append(' ')
+        if (focus.active()) sb.append("Focus Mode is on. ")
+        val w = com.jarvisx.english.EnglishContent.words.let { it[java.time.LocalDate.now().dayOfYear % it.size] }
+        sb.append("Word of the day: ${w.word}, meaning ${w.meaning}. Example: ${w.example}")
+        return sb.toString()
     }
 }
 

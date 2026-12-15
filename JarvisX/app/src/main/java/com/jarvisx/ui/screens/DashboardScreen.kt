@@ -88,6 +88,7 @@ fun DashboardScreen(hub: Hub, go: (String) -> Unit) {
             Triple(Icons.Default.Folder, "Files", "files"), Triple(Icons.Default.EnhancedEncryption, "Vault", "vault"), Triple(Icons.Default.MonitorHeart, "Device Health", "health"),
             Triple(Icons.Default.Psychology, "AI Memory", "memory"), Triple(Icons.Default.Backup, "Backup", "backup"), Triple(Icons.Default.Call, "Calls & SMS", "calls"),
             Triple(Icons.Default.Notifications, "Notifications", "notifications"), Triple(Icons.Default.School, "Learning", "learn"), Triple(Icons.Default.Info, "About", "about"),
+            Triple(Icons.Default.Checklist, "To-do", "todo"), Triple(Icons.Default.Calculate, "Quick Tools", "quick"), Triple(Icons.Default.DoNotDisturbOn, "Focus Mode", "notifications"),
         )
         items(tiles.chunked(3)) { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

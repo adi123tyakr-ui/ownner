@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_talk">Talk to Jarvis</string>
+    <string name="sc_todo">To-do list</string>
+    <string name="sc_grammar">Check grammar</string>
+</resources>

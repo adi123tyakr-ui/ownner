@@ -317,17 +317,18 @@ fun CallsScreen(hub: Hub, back: () -> Unit) {
             Text("Call", style = MaterialTheme.typography.titleMedium)
             OutlinedTextField(who, { who = it }, Modifier.fillMaxWidth(), label = { Text("Contact name or number") }, singleLine = true)
             PrimaryButton("Call", Modifier.fillMaxWidth(), enabled = who.isNotBlank(), icon = Icons.Default.Call) { run(com.jarvisx.tools.ToolCall("call_contact", mapOf("who" to who))) }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { GhostButton("Answer ringing call", Modifier.weight(1f)) { hub.launch { hub.say(hub.phone.answerRinging()) } }; GhostButton("Reject / end", Modifier.weight(1f), color = JX.Red) { hub.launch { hub.say(hub.phone.rejectOrEnd()) } } }
-            Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("Driving mode"); Muted("Announce incoming callers by name") }; Switch(driving, { v -> hub.launch { hub.settings.set(CallAnnouncer.DRIVING, v) } }) }
+            if (!com.jarvisx.tools.PhoneFeatures.direct) Muted("Safe build: calls open your dialer and messages open your messaging app, pre-filled; you press Call/Send. Answering calls, reading SMS and caller announcements are only in the Full build, because those permissions make Google Play Protect block sideloaded apps.")
+            if (com.jarvisx.tools.PhoneFeatures.direct) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { GhostButton("Answer ringing call", Modifier.weight(1f)) { hub.launch { hub.say(hub.phone.answerRinging()) } }; GhostButton("Reject / end", Modifier.weight(1f), color = JX.Red) { hub.launch { hub.say(hub.phone.rejectOrEnd()) } } }
+            if (com.jarvisx.tools.PhoneFeatures.direct) Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("Driving mode"); Muted("Announce incoming callers by name") }; Switch(driving, { v -> hub.launch { hub.settings.set(CallAnnouncer.DRIVING, v) } }) }
             Muted("Speakerphone and call audio can only be controlled by the default phone app; Android does not allow other apps to do it.")
         } }
         item { JCard {
             Text("Message", style = MaterialTheme.typography.titleMedium)
             OutlinedTextField(msg, { msg = it }, Modifier.fillMaxWidth(), label = { Text("Message") }, minLines = 2)
             corrected?.takeIf { it.hasErrors }?.let { c -> Muted("Suggested: ${c.corrected}"); TextButton(onClick = { msg = c.corrected }) { Text("Use corrected English") } }
-            PrimaryButton("Send SMS…", Modifier.fillMaxWidth(), enabled = who.isNotBlank() && msg.isNotBlank()) { run(com.jarvisx.tools.ToolCall("send_sms", mapOf("who" to who, "text" to msg))) }
+            PrimaryButton(if (com.jarvisx.tools.PhoneFeatures.direct) "Send SMS…" else "Open in messaging app…", Modifier.fillMaxWidth(), enabled = who.isNotBlank() && msg.isNotBlank()) { run(com.jarvisx.tools.ToolCall("send_sms", mapOf("who" to who, "text" to msg))) }
         } }
-        item { GhostButton("Show recent messages", Modifier.fillMaxWidth()) { hub.launch { hub.phone.recentSms().onSuccess { sms = it; err = null }.onFailure { err = it.message } } } }
+        if (com.jarvisx.tools.PhoneFeatures.direct) item { GhostButton("Show recent messages", Modifier.fillMaxWidth()) { hub.launch { hub.phone.recentSms().onSuccess { sms = it; err = null }.onFailure { err = it.message } } } }
         err?.let { item { Text(it, color = JX.Amber) } }
         items(sms) { s -> JCard { Row { Text(s.address, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f)); Pill(if (s.incoming) "IN" else "OUT", if (s.incoming) JX.Cyan else JX.Muted) }; Text(s.body); Muted(DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(s.date))) } }
     }
@@ -342,6 +343,10 @@ fun NotificationsScreen(hub: Hub, back: () -> Unit) {
     val allowed by hub.settings.flow(Settings.NOTIF_APPS, emptySet()).collectAsState(emptySet())
     val speak by hub.settings.flow(Settings.NOTIF_SPEAK, false).collectAsState(false)
     val hide by hub.settings.flow(Settings.NOTIF_HIDE_CONTENT, true).collectAsState(true)
+    val blocked by hub.settings.flow(Settings.NOTIF_BLOCKED, emptySet()).collectAsState(emptySet())
+    val focusOn by hub.settings.flow(Settings.FOCUS_ON, false).collectAsState(false)
+    val focusUntil by hub.settings.flow(Settings.FOCUS_UNTIL, 0L).collectAsState(0L)
+    val blockedCount by hub.focus.blockedCount.collectAsState()
     val enabledListeners = android.provider.Settings.Secure.getString(ctx.contentResolver, "enabled_notification_listeners") ?: ""
     val granted = enabledListeners.contains(ComponentName(ctx, JarvisNotificationListener::class.java).flattenToString())
     val apps = remember { ctx.packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0).map { it.activityInfo.packageName to it.loadLabel(ctx.packageManager).toString() }.distinctBy { it.first }.sortedBy { it.second.lowercase() } }
@@ -355,7 +360,16 @@ fun NotificationsScreen(hub: Hub, back: () -> Unit) {
         } }
         item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { PrimaryButton("Read summary", Modifier.weight(1f)) { hub.launch { hub.voice.initTts { }; delay(300); hub.voice.speak(hub.notifications.summary()) } }; GhostButton("Clear", Modifier.weight(1f)) { hub.notifications.clear() } } }
         items(items) { n -> JCard { Text(n.app, color = JX.Cyan, style = MaterialTheme.typography.labelSmall); Text(n.title, style = MaterialTheme.typography.titleMedium); if (n.text.isNotEmpty()) Text(n.text) } }
+        item { JCard {
+            Text("Focus Mode (notification blocker)", style = MaterialTheme.typography.titleMedium)
+            Muted("While on, notifications from the apps you block below are removed as they arrive. Needs notification access above. Calls, alarms and other ongoing notifications cannot be blocked by apps.")
+            Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(if (focusOn) "On" + (if (focusUntil > 0) " until ${DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(focusUntil))}" else "") else "Off"); Muted("Blocked this session: $blockedCount") }
+                Switch(focusOn, { v -> if (v && !granted) hub.say("Grant notification access first") else hub.launch { hub.focus.set(v, null) } }) }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { listOf(30, 60, 120).forEach { mins -> FilterChip(false, { if (!granted) hub.say("Grant notification access first") else hub.launch { hub.focus.set(true, mins) } }, { Text(if (mins < 60) "$mins min" else "${mins / 60} h") }) } }
+        } }
+        item { SectionTitle("Apps to block in Focus Mode (${blocked.size})") }
+        items(apps, key = { "b_" + it.first }) { (pkg, label) -> Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(pkg in blocked, { c -> hub.launch { hub.settings.set(Settings.NOTIF_BLOCKED, if (c) blocked + pkg else blocked - pkg) } }); Text(label) } }
         item { SectionTitle("Apps Jarvis may read (${allowed.size})") }
-        items(apps) { (pkg, label) -> Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(pkg in allowed, { c -> hub.launch { hub.settings.set(Settings.NOTIF_APPS, if (c) allowed + pkg else allowed - pkg) } }); Text(label) } }
+        items(apps, key = { "r_" + it.first }) { (pkg, label) -> Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(pkg in allowed, { c -> hub.launch { hub.settings.set(Settings.NOTIF_APPS, if (c) allowed + pkg else allowed - pkg) } }); Text(label) } }
     }
 }

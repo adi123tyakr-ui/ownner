@@ -45,6 +45,7 @@ class JarvisNotificationListener : NotificationListenerService() {
     @Inject lateinit var hub: NotificationHub
     @Inject lateinit var settings: Settings
     @Inject lateinit var voice: VoiceController
+    @Inject lateinit var focus: FocusMode
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
     override fun onListenerConnected() { hub.connected.value = true }
@@ -53,6 +54,9 @@ class JarvisNotificationListener : NotificationListenerService() {
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         scope.launch {
             if (!settings.isCapEnabled(Capability.NOTIFICATIONS)) return@launch
+            if (!sbn.isOngoing && sbn.isClearable && sbn.packageName != packageName && focus.shouldBlock(sbn.packageName)) {
+                cancelNotification(sbn.key); focus.blockedCount.value++; return@launch
+            }
             val allowed = settings.get(Settings.NOTIF_APPS, emptySet())
             if (sbn.packageName !in allowed || sbn.isOngoing) return@launch
             val ex = sbn.notification.extras
@@ -74,6 +78,7 @@ class PhoneComms @Inject constructor(@ApplicationContext private val ctx: Contex
     private fun has(p: String) = ContextCompat.checkSelfPermission(ctx, p) == PackageManager.PERMISSION_GRANTED
 
     suspend fun recentSms(limit: Int = 50): Result<List<Sms>> {
+        if (!com.jarvisx.tools.PhoneFeatures.direct) return Result.failure(UnsupportedOperationException("Reading SMS is only in the Full build"))
         if (!settings.isCapEnabled(Capability.SMS)) return Result.failure(SecurityException("SMS access is off in the Access Control Center"))
         if (!has(Manifest.permission.READ_SMS)) return Result.failure(SecurityException("Android READ_SMS permission not granted"))
         val out = mutableListOf<Sms>()
@@ -86,6 +91,7 @@ class PhoneComms @Inject constructor(@ApplicationContext private val ctx: Contex
     /** Works for third-party apps on Android 9+ with ANSWER_PHONE_CALLS; the system dialer still shows the call. */
     @SuppressLint("MissingPermission")
     suspend fun answerRinging(): String {
+        if (!com.jarvisx.tools.PhoneFeatures.direct) return "Answering calls is only in the Full build"
         if (!settings.isCapEnabled(Capability.PHONE)) return "Phone access is off in the Access Control Center"
         if (!has(Manifest.permission.ANSWER_PHONE_CALLS)) return "Android ANSWER_PHONE_CALLS permission not granted"
         @Suppress("DEPRECATION") ctx.getSystemService(TelecomManager::class.java).acceptRingingCall()
@@ -94,6 +100,7 @@ class PhoneComms @Inject constructor(@ApplicationContext private val ctx: Contex
 
     @SuppressLint("MissingPermission")
     suspend fun rejectOrEnd(): String {
+        if (!com.jarvisx.tools.PhoneFeatures.direct) return "Ending calls is only in the Full build"
         if (!settings.isCapEnabled(Capability.PHONE)) return "Phone access is off in the Access Control Center"
         if (!has(Manifest.permission.ANSWER_PHONE_CALLS)) return "Android ANSWER_PHONE_CALLS permission not granted"
         @Suppress("DEPRECATION") val ok = ctx.getSystemService(TelecomManager::class.java).endCall()

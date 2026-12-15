@@ -20,10 +20,10 @@ public class ScoreRing extends View {
     public ScoreRing(Context c) {
         super(c);
         float d = c.getResources().getDisplayMetrics().density;
-        track.setStyle(Paint.Style.STROKE); track.setStrokeWidth(12 * d); track.setColor(0x33FFFFFF);
+        track.setStyle(Paint.Style.STROKE); track.setStrokeWidth(12 * d); track.setColor((MainActivity.MUTED & 0xFFFFFF) | 0x33000000);
         arc.setStyle(Paint.Style.STROKE); arc.setStrokeWidth(12 * d); arc.setStrokeCap(Paint.Cap.ROUND);
-        big.setColor(0xFFFFFFFF); big.setTextAlign(Paint.Align.CENTER); big.setTextSize(44 * d); big.setTypeface(Typeface.DEFAULT_BOLD);
-        small.setColor(0xFF9AA0B8); small.setTextAlign(Paint.Align.CENTER); small.setTextSize(13 * d);
+        big.setColor(MainActivity.TEXT); big.setTextAlign(Paint.Align.CENTER); big.setTextSize(44 * d); big.setTypeface(Typeface.DEFAULT_BOLD);
+        small.setColor(MainActivity.MUTED); small.setTextAlign(Paint.Align.CENTER); small.setTextSize(13 * d);
     }
 
     public void set(int s, String cap) {
@@ -49,7 +49,7 @@ public class ScoreRing extends View {
         float pad = arc.getStrokeWidth();
         box.set(pad, pad, getWidth() - pad, getHeight() - pad);
         c.drawArc(box, 0, 360, false, track);
-        int col = score < 0 ? 0xFF6C5CE7 : shown >= 80 ? 0xFF22D3A6 : shown >= 50 ? 0xFFFFB020 : 0xFFFF5470;
+        int col = score < 0 ? MainActivity.PRIMARY : shown >= 80 ? MainActivity.GREEN : shown >= 50 ? MainActivity.ORANGE : MainActivity.RED;
         arc.setColor(col);
         c.drawArc(box, -90, 360f * (score < 0 ? 0 : shown) / 100f, false, arc);
         c.drawText(score < 0 ? "--" : String.valueOf(Math.round(shown)), getWidth() / 2f, getHeight() / 2f + big.getTextSize() * 0.3f, big);

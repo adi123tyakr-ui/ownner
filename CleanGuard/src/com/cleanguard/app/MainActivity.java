@@ -58,9 +58,24 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
-    static final int BG = 0xFF0E1020, CARD = 0xFF181B33, PRIMARY = 0xFF6C5CE7, GREEN = 0xFF22D3A6,
+    static int BG = 0xFF0E1020, CARD = 0xFF181B33, PRIMARY = 0xFF6C5CE7, GREEN = 0xFF22D3A6,
             RED = 0xFFFF5470, ORANGE = 0xFFFFB020, YELLOW = 0xFFF1C40F, TEXT = 0xFFFFFFFF, MUTED = 0xFF9AA0B8;
-    static final int[][] GRAD = {{0xFF6C5CE7, 0xFF8E7CFF}, {0xFF22D3A6, 0xFF1AA3C7}, {0xFFFF7A59, 0xFFFFB020}, {0xFF3B82F6, 0xFF6C5CE7}, {0xFFEC4899, 0xFF8B5CF6}, {0xFF14B8A6, 0xFF22D3A6}};
+    static int[][] GRAD = {{0xFF6C5CE7, 0xFF8E7CFF}, {0xFF22D3A6, 0xFF1AA3C7}, {0xFFFF7A59, 0xFFFFB020}, {0xFF3B82F6, 0xFF6C5CE7}, {0xFFEC4899, 0xFF8B5CF6}, {0xFF14B8A6, 0xFF22D3A6}};
+    static final String[] THEMES = {"Dark", "AMOLED", "Light", "Ocean", "Sunset"};
+    static boolean lightTheme;
+
+    static void applyTheme(String name) {
+        lightTheme = false;
+        GREEN = 0xFF22D3A6; RED = 0xFFFF5470; ORANGE = 0xFFFFB020;
+        TEXT = 0xFFFFFFFF; MUTED = 0xFF9AA0B8;
+        if ("AMOLED".equals(name)) { BG = 0xFF000000; CARD = 0xFF121216; PRIMARY = 0xFF7C6CFF; }
+        else if ("Light".equals(name)) { BG = 0xFFF3F4FA; CARD = 0xFFFFFFFF; PRIMARY = 0xFF5B4BDB; TEXT = 0xFF1B1E32; MUTED = 0xFF6B7088; GREEN = 0xFF10A37F; RED = 0xFFE0334F; ORANGE = 0xFFE08A00; lightTheme = true; }
+        else if ("Ocean".equals(name)) { BG = 0xFF071A24; CARD = 0xFF0E2C3A; PRIMARY = 0xFF1AA3C7; }
+        else if ("Sunset".equals(name)) { BG = 0xFF1A0F14; CARD = 0xFF2A1820; PRIMARY = 0xFFFF7A59; }
+        else { BG = 0xFF0E1020; CARD = 0xFF181B33; PRIMARY = 0xFF6C5CE7; }
+        int p = PRIMARY, p2 = (PRIMARY & 0xFF000000) | (Math.min(255, ((PRIMARY >> 16) & 255) + 40) << 16) | (Math.min(255, ((PRIMARY >> 8) & 255) + 40) << 8) | Math.min(255, (PRIMARY & 255) + 40);
+        GRAD = new int[][]{{p, p2}, {0xFF22D3A6, 0xFF1AA3C7}, {0xFFFF7A59, 0xFFFFB020}, {0xFF3B82F6, 0xFF6C5CE7}, {0xFFEC4899, 0xFF8B5CF6}, {0xFF14B8A6, 0xFF22D3A6}};
+    }
 
     private LinearLayout body;
     private TextView titleTv;
@@ -85,8 +100,10 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         prefs = getSharedPreferences("cg", MODE_PRIVATE);
+        applyTheme(prefs.getString("theme", "Dark"));
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
+        if (lightTheme) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0));
         if (prefs.getBoolean("secure", false)) getWindow().setFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE, android.view.WindowManager.LayoutParams.FLAG_SECURE);
         final LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -146,6 +163,7 @@ public class MainActivity extends Activity {
             bg.execute(new Runnable() { public void run() { try { Defs.update(MainActivity.this); } catch (Throwable ignored) { } } });
         }
         setTab(0);
+        addShortcuts();
         handleIntent(getIntent());
     }
 
@@ -157,6 +175,13 @@ public class MainActivity extends Activity {
     }
 
     void handleIntent(Intent i) {
+        if (i != null && i.getStringExtra("go") != null) {
+            String g = i.getStringExtra("go");
+            i.removeExtra("go");
+            if (g.equals("boost")) push("Boost", new Runnable() { public void run() { boost(); } });
+            else if (g.equals("scan")) push("Full scan", new Runnable() { public void run() { fullScan(); } });
+            return;
+        }
         if (i == null || !Intent.ACTION_SEND.equals(i.getAction())) return;
         String t = i.getStringExtra(Intent.EXTRA_TEXT);
         if (t == null || t.trim().isEmpty()) return;
@@ -269,7 +294,7 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(t);
         b.setAllCaps(false);
-        b.setTextColor(TEXT);
+        b.setTextColor(color == CARD ? TEXT : 0xFFFFFFFF);
         b.setBackground(bgOf(color, 12));
         b.setOnClickListener(l);
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
@@ -356,6 +381,7 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] p, int[] r) {
         super.onRequestPermissionsResult(code, p, r);
+        if (code == 11 && r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) { render("Wi-Fi safety", new Runnable() { public void run() { wifi(); } }); return; }
         if (afterStorage != null && storageOk()) { Runnable x = afterStorage; afterStorage = null; x.run(); }
     }
 
@@ -490,6 +516,9 @@ public class MainActivity extends Activity {
                 tile("🔐", "Device security", "settings audit", 1, new Runnable() { public void run() { device(); } }, "Device security"),
                 tile("🔒", "Quarantine", "isolated files", 5, new Runnable() { public void run() { quarantine(); } }, "Quarantine"),
                 tile("🔑", "Permissions", "who sees what", 0, new Runnable() { public void run() { permissions(); } }, "Permissions"),
+                tile("📶", "Wi-Fi safety", "open / weak networks", 2, new Runnable() { public void run() { wifi(); } }, "Wi-Fi safety"),
+                tile("📋", "Clipboard guard", "OTP, cards, links", 4, new Runnable() { public void run() { clipboard(); } }, "Clipboard guard"),
+                tile("🕵️", "Tracker detector", "ad & analytics SDKs", 5, new Runnable() { public void run() { trackers(); } }, "Tracker detector"),
                 tile("🌐", "Threat lists", "auto-updating", 3, new Runnable() { public void run() { defsScreen(); } }, "Threat definitions"));
     }
 
@@ -508,6 +537,7 @@ public class MainActivity extends Activity {
     void tabMore() {
         grid(tile("💾", "Storage & battery", "phone health", 5, new Runnable() { public void run() { storage(); } }, "Storage"),
                 tile("🕘", "History", "past scans", 3, new Runnable() { public void run() { history(); } }, "History"),
+                tile("🎨", "Appearance", "5 themes", 4, new Runnable() { public void run() { settings(); } }, "Settings"),
                 tile("⚙️", "Settings", "lock, updates, keys", 0, new Runnable() { public void run() { settings(); } }, "Settings"),
                 tile("⬆️", "App update", "check for new version", 2, new Runnable() { public void run() { appUpdate(); } }, "App update"),
                 tile("ℹ️", "About", "honest limits", 4, new Runnable() { public void run() { about(); } }, "About"),
@@ -1167,6 +1197,16 @@ public class MainActivity extends Activity {
     }
 
     void settings() {
+        LinearLayout th = card();
+        th.addView(tv("Appearance", 15, TEXT, true));
+        th.addView(tv("Current theme: " + prefs.getString("theme", "Dark"), 12, MUTED, false));
+        for (final String t : THEMES) {
+            th.addView(btn(t + (t.equals(prefs.getString("theme", "Dark")) ? "  ✓" : ""), t.equals(prefs.getString("theme", "Dark")) ? PRIMARY : CARD, new View.OnClickListener() {
+                public void onClick(View v) { prefs.edit().putString("theme", t).apply(); recreate(); }
+            }));
+        }
+        body.addView(th);
+
         LinearLayout pc = card();
         pc.addView(tv("Protect CleanGuard", 15, TEXT, true));
         pc.addView(tv(pinSet() ? "PIN lock is ON" : "PIN lock is OFF. A PIN stops others opening your scan results and quarantine.", 12, MUTED, false));
@@ -1536,7 +1576,7 @@ public class MainActivity extends Activity {
                     View fill = new View(MainActivity.this);
                     fill.setBackground(bgOf(cols[i], 6));
                     View rest = new View(MainActivity.this);
-                    rest.setBackground(bgOf(0x22FFFFFF, 6));
+                    rest.setBackground(bgOf((MUTED & 0xFFFFFF) | 0x33000000, 6));
                     bar.addView(fill, new LinearLayout.LayoutParams(0, dp(10), Math.max(frac, 0.01f)));
                     bar.addView(rest, new LinearLayout.LayoutParams(0, dp(10), Math.max(1f - frac, 0.01f)));
                     LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, -2);
@@ -1709,6 +1749,177 @@ public class MainActivity extends Activity {
                 c.addView(tv(out[0], 12, MUTED, false));
                 body.addView(c);
                 body.addView(tv("Compare the signing certificate with the one in the GitHub README; if they differ, the APK was changed after we built it.", 12, MUTED, false));
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------ v2.1 screens
+    void addShortcuts() {
+        if (Build.VERSION.SDK_INT < 25) return;
+        try {
+            android.content.pm.ShortcutManager sm = (android.content.pm.ShortcutManager) getSystemService(Context.SHORTCUT_SERVICE);
+            List<android.content.pm.ShortcutInfo> l = new ArrayList<>();
+            String[][] defs = {{"boost", "Boost RAM"}, {"scan", "Scan now"}};
+            for (String[] d : defs) {
+                Intent in = new Intent(this, MainActivity.class).setAction(Intent.ACTION_VIEW).putExtra("go", d[0]);
+                l.add(new android.content.pm.ShortcutInfo.Builder(this, d[0]).setShortLabel(d[1]).setLongLabel(d[1])
+                        .setIcon(android.graphics.drawable.Icon.createWithResource(this, android.R.drawable.ic_lock_idle_lock)).setIntent(in).build());
+            }
+            sm.setDynamicShortcuts(l);
+        } catch (Exception ignored) { }
+    }
+
+    // ---- Wi-Fi safety
+    void wifi() {
+        if (checkSelfPermission("android.permission.ACCESS_FINE_LOCATION") != PackageManager.PERMISSION_GRANTED) {
+            LinearLayout c = card();
+            c.addView(tv("Android only lets apps list nearby Wi-Fi networks with the Location permission. CleanGuard uses it only to read network names and security types on the phone. Nothing is sent anywhere.", 13, MUTED, false));
+            c.addView(btn("Allow location for Wi-Fi scan", PRIMARY, new View.OnClickListener() {
+                public void onClick(View v) { requestPermissions(new String[]{"android.permission.ACCESS_FINE_LOCATION"}, 11); }
+            }));
+            body.addView(c);
+            return;
+        }
+        final List<Finding> out = new ArrayList<>();
+        final String[] cur = new String[1];
+        work("Scanning Wi-Fi networks…", new Runnable() {
+            public void run() {
+                try {
+                    android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+                    android.net.wifi.WifiInfo wi = wm.getConnectionInfo();
+                    cur[0] = wi == null ? null : wi.getSSID();
+                    Map<String, List<android.net.wifi.ScanResult>> by = new LinkedHashMap<>();
+                    for (android.net.wifi.ScanResult sr : wm.getScanResults()) {
+                        if (sr.SSID == null || sr.SSID.isEmpty()) continue;
+                        List<android.net.wifi.ScanResult> l = by.get(sr.SSID);
+                        if (l == null) { l = new ArrayList<>(); by.put(sr.SSID, l); }
+                        l.add(sr);
+                    }
+                    for (Map.Entry<String, List<android.net.wifi.ScanResult>> e : by.entrySet()) {
+                        java.util.Set<String> kinds = new java.util.HashSet<>();
+                        int best = -200, level = Finding.OK;
+                        StringBuilder why = new StringBuilder();
+                        for (android.net.wifi.ScanResult sr : e.getValue()) {
+                            String cap = sr.capabilities == null ? "" : sr.capabilities;
+                            String kind;
+                            if (cap.contains("WEP")) kind = "WEP";
+                            else if (cap.contains("SAE") || cap.contains("WPA3")) kind = "WPA3";
+                            else if (cap.contains("WPA2") || cap.contains("RSN")) kind = "WPA2";
+                            else if (cap.contains("WPA")) kind = "WPA";
+                            else if (cap.contains("OWE")) kind = "OWE";
+                            else kind = "OPEN";
+                            kinds.add(kind);
+                            best = Math.max(best, sr.level);
+                            if (kind.equals("OPEN") || kind.equals("WEP")) level = Finding.HIGH;
+                            else if (kind.equals("WPA") && level < Finding.MED) level = Finding.MED;
+                            else if (cap.contains("WPS") && level < Finding.LOW) level = Finding.LOW;
+                        }
+                        why.append("Security: ").append(kinds).append("  •  signal ").append(best).append(" dBm");
+                        if (level == Finding.HIGH) why.append("\nOpen or weak: anyone nearby can read what you send. Avoid banking and logins.");
+                        if (kinds.size() > 1) { why.append("\nSame name with different security types: could be a fake twin hotspot."); level = Math.max(level, Finding.MED); }
+                        Finding f = new Finding(e.getKey() + (e.getKey().equals(cur[0] == null ? "" : cur[0].replace("\"", "")) ? "  (connected)" : ""), why.toString(), level);
+                        f.size = 0;
+                        f.pkg = null;
+                        out.add(f);
+                    }
+                    Collections.sort(out, new Comparator<Finding>() { public int compare(Finding a, Finding b) { return b.level - a.level; } });
+                } catch (SecurityException se) { cur[0] = "permission"; }
+                catch (Exception ex) { cur[0] = "error"; }
+            }
+        }, new Runnable() {
+            public void run() {
+                if ("permission".equals(cur[0])) { summary("Wi-Fi scan blocked. Turn on Location in quick settings and try again.", ORANGE); return; }
+                int bad = 0;
+                for (Finding f : out) if (f.level >= Finding.MED) bad++;
+                summary(out.isEmpty() ? "No networks found. Turn on Wi-Fi and Location." : out.size() + " networks, " + bad + " risky", bad == 0 ? GREEN : ORANGE);
+                for (Finding f : out) body.addView(findingRow(f, false, null));
+            }
+        });
+    }
+
+    // ---- clipboard guard
+    void clipboard() {
+        LinearLayout c = card();
+        String text = "";
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            android.content.ClipData cd = cm.getPrimaryClip();
+            if (cd != null && cd.getItemCount() > 0 && cd.getItemAt(0).coerceToText(this) != null) text = cd.getItemAt(0).coerceToText(this).toString().trim();
+        } catch (Exception ignored) { }
+        if (text.isEmpty()) {
+            c.addView(tv("✓ Clipboard is empty", 16, GREEN, true));
+            c.addView(tv("Copied passwords, OTPs and card numbers stay readable by other apps until something else is copied. Come back here after copying sensitive data.", 12, MUTED, false));
+            body.addView(c);
+            return;
+        }
+        String kind = "Text";
+        int lvl = Finding.OK;
+        String digits = text.replaceAll("[ -]", "");
+        if (text.matches("(?i)https?://\\S+")) { kind = "Link"; lvl = Finding.LOW; }
+        else if (text.matches("\\d{4,8}")) { kind = "Looks like an OTP / PIN"; lvl = Finding.HIGH; }
+        else if (digits.matches("\\d{13,19}")) { kind = "Looks like a card number"; lvl = Finding.HIGH; }
+        else if (text.matches("[\\w.+-]+@[\\w-]+\\.[\\w.]+")) { kind = "E-mail address"; lvl = Finding.LOW; }
+        else if (text.length() >= 8 && text.length() <= 40 && !text.contains(" ") && text.matches(".*\\d.*") && text.matches(".*[A-Za-z].*")) { kind = "May be a password"; lvl = Finding.MED; }
+        final String shown = text.length() <= 4 ? "••••" : text.substring(0, 3) + "••••••" + " (" + text.length() + " characters)";
+        c.addView(tv(kind, 16, levelColor(lvl), true));
+        c.addView(tv("Preview: " + shown, 13, MUTED, false));
+        c.addView(btn("Clear clipboard now", RED, new View.OnClickListener() {
+            public void onClick(View v) {
+                try {
+                    android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (Build.VERSION.SDK_INT >= 28) cm.clearPrimaryClip(); else cm.setPrimaryClip(android.content.ClipData.newPlainText("", ""));
+                    toast("Clipboard cleared");
+                    render("Clipboard guard", new Runnable() { public void run() { clipboard(); } });
+                } catch (Exception e) { toast("Could not clear: " + e.getMessage()); }
+            }
+        }));
+        if (kind.equals("Link")) {
+            final String link = text;
+            c.addView(btn("Check this link", PRIMARY, new View.OnClickListener() {
+                public void onClick(View v) { push("Link checker", new Runnable() { public void run() { linkCheck(link); } }); }
+            }));
+        }
+        body.addView(c);
+    }
+
+    // ---- tracker detector
+    static final String[][] TRACKERS = {
+            {"com.appsflyer.", "AppsFlyer"}, {"com.adjust.sdk.", "Adjust"}, {"com.facebook.ads.", "Facebook Audience Network"},
+            {"com.google.android.gms.ads.", "Google Ads"}, {"com.google.android.gms.measurement.", "Google Analytics"},
+            {"com.flurry.", "Flurry"}, {"com.mixpanel.", "Mixpanel"}, {"com.unity3d.ads.", "Unity Ads"}, {"com.applovin.", "AppLovin"},
+            {"com.ironsource.", "ironSource"}, {"com.inmobi.", "InMobi"}, {"com.chartboost.", "Chartboost"}, {"com.vungle.", "Vungle"},
+            {"io.branch.", "Branch"}, {"com.amplitude.", "Amplitude"}, {"com.onesignal.", "OneSignal"}, {"com.clevertap.", "CleverTap"},
+            {"com.moengage.", "MoEngage"}, {"com.startapp.", "StartApp"}, {"com.mopub.", "MoPub"}, {"com.bytedance.sdk.openadsdk.", "Pangle (TikTok ads)"}};
+
+    void trackers() {
+        final List<Finding> out = new ArrayList<>();
+        work("Looking for ad & analytics SDKs…", new Runnable() {
+            public void run() {
+                PackageManager pm = getPackageManager();
+                int fl = PackageManager.GET_ACTIVITIES | PackageManager.GET_SERVICES | PackageManager.GET_RECEIVERS | PackageManager.GET_PROVIDERS;
+                for (PackageInfo pi : pm.getInstalledPackages(fl)) {
+                    ApplicationInfo ai = pi.applicationInfo;
+                    if (ai == null || (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0 || pi.packageName.equals(getPackageName())) continue;
+                    java.util.Set<String> found = new java.util.TreeSet<>();
+                    List<String> names = new ArrayList<>();
+                    if (pi.activities != null) for (android.content.pm.ActivityInfo x : pi.activities) names.add(x.name);
+                    if (pi.services != null) for (android.content.pm.ServiceInfo x : pi.services) names.add(x.name);
+                    if (pi.receivers != null) for (android.content.pm.ActivityInfo x : pi.receivers) names.add(x.name);
+                    if (pi.providers != null) for (android.content.pm.ProviderInfo x : pi.providers) names.add(x.name);
+                    for (String n : names) if (n != null) for (String[] t : TRACKERS) if (n.startsWith(t[0])) found.add(t[1]);
+                    if (!found.isEmpty()) {
+                        Finding f = new Finding(String.valueOf(pm.getApplicationLabel(ai)), found.size() + " SDK(s): " + found, found.size() >= 3 ? Finding.MED : Finding.LOW);
+                        f.pkg = pi.packageName;
+                        out.add(f);
+                    }
+                }
+                Collections.sort(out, new Comparator<Finding>() { public int compare(Finding a, Finding b) { return b.detail.length() - a.detail.length(); } });
+            }
+        }, new Runnable() {
+            public void run() {
+                summary(out.size() + " apps contain known ad / analytics SDKs", out.isEmpty() ? GREEN : ORANGE);
+                body.addView(tv("Found by reading each app's declared components. Trackers are common and not malware; this shows who may collect usage data. An app can also include SDKs that do not appear here.", 12, MUTED, false));
+                for (Finding f : out) body.addView(findingRow(f, true, null));
             }
         });
     }

@@ -35,3 +35,10 @@ Share-to-CleanGuard link check (share a link from WhatsApp/SMS/browser straight 
 - Tests: `cd tests && mvn test` (Robolectric smoke test that opens every screen).
 
 Limits: no real-time protection (Android does not let ordinary apps watch installs/files in the background), and no virus-signature engine.
+
+## v2.1.0
+- 5 themes (Dark, AMOLED, Light, Ocean, Sunset) in Settings / Appearance
+- Wi-Fi safety: open, WEP, WPA and fake-twin hints (needs Location permission, nothing leaves the phone)
+- Clipboard guard: spots OTPs, card numbers, links and password-like text; one-tap clear
+- Tracker detector: lists apps containing known ad/analytics SDKs
+- Launcher shortcuts: long-press the icon for "Boost RAM" and "Scan now"

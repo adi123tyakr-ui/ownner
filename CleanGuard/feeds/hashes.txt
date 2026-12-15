@@ -1,0 +1,4 @@
+# CleanGuard hash list (SHA-256, one per line; text after the hash is ignored).
+# The app downloads this file by itself, so editing it on GitHub updates every phone without reinstalling.
+# Only add hashes of files you have verified as malicious.
+275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f  EICAR antivirus test file (harmless)

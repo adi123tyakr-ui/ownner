@@ -16,11 +16,11 @@ if [ ! -f "$KS" ]; then
   keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias key -dname "CN=CleanGuard Debug" -keyalg RSA -keysize 2048 -validity 10000 >/dev/null 2>&1
 fi
 rm -rf build; mkdir -p build/cls
-aapt package -f -M AndroidManifest.xml -I "$AJ" --min-sdk-version 26 --target-sdk-version 34 \
-  --version-code 1 --version-name 1.0.0 -F build/unsigned.apk
+aapt package -f -M AndroidManifest.xml -I "$AJ" --min-sdk-version 23 --target-sdk-version 34 \
+  --version-code 2 --version-name 1.1.0 -F build/unsigned.apk
 javac --release 8 -nowarn -encoding UTF-8 -cp "$AJ" -d build/cls src/com/cleanguard/app/*.java 2>&1 | grep -v '^Note\|warning: \[options\]' || true
-dalvik-exchange --dex --min-sdk-version=26 --output=build/classes.dex build/cls
+dalvik-exchange --dex --min-sdk-version=23 --output=build/classes.dex build/cls
 (cd build && zip -q -X unsigned.apk classes.dex)
 zipalign -f -p 4 build/unsigned.apk build/aligned.apk
-apksigner sign --ks "$KS" --ks-pass pass:android --ks-key-alias key --key-pass pass:android --min-sdk-version 26 --out build/cleanguard.apk build/aligned.apk
-apksigner verify --min-sdk-version 26 build/cleanguard.apk && echo "OK: build/cleanguard.apk ($(stat -c %s build/cleanguard.apk) bytes)"
+apksigner sign --ks "$KS" --ks-pass pass:android --ks-key-alias key --key-pass pass:android --min-sdk-version 23 --out build/cleanguard.apk build/aligned.apk
+apksigner verify --min-sdk-version 23 build/cleanguard.apk && echo "OK: build/cleanguard.apk ($(stat -c %s build/cleanguard.apk) bytes)"

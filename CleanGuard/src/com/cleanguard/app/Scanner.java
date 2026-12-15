@@ -38,7 +38,7 @@ final class Scanner {
 
     /** SHA-256 values (one per line, # comments) from Download/cleanguard-hashes.txt or app storage. */
     static Set<String> blocklist(Context c) {
-        Set<String> s = new HashSet<>();
+        Set<String> s = new HashSet<>(Defs.load(c));
         File[] files = {
                 new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "cleanguard-hashes.txt"),
                 new File(c.getFilesDir(), "hashes.txt")};

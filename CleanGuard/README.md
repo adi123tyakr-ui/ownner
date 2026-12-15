@@ -4,6 +4,15 @@ Features: app risk scan (sideloaded apps, SMS/accessibility/device-admin/overlay
 
 **Honest limits:** no internet permission and no virus-signature database, so it is not a replacement for a real antivirus. It flags risky behaviour and matches hashes you provide in `Download/cleanguard-hashes.txt`. Keep Google Play Protect on.
 
-Install: download `cleanguard-v1.0.0.apk`, allow "Install unknown apps", install, grant "All files access" when asked.
+Install: download `cleanguard-latest.apk`, allow "Install unknown apps", install, grant "All files access" when asked.
 
 Build: `apt install aapt apksigner zipalign dalvik-exchange` then `./build.sh` (needs a JDK 17+). The debug signing key is created outside the repo.
+
+## v1.1: no reinstall needed for new threat data
+
+- **Auto-updating threat definitions:** SHA-256 hash lists are downloaded automatically (on app start and about once a day on Wi-Fi) from GitHub (`feeds/hashes.txt` in this folder; edit it on GitHub and every phone picks it up), abuse.ch MalwareBazaar, and any https list you add in Settings. Installed apps and APK files are matched against them.
+- **VirusTotal lookup (optional):** add your own free API key; only the file hash is sent.
+- **Link checker** (offline phishing heuristics), **permission manager**, **unused apps** (needs Usage access), **RAM view**, **app update check** (`latest.json`).
+- Works on Android 6+ (minSdk 23); layout is dp-based, respects system bars/notches and uses a centred column on tablets/landscape.
+- Internet is used only for downloading lists/update info over https. No files or personal data are uploaded.
+- The MalwareBazaar source is a public feed that may change or rate-limit; failures are shown per source in Threat definitions.

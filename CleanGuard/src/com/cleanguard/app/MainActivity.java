@@ -1,7 +1,18 @@
 package com.cleanguard.app;
 
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.app.AlertDialog;
+import android.app.AppOpsManager;
+import android.app.usage.UsageStats;
+import android.app.usage.UsageStatsManager;
+import android.widget.EditText;
+import android.text.InputType;
+import android.widget.FrameLayout;
+import android.view.WindowInsets;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.json.JSONObject;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -63,19 +74,35 @@ public class MainActivity extends Activity {
         prefs = getSharedPreferences("cg", MODE_PRIVATE);
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
-        LinearLayout root = new LinearLayout(this);
+        final LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
+                v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop() > 0 ? 0 : 0, in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+                return in;
+            }
+        });
         titleTv = tv("CleanGuard", 20, TEXT, true);
-        titleTv.setPadding(dp(20), dp(36), dp(20), dp(12));
+        titleTv.setPadding(dp(20), dp(30), dp(20), dp(12));
         root.addView(titleTv);
         ScrollView sv = new ScrollView(this);
+        sv.setFillViewport(false);
         body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(14), 0, dp(14), dp(24));
-        sv.addView(body);
+        // Phones use the full width; tablets / landscape get a centred column at most 640dp wide.
+        int screenW = getResources().getDisplayMetrics().widthPixels;
+        int maxW = dp(640);
+        FrameLayout.LayoutParams bp = new FrameLayout.LayoutParams(Math.min(screenW, maxW), -2, Gravity.CENTER_HORIZONTAL);
+        sv.addView(body, bp);
         root.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
         setContentView(root);
+        root.requestApplyInsets();
+        UpdateJob.schedule(this);
+        if (prefs.getBoolean("auto", true) && Defs.stale(this)) {
+            bg.execute(new Runnable() { public void run() { try { Defs.update(MainActivity.this); } catch (Throwable ignored) { } } });
+        }
         push("CleanGuard", new Runnable() { public void run() { home(); } });
     }
 
@@ -263,7 +290,13 @@ public class MainActivity extends Activity {
         addMenu("🐘  Large files", "Large files", new Runnable() { public void run() { bigFiles(); } });
         addMenu("📲  App manager", "App manager", new Runnable() { public void run() { appManager(); } });
         addMenu("🔐  Device security check", "Device security", new Runnable() { public void run() { device(); } });
-        addMenu("💾  Storage", "Storage", new Runnable() { public void run() { storage(); } });
+        addMenu("🔗  Link checker (phishing)", "Link checker", new Runnable() { public void run() { linkCheck(); } });
+        addMenu("🔑  Permission manager", "Permissions", new Runnable() { public void run() { permissions(); } });
+        addMenu("💤  Unused apps", "Unused apps", new Runnable() { public void run() { unused(); } });
+        addMenu("🌐  Threat definitions (auto-update)", "Threat definitions", new Runnable() { public void run() { defsScreen(); } });
+        addMenu("💾  Storage & memory", "Storage", new Runnable() { public void run() { storage(); } });
+        addMenu("⚙️  Settings", "Settings", new Runnable() { public void run() { settings(); } });
+        addMenu("⬆️  Check for app update", "App update", new Runnable() { public void run() { appUpdate(); } });
         addMenu("ℹ️  About & honest limits", "About", new Runnable() { public void run() { about(); } });
     }
 
@@ -297,7 +330,32 @@ public class MainActivity extends Activity {
                 public void onClick(View v) { startActivity(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + pkg))); }
             }));
         }
+        if (!prefs.getString("vt_key", "").isEmpty() && (f.pkg != null || f.path != null)) {
+            c.addView(btn("Check on VirusTotal", CARD, new View.OnClickListener() {
+                public void onClick(View v) { vtLookup(f); }
+            }));
+        }
         return c;
+    }
+
+    void vtLookup(final Finding f) {
+        toast("Asking VirusTotal…");
+        bg.execute(new Runnable() {
+            public void run() {
+                String r;
+                try {
+                    File file = null;
+                    if (f.path != null) file = new File(f.path);
+                    else if (f.pkg != null) file = new File(getPackageManager().getApplicationInfo(f.pkg, 0).sourceDir);
+                    final String res = Net.virusTotal(Util.sha256(file), prefs.getString("vt_key", ""));
+                    r = res;
+                } catch (Exception e) { r = "Lookup failed: " + e.getMessage(); }
+                final String msg = r;
+                ui.post(new Runnable() { public void run() {
+                    new AlertDialog.Builder(MainActivity.this).setTitle(f.title).setMessage(msg).setPositiveButton("OK", null).show();
+                } });
+            }
+        });
     }
 
     void deleteBar(final List<Finding> items, final Runnable refresh) {
@@ -588,6 +646,19 @@ public class MainActivity extends Activity {
     void storage() {
         addBar("Internal storage", Environment.getDataDirectory());
         addBar("Shared storage", Environment.getExternalStorageDirectory());
+        try {
+            ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+            ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
+            am.getMemoryInfo(mi);
+            LinearLayout rc = card();
+            rc.addView(tv("Memory (RAM)", 15, TEXT, true));
+            ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+            pb.setMax(1000);
+            pb.setProgress((int) ((mi.totalMem - mi.availMem) * 1000 / Math.max(mi.totalMem, 1)));
+            rc.addView(pb);
+            rc.addView(tv(Util.size(mi.totalMem - mi.availMem) + " used of " + Util.size(mi.totalMem) + " • " + Util.size(mi.availMem) + " free", 12, MUTED, false));
+            body.addView(rc);
+        } catch (Exception ignored) { }
         body.addView(btn("Open system storage settings", PRIMARY, new View.OnClickListener() {
             public void onClick(View v) { startActivity(new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS)); }
         }));
@@ -655,6 +726,242 @@ public class MainActivity extends Activity {
         if (a != null) { h = m = lo = 0; for (Finding x : a) { if (x.level >= 3) h++; else if (x.level == 2) m++; else lo++; } e.putInt("high_a", h).putInt("med_a", m).putInt("low_a", lo); }
         if (f != null) { h2 = m2 = lo2 = 0; for (Finding x : f) { if (x.level >= 3) h2++; else if (x.level == 2) m2++; else lo2++; } e.putInt("high_f", h2).putInt("med_f", m2).putInt("low_f", lo2); }
         e.putInt("high", h + h2).putInt("med", m + m2).putInt("low", lo + lo2).putLong("time", System.currentTimeMillis()).apply();
+    }
+
+
+    // ------------------------------------------------------------------ link checker
+    void linkCheck() {
+        LinearLayout c = card();
+        c.addView(tv("Paste a link (SMS, WhatsApp, e-mail) to check it for phishing signs.", 13, MUTED, false));
+        final EditText in = new EditText(this);
+        in.setHint("https://…");
+        in.setTextColor(TEXT);
+        in.setHintTextColor(MUTED);
+        in.setInputType(InputType.TYPE_TEXT_VARIATION_URI);
+        c.addView(in);
+        final LinearLayout res = new LinearLayout(this);
+        res.setOrientation(LinearLayout.VERTICAL);
+        c.addView(btn("Check link", PRIMARY, new View.OnClickListener() {
+            public void onClick(View v) {
+                res.removeAllViews();
+                String t = in.getText().toString().trim();
+                if (t.isEmpty()) { toast("Paste a link first"); return; }
+                int[] lvl = new int[1];
+                List<String> why = LinkCheck.check(t, lvl);
+                res.addView(tv(levelName(lvl[0]), 18, levelColor(lvl[0]), true));
+                res.addView(tv(why.isEmpty() ? "No phishing signs found. This is a quick local check, so stay careful with links that ask for passwords, OTP or money." : "• " + Scanner.join(why).replace(" • ", "\n• "), 13, MUTED, false));
+            }
+        }));
+        c.addView(res);
+        body.addView(c);
+    }
+
+    // ------------------------------------------------------------------ permission manager
+    void permissions() {
+        final Map<String, List<Finding>> map = new LinkedHashMap<>();
+        final String[][] groups = {{"Camera", "CAMERA"}, {"Microphone", "RECORD_AUDIO"}, {"Location", "ACCESS_FINE_LOCATION"},
+                {"Contacts", "READ_CONTACTS"}, {"SMS", "READ_SMS"}, {"Call log", "READ_CALL_LOG"}, {"Phone", "READ_PHONE_STATE"},
+                {"Draw over apps", "SYSTEM_ALERT_WINDOW"}};
+        work("Reading permissions…", new Runnable() {
+            public void run() {
+                PackageManager pm = getPackageManager();
+                for (String[] g : groups) map.put(g[0], new ArrayList<Finding>());
+                for (PackageInfo pi : pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)) {
+                    ApplicationInfo ai = pi.applicationInfo;
+                    if (ai == null || pi.requestedPermissions == null || pi.packageName.equals(getPackageName())) continue;
+                    if ((ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0 && (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0) continue;
+                    for (String[] g : groups) {
+                        for (int i = 0; i < pi.requestedPermissions.length; i++) {
+                            if (!pi.requestedPermissions[i].equals("android.permission." + g[1])) continue;
+                            boolean granted = pi.requestedPermissionsFlags != null && (pi.requestedPermissionsFlags[i] & PackageInfo.REQUESTED_PERMISSION_GRANTED) != 0;
+                            if (!granted) continue;
+                            Finding f = new Finding(String.valueOf(pm.getApplicationLabel(ai)), pi.packageName, Finding.OK);
+                            f.pkg = pi.packageName;
+                            map.get(g[0]).add(f);
+                        }
+                    }
+                }
+            }
+        }, new Runnable() {
+            public void run() {
+                body.addView(tv("Apps that currently have each permission granted. Tap a group to see them.", 12, MUTED, false));
+                for (final Map.Entry<String, List<Finding>> e : map.entrySet()) {
+                    final LinearLayout c = card();
+                    c.addView(tv(e.getKey() + "  •  " + e.getValue().size() + " app(s)", 15, TEXT, true));
+                    final LinearLayout list = new LinearLayout(MainActivity.this);
+                    list.setOrientation(LinearLayout.VERTICAL);
+                    list.setVisibility(View.GONE);
+                    for (final Finding f : e.getValue()) {
+                        TextView t = tv("› " + f.title, 14, PRIMARY, false);
+                        t.setPadding(0, dp(8), 0, dp(4));
+                        t.setOnClickListener(new View.OnClickListener() {
+                            public void onClick(View v) { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + f.pkg))); }
+                        });
+                        list.addView(t);
+                    }
+                    c.addView(list);
+                    c.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { list.setVisibility(list.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE); }
+                    });
+                    body.addView(c);
+                }
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------ unused apps
+    boolean usageOk() {
+        try {
+            AppOpsManager ao = (AppOpsManager) getSystemService(Context.APP_OPS_SERVICE);
+            return ao.checkOpNoThrow("android:get_usage_stats", android.os.Process.myUid(), getPackageName()) == AppOpsManager.MODE_ALLOWED;
+        } catch (Exception e) { return false; }
+    }
+
+    void unused() {
+        if (!usageOk()) {
+            LinearLayout c = card();
+            c.addView(tv("To see when apps were last used, allow 'Usage access' for CleanGuard. It only reads app names and last-used dates on the phone.", 13, MUTED, false));
+            c.addView(btn("Open usage access settings", PRIMARY, new View.OnClickListener() {
+                public void onClick(View v) { startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)); }
+            }));
+            body.addView(c);
+            return;
+        }
+        final List<Finding> list = new ArrayList<>();
+        work("Checking app usage…", new Runnable() {
+            public void run() {
+                PackageManager pm = getPackageManager();
+                UsageStatsManager um = (UsageStatsManager) getSystemService(Context.USAGE_STATS_SERVICE);
+                long now = System.currentTimeMillis();
+                Map<String, Long> lastUsed = new LinkedHashMap<>();
+                for (UsageStats u : um.queryUsageStats(UsageStatsManager.INTERVAL_YEARLY, now - 365L * 86400000L, now)) {
+                    Long old = lastUsed.get(u.getPackageName());
+                    if (old == null || u.getLastTimeUsed() > old) lastUsed.put(u.getPackageName(), u.getLastTimeUsed());
+                }
+                for (PackageInfo pi : pm.getInstalledPackages(0)) {
+                    ApplicationInfo ai = pi.applicationInfo;
+                    if (ai == null || (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0 || pi.packageName.equals(getPackageName())) continue;
+                    Long lu = lastUsed.get(pi.packageName);
+                    long ref = lu == null || lu == 0 ? pi.firstInstallTime : lu;
+                    long days = (now - ref) / 86400000L;
+                    if (days >= 30) {
+                        Finding f = new Finding(String.valueOf(pm.getApplicationLabel(ai)), "Not used for " + days + " days" + (lu == null || lu == 0 ? " (never opened)" : ""), days > 90 ? Finding.MED : Finding.LOW);
+                        f.pkg = pi.packageName;
+                        f.size = ai.sourceDir == null ? 0 : new File(ai.sourceDir).length();
+                        list.add(f);
+                    }
+                }
+                Collections.sort(list, new Comparator<Finding>() { public int compare(Finding a, Finding b) { return Long.compare(b.size, a.size); } });
+            }
+        }, new Runnable() {
+            public void run() {
+                summary(list.isEmpty() ? "✓ No apps unused for 30+ days" : list.size() + " apps not used for 30+ days", list.isEmpty() ? GREEN : ORANGE);
+                for (Finding f : list) body.addView(findingRow(f, true, null));
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------ threat definitions & updates
+    void defsScreen() {
+        LinearLayout c = card();
+        long t = Defs.lastUpdate(this);
+        int n = Defs.load(this).size();
+        c.addView(tv(n + " known-bad hashes loaded", 18, n > 0 ? GREEN : ORANGE, true));
+        c.addView(tv("Last update: " + (t == 0 ? "never" : new Date(t).toString()) + "\nAuto-update: " + (prefs.getBoolean("auto", true) ? "ON (about once a day on Wi-Fi, and on app start)" : "OFF"), 12, MUTED, false));
+        body.addView(c);
+        body.addView(tv("Sources (the app downloads these itself, so you never have to reinstall it for new data):", 12, MUTED, false));
+        for (String[] s : Defs.sources(this)) {
+            LinearLayout sc = card();
+            sc.addView(tv(s[0], 13, TEXT, true));
+            sc.addView(tv(s[1], 11, MUTED, false));
+            body.addView(sc);
+        }
+        body.addView(btn("Update definitions now", PRIMARY, new View.OnClickListener() {
+            public void onClick(View v) {
+                final String[] rep = new String[1];
+                work("Downloading definitions…", new Runnable() { public void run() { rep[0] = Defs.update(MainActivity.this); } },
+                        new Runnable() { public void run() { defsScreen(); summary(rep[0], TEXT); } });
+            }
+        }));
+    }
+
+    void settings() {
+        LinearLayout c = card();
+        c.addView(tv("Auto-update threat definitions", 15, TEXT, true));
+        CheckBox auto = new CheckBox(this);
+        auto.setText("Update automatically (needs internet)");
+        auto.setTextColor(TEXT);
+        auto.setChecked(prefs.getBoolean("auto", true));
+        auto.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(CompoundButton b, boolean on) { prefs.edit().putBoolean("auto", on).apply(); }
+        });
+        c.addView(auto);
+        body.addView(c);
+
+        LinearLayout f = card();
+        f.addView(tv("Your own hash lists (https links, one per line)", 15, TEXT, true));
+        f.addView(tv("Any GitHub raw link or text/CSV file that contains SHA-256 hashes works.", 12, MUTED, false));
+        final EditText feeds = new EditText(this);
+        feeds.setText(prefs.getString("custom_feeds", ""));
+        feeds.setTextColor(TEXT);
+        feeds.setHint("https://raw.githubusercontent.com/…");
+        feeds.setHintTextColor(MUTED);
+        feeds.setMinLines(3);
+        feeds.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_VARIATION_URI);
+        f.addView(feeds);
+        body.addView(f);
+
+        LinearLayout v = card();
+        v.addView(tv("VirusTotal (optional)", 15, TEXT, true));
+        v.addView(tv("Add your own free API key from virustotal.com to look up apps and files by hash. Only the hash is sent, never the file.", 12, MUTED, false));
+        final EditText key = new EditText(this);
+        key.setText(prefs.getString("vt_key", ""));
+        key.setTextColor(TEXT);
+        key.setHint("API key");
+        key.setHintTextColor(MUTED);
+        key.setSingleLine(true);
+        v.addView(key);
+        body.addView(v);
+
+        body.addView(btn("Save settings", GREEN, new View.OnClickListener() {
+            public void onClick(View x) {
+                prefs.edit().putString("custom_feeds", feeds.getText().toString()).putString("vt_key", key.getText().toString().trim()).apply();
+                toast("Saved");
+            }
+        }));
+    }
+
+    void appUpdate() {
+        final String[] res = new String[3];
+        work("Checking for a newer version…", new Runnable() {
+            public void run() {
+                try {
+                    String t = Net.text(Defs.LATEST_JSON, 1 << 16);
+                    if (t == null) { res[0] = "none"; return; }
+                    JSONObject j = new JSONObject(t);
+                    res[0] = String.valueOf(j.getInt("versionCode"));
+                    res[1] = j.optString("versionName");
+                    res[2] = j.getString("apk");
+                } catch (Exception e) { res[0] = "error"; res[1] = e.getMessage(); }
+            }
+        }, new Runnable() {
+            public void run() {
+                int mine = 0;
+                String mineName = "";
+                try { PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0); mine = pi.versionCode; mineName = pi.versionName; } catch (Exception ignored) { }
+                if ("error".equals(res[0])) { summary("Could not check: " + res[1], RED); return; }
+                if ("none".equals(res[0])) { summary("No update information published yet", MUTED); return; }
+                int latest = Integer.parseInt(res[0]);
+                if (latest > mine) {
+                    summary("Update available: " + res[1] + " (you have " + mineName + ")", ORANGE);
+                    final String url = res[2];
+                    body.addView(btn("Download update", PRIMARY, new View.OnClickListener() {
+                        public void onClick(View v) { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+                    }));
+                } else summary("✓ You have the latest version (" + mineName + ")", GREEN);
+                body.addView(tv("Threat definitions update by themselves; this only matters for new app features.", 12, MUTED, false));
+            }
+        });
     }
 
     // ------------------------------------------------------------------ about

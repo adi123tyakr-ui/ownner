@@ -123,4 +123,20 @@ class LearningTest {
         Curriculum.roleplays.forEach { r -> val m = Modes.of(r.id); assertEquals(r.id, m.id); assertEquals(r.opener, m.opener); assertTrue(Modes.isRoleplay(r.id)) }
         assertEquals(EnglishContent.modes.first().id, Modes.of("nope").id)
     }
+
+    @Test fun dailyChallengeIsStablePerDay() {
+        Level.entries.forEach { l ->
+            val a = DailyChallenge.forDay(20000, l)
+            assertEquals(8, a.size); assertEquals(a, DailyChallenge.forDay(20000, l))
+            assertTrue(a.none { it is Ex.Speak })
+            assertNotEquals(a, DailyChallenge.forDay(20001, l))
+        }
+    }
+
+    @Test fun downloadRateText() {
+        val mb = 1_048_576L
+        assertEquals("", com.jarvisx.ai.DownloadText.rate(0, 100 * mb, 0))
+        assertEquals("2.0 MB/s · 45 s left", com.jarvisx.ai.DownloadText.rate(10 * mb, 100 * mb, 2 * mb))
+        assertEquals("1.0 MB/s · 16 min left", com.jarvisx.ai.DownloadText.rate(0, 1000 * mb, mb))
+    }
 }

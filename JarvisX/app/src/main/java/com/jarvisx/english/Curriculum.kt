@@ -393,3 +393,11 @@ object Modes {
     }
     fun isRoleplay(id: String) = Curriculum.roleplays.any { it.id == id }
 }
+
+/** A short mixed quiz that is the same for the whole day and changes the next day. No microphone needed. */
+object DailyChallenge {
+    fun forDay(epochDay: Long, level: Level): List<Ex> {
+        val pool = Curriculum.lessons(level).flatMap { it.exercises } + Curriculum.grammar.flatMap { it.practice }
+        return pool.filter { it !is Ex.Speak }.shuffled(kotlin.random.Random(epochDay * 31 + level.ordinal)).take(8)
+    }
+}

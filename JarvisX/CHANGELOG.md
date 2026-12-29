@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — Downloads and daily challenge
+- Fixed: downloading two models at once made one progress bar jump up and down. Each model now has its own progress, and a second tap can no longer write the same file twice.
+- Downloads show percent, speed and time left, can be paused and resumed, keep running when you leave the Models screen, and the partial file can be deleted.
+- The download dialog warns you on mobile data or a metered network. The free-space check counts other running downloads.
+- New: Daily challenge on Home, 8 mixed questions that change each day, with a bonus 10 XP once a day.
+
 ## 0.3.0 — Redesign and English learning
 **Design**
 - A new colour system with Dark, Light and Follow-system themes, saved across restarts. Every text/background pair is tested for WCAG AA contrast, which fixes the dark-on-dark and blue-on-navy text.

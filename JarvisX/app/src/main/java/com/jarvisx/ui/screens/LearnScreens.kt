@@ -88,6 +88,20 @@ fun LearnHubScreen(hub: Hub, go: (String) -> Unit) {
     }
 }
 
+@Composable
+fun DailyChallengeScreen(hub: Hub, back: () -> Unit) {
+    val level by hub.settings.flow(Settings.ENGLISH_LEVEL, "").collectAsState("")
+    val events by hub.learning.events.collectAsState(null)
+    val loaded = events
+    if (level.isEmpty() || loaded == null) return
+    val today = remember { LocalDate.now() }
+    // Fixed on entry: finishing must not turn this run into a "repeat" halfway through.
+    val repeat = remember { loaded.any { it.kind == "daily" && it.ref == today.toString() } }
+    val ex = remember { DailyChallenge.forDay(today.toEpochDay(), Level.of(level)) }
+    ExercisePlayer(hub, "Daily challenge", if (repeat) "Practice run: today's bonus is already counted." else "8 mixed questions with a bonus 10 XP.",
+        ex, if (repeat) "practice" else "daily", today.toString(), "Grammar", back)
+}
+
 // ---------------- Path ----------------
 
 @Composable

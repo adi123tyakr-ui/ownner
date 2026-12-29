@@ -37,11 +37,11 @@ import java.util.Date
 @Composable
 fun ModelsScreen(hub: Hub, back: () -> Unit) {
     val state by hub.llm.state.collectAsState()
-    val dl by hub.models.download.collectAsState()
+    val downloads by hub.models.downloads.collectAsState()
     var installed by remember { mutableStateOf(hub.models.installed()) }
     var ask by remember { mutableStateOf<Pair<ModelSpec, Long>?>(null) }
     var del by remember { mutableStateOf<InstalledModel?>(null) }
-    var job by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var discarded by remember { mutableIntStateOf(0) }
     val ctx = LocalContext.current
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) hub.launch {
@@ -51,7 +51,7 @@ fun ModelsScreen(hub: Hub, back: () -> Unit) {
             installed = hub.models.installed()
         }
     }
-    LaunchedEffect(dl?.finished) { installed = runCatching { hub.models.installed() }.getOrDefault(emptyList()) }
+    LaunchedEffect(downloads.values.count { it.finished }) { installed = runCatching { hub.models.installed() }.getOrDefault(emptyList()) }
     Screen("AI Models", back) {
         item {
             JCard {
@@ -82,18 +82,26 @@ fun ModelsScreen(hub: Hub, back: () -> Unit) {
             JCard {
                 Row(verticalAlignment = Alignment.CenterVertically) { Text(s.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f)); Pill(s.profile, if (fits) JX.Green else JX.Amber) }
                 Muted("${s.note}\n≈${s.approxMb} MB download · needs ~${s.minRamMb / 1000} GB RAM" + if (!fits) " · may be too big for this phone" else "")
-                val d = dl
-                if (d != null && d.id == s.id && !d.finished && d.error == null && d.total > 0) {
-                    LinearProgressIndicator(progress = { d.done.toFloat() / d.total }, Modifier.fillMaxWidth(), color = JX.Cyan, trackColor = JX.Line)
-                    Row { Muted("${d.done / 1_048_576} / ${d.total / 1_048_576} MB", Modifier.weight(1f)); TextButton(onClick = { job?.cancel() }) { Text("Cancel") } }
+                val d = downloads[s.id]
+                if (d != null && d.active) {
+                    if (d.total > 0) {
+                        LinearProgressIndicator(progress = { d.done.toFloat() / d.total }, Modifier.fillMaxWidth(), color = JX.Cyan, trackColor = JX.Line)
+                        Muted("${d.done * 100 / d.total}% · ${d.done / 1_048_576} / ${d.total / 1_048_576} MB")
+                        Muted(com.jarvisx.ai.DownloadText.rate(d.done, d.total, d.speed))
+                    } else { LinearProgressIndicator(Modifier.fillMaxWidth(), color = JX.Cyan, trackColor = JX.Line); Muted("Connecting…") }
+                    GhostButton(if (d.stopping) "Pausing…" else "Pause", Modifier.fillMaxWidth(), enabled = !d.stopping) { hub.models.pause(s.id) }
                 } else {
-                    if (d?.id == s.id && d.error != null) Text(d.error, color = JX.Red)
-                    GhostButton(if (hub.models.fileFor(s).exists()) "Installed" else "Download", Modifier.fillMaxWidth(), enabled = !hub.models.fileFor(s).exists()) {
+                    d?.error?.let { Text(it, color = JX.Red) }
+                    val have = hub.models.fileFor(s).exists()
+                    val part = if (have || discarded < 0) 0L else hub.models.partialBytes(s)
+                    GhostButton(if (have) "Installed" else if (part > 0) "Resume (${part / 1_048_576} MB done)" else "Download", Modifier.fillMaxWidth(), enabled = !have) {
                         hub.launch {
                             if (!hub.settings.isCapEnabled(Capability.INTERNET)) { hub.say("Internet access is off in Access Control"); return@launch }
-                            hub.say("Checking size…"); ask = s to hub.models.remoteSize(s)
+                            hub.say("Checking size…")
+                            runCatching { hub.models.remoteSize(s) }.onSuccess { ask = s to it }.onFailure { hub.say(it.message ?: "Could not reach the server") }
                         }
                     }
+                    if (part > 0) TextButton(onClick = { hub.models.discard(s); discarded++ }) { Text("Delete partial file", color = JX.Red) }
                 }
             }
         }
@@ -115,8 +123,9 @@ fun ModelsScreen(hub: Hub, back: () -> Unit) {
     }
     ask?.let { (s, size) ->
         val mb = size / 1_048_576
-        ConfirmDialog("Download ${s.name}?", "Size: $mb MB from huggingface.co (official ${if (s.id.startsWith("gemma")) "ggml-org/Google" else "Qwen"} repository).\nFree storage: ${hub.models.freeStorageMb()} MB.\nUse Wi-Fi to avoid mobile data charges. The file is checked (GGUF format + SHA-256) after download.", "Download", onDismiss = { ask = null }) {
-            ask = null; job = hub.launch { hub.models.downloadModel(s).onSuccess { hub.say("Downloaded. Tap Load to use it.") } }
+        val mobile = ctx.getSystemService(android.net.ConnectivityManager::class.java).isActiveNetworkMetered
+        ConfirmDialog("Download ${s.name}?", "Size: $mb MB from huggingface.co (official ${if (s.id.startsWith("gemma")) "ggml-org/Google" else "Qwen"} repository).\nFree storage: ${hub.models.freeStorageMb()} MB.\n${if (mobile) "WARNING: you are on mobile data or a metered network, so charges may apply." else "You are on an unmetered network."} The file is checked (GGUF format + SHA-256) after download.", "Download", onDismiss = { ask = null }) {
+            ask = null; hub.models.start(s)
         }
     }
     del?.let { m -> ConfirmDialog("Delete ${m.file.name}?", "Frees ${m.sizeMb} MB.", "Delete", true, { del = null }) { del = null; hub.launch { if ((state as? LlmState.Ready)?.name == m.file.name) hub.llm.unload(); hub.models.delete(m); installed = hub.models.installed() } } }

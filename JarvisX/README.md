@@ -66,9 +66,9 @@ In some countries, including India, Google Play Protect's fraud protection block
 
 If Play Protect still warns you, tap **More details → Install anyway**. Only do this for an APK you downloaded from this repository, and check its SHA-256 first.
 
-SHA-256 (v0.3.0):
-* `jarvisx-safe.apk`: `33fbb015363296f03e53bf8058d7b78694c6067c3a9e3dda5255def8d81d54a8`
-* `jarvisx-full.apk`: `c85aa06493a31a9ba601578db98d3fda7efc08e216eb0d15564df1f131e16de7`
+SHA-256 (v0.4.0):
+* `jarvisx-safe.apk`: `b5e2faf88c6afb89e114d5e3d644b3b87eea5ceafd1def30072ee0df4851b11e`
+* `jarvisx-full.apk`: `26068759d4b14ed9c86eb7ffac14e7c500f08b0c27cb2a74297672417357a623`
 
 Updating from v0.2.x keeps your data: the database migrates from version 1 to version 2 automatically.
 

@@ -8,7 +8,14 @@ import com.jarvisx.core.db.ActivityLog
 import com.jarvisx.core.prefs.Settings
 import com.jarvisx.core.security.hex
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
@@ -20,10 +27,22 @@ import java.security.MessageDigest
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.coroutineContext
-import kotlinx.coroutines.isActive
 
 data class InstalledModel(val file: File, val sizeMb: Long, val sha256: String?)
-data class DownloadState(val id: String, val done: Long, val total: Long, val error: String? = null, val finished: Boolean = false)
+data class DownloadState(
+    val id: String, val done: Long, val total: Long, val error: String? = null, val finished: Boolean = false,
+    val speed: Long = 0, val active: Boolean = false, val stopping: Boolean = false,
+)
+
+object DownloadText {
+    /** "2.5 MB/s · 3 min left"; empty until a speed has been measured. */
+    fun rate(done: Long, total: Long, speed: Long): String {
+        if (speed <= 0 || total <= done) return ""
+        val secs = (total - done) / speed
+        val left = when { secs >= 3600 -> "${secs / 3600} h ${secs % 3600 / 60} min"; secs >= 60 -> "${secs / 60} min"; else -> "$secs s" }
+        return "%.1f MB/s · %s left".format(java.util.Locale.US, speed / 1_048_576.0, left)
+    }
+}
 
 object Gguf {
     /** Checks the GGUF magic and version so random or HTML files are never handed to the native loader. */
@@ -39,8 +58,33 @@ class ModelManager @Inject constructor(
     private val log: ActivityLog,
 ) {
     val dir = File(ctx.filesDir, "models").apply { mkdirs() }
-    private val _download = MutableStateFlow<DownloadState?>(null)
-    val download: StateFlow<DownloadState?> = _download
+    /** One entry per model, so parallel downloads never overwrite each other's progress. */
+    private val _downloads = MutableStateFlow<Map<String, DownloadState>>(emptyMap())
+    val downloads: StateFlow<Map<String, DownloadState>> = _downloads
+    private val jobs = java.util.concurrent.ConcurrentHashMap<String, Job>()
+    // Owned by this singleton so a download keeps running when the user leaves the Models screen.
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    private fun put(s: DownloadState) = _downloads.update { it + (s.id to s) }
+
+    /** Starts (or resumes) a download. Does nothing if this model is already downloading. */
+    @Synchronized fun start(spec: ModelSpec) {
+        if (jobs[spec.id]?.isCompleted == false) return
+        put(DownloadState(spec.id, partialBytes(spec), 0, active = true))
+        jobs[spec.id] = scope.launch { downloadModel(spec) }
+    }
+
+    /** Stops the download but keeps the partial file so it can be resumed. */
+    fun pause(id: String) {
+        val job = jobs[id] ?: return
+        if (job.isCompleted) return
+        _downloads.update { m -> m[id]?.let { m + (id to it.copy(stopping = true)) } ?: m }
+        job.invokeOnCompletion { _downloads.update { it - id } }
+        job.cancel()
+    }
+
+    fun partialBytes(spec: ModelSpec): Long = File(dir, spec.id + ".gguf.part").length()
+    fun discard(spec: ModelSpec) { if (jobs[spec.id]?.isCompleted != false) { File(dir, spec.id + ".gguf.part").delete(); _downloads.update { it - spec.id } } }
 
     fun totalRamMb(): Long = ActivityManager.MemoryInfo().also { ctx.getSystemService(ActivityManager::class.java).getMemoryInfo(it) }.totalMem / 1_048_576
     fun availRamMb(): Long = ActivityManager.MemoryInfo().also { ctx.getSystemService(ActivityManager::class.java).getMemoryInfo(it) }.availMem / 1_048_576
@@ -79,11 +123,13 @@ class ModelManager @Inject constructor(
     }
 
     /** Resumable download into models/, then GGUF check and SHA-256. */
-    suspend fun downloadModel(spec: ModelSpec): Result<File> = withContext(Dispatchers.IO) {
+    private suspend fun downloadModel(spec: ModelSpec): Result<File> = withContext(Dispatchers.IO) {
         val part = File(dir, spec.id + ".gguf.part")
         try {
             val total = remoteSize(spec)
-            val need = total / 1_048_576 + 300
+            // Space still owed to other running downloads is not really free.
+            val others = _downloads.value.values.filter { it.active && it.id != spec.id }.sumOf { (it.total - it.done).coerceAtLeast(0) }
+            val need = (total - part.length().coerceAtMost(total) + others) / 1_048_576 + 300
             if (freeStorageMb() < need) error("Need about ${need} MB free, only ${freeStorageMb()} MB available")
             val from = if (part.exists() && part.length() < total) part.length() else { part.delete(); 0L }
             val c = open(spec.url, from = from)
@@ -93,21 +139,34 @@ class ModelManager @Inject constructor(
             c.inputStream.use { inp ->
                 java.io.FileOutputStream(part, append).use { out ->
                     val buf = ByteArray(256 * 1024)
+                    var mark = System.currentTimeMillis(); var markBytes = done; var speed = 0L
+                    put(DownloadState(spec.id, done, total, active = true))
                     while (true) {
-                        if (!coroutineContext.isActive) error("Cancelled")
+                        coroutineContext.ensureActive()
                         val k = inp.read(buf); if (k < 0) break
                         out.write(buf, 0, k); done += k
-                        _download.value = DownloadState(spec.id, done, total)
+                        val now = System.currentTimeMillis()
+                        if (now - mark >= 700) {
+                            val inst = (done - markBytes) * 1000 / (now - mark)
+                            speed = if (speed == 0L) inst else (speed * 2 + inst) / 3
+                            mark = now; markBytes = done
+                            coroutineContext.ensureActive()
+                            put(DownloadState(spec.id, done, total, speed = speed, active = true))
+                        }
                     }
                 }
             }
             if (part.length() != total) error("Download incomplete (${part.length()} of $total bytes); tap again to resume")
             val f = fileFor(spec)
             val r = finalize(part.inputStream(), part, f)
-            _download.value = DownloadState(spec.id, total, total, finished = true)
+            val failed = r.exceptionOrNull()?.message
+            put(DownloadState(spec.id, total, total, error = failed, finished = failed == null))
             r
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            _download.value = DownloadState(spec.id, 0, 0, e.message ?: "Download failed")
+            coroutineContext.ensureActive()
+            put(DownloadState(spec.id, 0, 0, e.message ?: "Download failed"))
             log.log("ai", "Model download failed: ${e.message}", ok = false)
             Result.failure(e)
         }
@@ -142,6 +201,6 @@ class ModelManager @Inject constructor(
 
     fun verify(m: InstalledModel): Boolean = m.sha256 != null && sha256(m.file) == m.sha256
 
-    fun delete(m: InstalledModel) { m.file.delete(); File(m.file.path + ".sha256").delete(); log.log("ai", "Model deleted: ${m.file.name}") }
+    fun delete(m: InstalledModel) { m.file.delete(); File(m.file.path + ".sha256").delete(); _downloads.update { it - m.file.name.removeSuffix(".gguf") }; log.log("ai", "Model deleted: ${m.file.name}") }
     fun clearPartials() = dir.listFiles { f -> f.name.endsWith(".part") }?.forEach { it.delete() }
 }

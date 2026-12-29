@@ -153,6 +153,7 @@ fun AppNav(hub: Hub, shared: String?, routeReq: androidx.compose.runtime.Mutable
         composable("english") { LearnHubScreen(hub, go) }
         composable("english/{mode}") { EnglishChatScreen(hub, it.arguments?.getString("mode") ?: "daily", back) }
         composable("grammar") { GrammarScreen(hub, back, shared) }
+        composable("daily") { DailyChallengeScreen(hub, back) }
         composable("path") { PathScreen(hub, back, go) }
         composable("lesson/{id}") { LessonScreen(hub, it.arguments?.getString("id") ?: "", back) }
         composable("placement") { PlacementScreen(hub, back) }

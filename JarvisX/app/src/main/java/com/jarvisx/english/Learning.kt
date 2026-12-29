@@ -74,7 +74,7 @@ data class LearningStats(
 
 object StatsCalc {
     fun xpFor(kind: String, correct: Int, total: Int, completed: Boolean): Int {
-        val base = when (kind) { "chat", "roleplay" -> 5; "write" -> 8; else -> 0 }
+        val base = when (kind) { "chat", "roleplay" -> 5; "write" -> 8; "daily" -> 10; else -> 0 }
         return base + correct * 2 + if (completed) 10 else 0
     }
 

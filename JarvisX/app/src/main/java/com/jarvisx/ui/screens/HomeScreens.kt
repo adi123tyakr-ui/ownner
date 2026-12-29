@@ -80,6 +80,20 @@ fun HomeScreen(hub: Hub, go: (String) -> Unit) {
                 nextLesson?.let { l -> PrimaryButton("Next lesson: ${l.title}", Modifier.fillMaxWidth(), icon = Icons.Default.PlayArrow) { go("lesson/${l.id}") } }
             }
         }
+        item {
+            val done = events.any { it.kind == "daily" && it.ref == LocalDate.now().toString() }
+            JCard(onClick = { go("daily") }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(if (done) Icons.Default.CheckCircle else Icons.Default.Bolt, null, tint = if (done) JX.Green else JX.Amber)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("Daily challenge", style = MaterialTheme.typography.titleMedium, color = JX.Text)
+                        Text(if (done) "Done today. New questions tomorrow." else "8 mixed questions · bonus 10 XP", color = JX.Text2)
+                    }
+                    Icon(Icons.Default.ChevronRight, null, tint = JX.Text2)
+                }
+            }
+        }
         // AI card
         item {
             JCard {
